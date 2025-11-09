@@ -208,7 +208,7 @@ foreach ($data->result() as $d) {
 			},
 			title: {
 				display: true,
-				text: 'statistik kapal yang berlayar di tahun 2019'
+				text: 'statistik kapal yang berlayar di tahun 2019.'
 			}
 		}
 	});
