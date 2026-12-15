@@ -1,76 +1,93 @@
 <?php
+defined('BASEPATH') or exit('No direct script access allowed');
+
 class Member_model extends CI_Model
 {
-    //untuk menampilkan data
-    public function tampil_data()
-    {
-        return $this->db->get('tb_member');
-    }
-    //untuk memasukkan data
-    public function input_data()
-    {
-        //kondisi untuk upload foto
-        $foto   = $_FILES['foto'];
-        if ($foto = '') { } else {
-            $config['upload_path'] = './assets/foto';
-            $config['allowed_types'] = 'jpg|png|gif';
-            $config['max_size']      = '2048';
-            $this->load->library('upload', $config);
-            if (!$this->upload->do_upload('foto')) {
-                echo "Mohon Masukkan Foto Anda";
-                die();
-            } else {
-                $foto = $this->upload->data('file_name');
-            }
-        }
-        $data = [
-            "id_member" => $this->session->userdata('id', true),
-            "nama" => $this->input->post('nama', true),
-            "agama" => $this->input->post('agama', true),
-            "status" => $this->input->post('status', true),
-            "email" => $this->input->post('email', true),
-            "noHp" => $this->input->post('noHp', true),
-            "alamat" => $this->input->post('alamat', true),
-            "negara" => $this->input->post('negara', true),
-            "kotakabupaten" => $this->input->post('kotakabupaten', true),
-            "kodepos" => $this->input->post('kodepos', true),
-            "deskripsi" => $this->input->post('deskripsi', true),
-            'foto' => $foto,
-        ];
+	public function get_by_owner($owner_id)
+	{
+		return $this->db
+			->where('id_member', (int) $owner_id)
+			->order_by('id', 'ASC')
+			->get('tb_member')
+			->result_array();
+	}
 
-        $this->db->insert('tb_member', $data);
-    }
+	public function get_objects_by_owner($owner_id)
+	{
+		return $this->db
+			->where('id_member', (int) $owner_id)
+			->order_by('id', 'ASC')
+			->get('tb_member')
+			->result();
+	}
 
-    //untuk hapus data anggota
-    public function hapus_data($where, $table)
-    {
-        $this->db->where($where);
-        $this->db->delete($table);
-    }
+	public function get_by_id_for_owner($crew_id, $owner_id)
+	{
+		return $this->db->get_where('tb_member', array(
+			'id'        => (int) $crew_id,
+			'id_member' => (int) $owner_id,
+		))->row_array();
+	}
 
-    //untuk edit data anggota
-    public function edit_data($where, $table)
-    {
-        return $this->db->get_where($table, $where);
-    }
+	/**
+	 * Batch-fetch crew records indexed by crew id (eliminates N+1 queries).
+	 *
+	 * @param array $ids
+	 * @return array<int, object>
+	 */
+	public function get_map_by_ids($ids)
+	{
+		$clean_ids = array();
+		foreach ((array) $ids as $id)
+		{
+			$int_id = (int) $id;
+			if ($int_id > 0)
+			{
+				$clean_ids[$int_id] = $int_id;
+			}
+		}
 
-    //untuk update data anggota
-    public function update_data($where, $data, $table)
-    {
-        $this->db->where($where);
-        $this->db->update($table, $data);
-    }
+		if (empty($clean_ids))
+		{
+			return array();
+		}
 
-    //untuk mengambil file (foto)
-    public function ambil_foto($table)
-    {
-        return $this->db->get($table);
-    }
+		$rows = $this->db
+			->where_in('id', array_values($clean_ids))
+			->get('tb_member')
+			->result();
 
-    //untuk detail data anggota
-    public function detail_data($id = NULL)
-    {
-        $query = $this->db->get_where('tb_member', array('id' => $id))->row();
-        return $query;
-    }
+		$map = array();
+		foreach ($rows as $row)
+		{
+			$map[(int) $row->id] = $row;
+		}
+		return $map;
+	}
+
+	public function count_by_owner($owner_id)
+	{
+		return (int) $this->db
+			->where('id_member', (int) $owner_id)
+			->count_all_results('tb_member');
+	}
+
+	public function create($data)
+	{
+		return $this->db->insert('tb_member', $data);
+	}
+
+	public function update_for_owner($crew_id, $owner_id, $data)
+	{
+		$this->db->where('id', (int) $crew_id);
+		$this->db->where('id_member', (int) $owner_id);
+		return $this->db->update('tb_member', $data);
+	}
+
+	public function delete_for_owner($crew_id, $owner_id)
+	{
+		$this->db->where('id', (int) $crew_id);
+		$this->db->where('id_member', (int) $owner_id);
+		return $this->db->delete('tb_member');
+	}
 }

@@ -1,234 +1,205 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class Admin extends CI_Controller
+class Admin extends Admin_Controller
 {
 	public function __construct()
 	{
-		Parent::__construct();
-		$this->load->library('form_validation');
-		$this->load->model('member_model');
-		$this->load->model('keberangkatan_model');
+		parent::__construct();
+		$this->load->model('Member_model', 'member_model');
 	}
+
 	public function index()
 	{
-		$this->form_validation->set_rules('nama', 'Nama', 'trim|required');
-		if ($this->form_validation->run() == false) {
-			$data['inbox'] = 0;
-			$anggota = $this->db->get_where('anggota', ['admin_id' => $this->session->userdata('id')])->result();
-			foreach ($anggota as $a) {
-				$data['inbox'] += $this->db->get_where('keberangkatan', ['status' => 'dalam proses', 'user_id' => $a->member_id])->num_rows();
-			}
-
-			$list = [
-				'cuaca buruk',
-				'hasil tangkapan belum mencapai target',
-				'kapal rusak'
-			];
-
-			$data['jumlah_alasan'] = count($list);
-			for ($i = 0; $i < $data['jumlah_alasan']; $i++) {
-				$data['item'][] = $this->db->query("select * from keterlambatan where alasan_keterlambatan='$list[$i]' group by bulan order by bulan DESC");
-			}
-			$data['data'] = $this->db->query('select * from nelayan_berlayar');
-			$data['keberangkatan'] = $this->db->get('keberangkatan');
-			$data['user'] = $this->db->get_where('users', ['email' => $this->session->userdata('email')])->row_array();
-
-			$this->load->view('templates/admin/header', $data);
-			$this->load->view('admin/index', $data, $list);
-			$this->load->view('templates/admin/footer');
-		} else {
-			$cek = $this->db->get_where('users', ['nama' => $this->input->post('nama'), 'role' => 2]);
-			if ($cek->num_rows() > 0) {
-				$member = $cek->row();
-				$duplikat = $this->db->get_where('anggota',['member_id'=> $member->id,'admin_id'=>$this->session->userdata('id')]);
-				if(!$duplikat->num_rows()>0){ 	
-					$data = [
-						'member_id' => $member->id,
-						'admin_id' => $this->session->userdata('id')
-					];
-					$this->db->insert('anggota', $data);
-					redirect('admin/member');
-				}else{
-					$this->session->set_flashdata('message', '<div class="alert alert-danger" role="alert">Member dengan nama ' . $this->input->post('nama') . ' telah terdaftar </div>');
-					redirect('admin');
-				}
-			} else {
-				$this->session->set_flashdata('message', '<div class="alert alert-danger" role="alert">Member dengan nama ' . $this->input->post('nama') . ' tidak ada </div>');
-				redirect('admin');
-			}
+		if (strtoupper($this->input->method()) === 'POST')
+		{
+			$this->_invite_member();
+			return;
 		}
+
+		$data = $this->keberangkatan_model->get_dashboard_stats();
+		$data['total_nelayan'] = $this->user_model->count_fishermen_for_admin($this->current_user_id);
+
+		$this->render_admin('admin/index', $data);
+	}
+
+	private function _invite_member()
+	{
+		$this->form_validation->set_rules('nama', 'Nama', 'trim|required');
+
+		if ($this->form_validation->run() === FALSE)
+		{
+			$this->set_flash_alert('danger', 'Nama anggota wajib diisi.');
+			redirect('admin');
+			return;
+		}
+
+		$nama   = $this->input->post('nama', TRUE);
+		$member = $this->user_model->find_member_by_name($nama);
+
+		if ( ! $member)
+		{
+			$this->set_flash_alert('danger', 'Member dengan nama ' . $nama . ' tidak ada.');
+			redirect('admin');
+			return;
+		}
+
+		if ($this->user_model->is_member_managed_by_admin($this->current_user_id, $member->id))
+		{
+			$this->set_flash_alert('danger', 'Member dengan nama ' . $nama . ' telah terdaftar.');
+			redirect('admin');
+			return;
+		}
+
+		$this->user_model->add_managed_member($this->current_user_id, $member->id);
+		$this->set_flash_alert('success', 'Member ' . $nama . ' berhasil ditambahkan.', TRUE);
+		redirect('admin/member');
 	}
 
 	public function welcome()
 	{
-		$data['inbox'] = 0;
-		$anggota = $this->db->get_where('anggota', ['admin_id' => $this->session->userdata('id')])->result();
-		foreach ($anggota as $a) {
-			$data['inbox'] += $this->db->get_where('keberangkatan', ['status' => 'dalam proses', 'user_id' => $a->member_id])->num_rows();
-		}
-
-		$data['user'] = $this->db->get_where('users', ['email' => $this->session->userdata('email')])->row_array();
-		$this->load->view('templates/admin/header', $data);
-		$this->load->view('admin/welcome');
-		$this->load->view('templates/admin/footer');
+		$this->render_admin('admin/welcome');
 	}
 
 	public function member()
 	{
-		$data['inbox'] = 0;
-		$anggota = $this->db->get_where('anggota', ['admin_id' => $this->session->userdata('id')])->result();
-		foreach ($anggota as $a) {
-			$data['inbox'] += $this->db->get_where('keberangkatan', ['status' => 'dalam proses', 'user_id' => $a->member_id])->num_rows();
-		}
-
-		$data['user'] = $this->db->get_where('users', ['email' => $this->session->userdata('email')])->row_array();
-		$data['member'] = $this->db->get_where('anggota', ['admin_id' => $this->session->userdata('id')]);
-		$this->load->view('templates/admin/header', $data);
-		$this->load->view('admin/member', $data);
-		$this->load->view('templates/admin/footer');
+		$data['members']         = $this->user_model->get_managed_members($this->current_user_id);
+		$data['load_profil_css'] = TRUE;
+		$this->render_admin('admin/member', $data);
 	}
 
 	public function memberView()
 	{
-
-		$data['inbox'] = 0;
-		$anggota = $this->db->get_where('anggota', ['admin_id' => $this->session->userdata('id')])->result();
-		foreach ($anggota as $a) {
-			$data['inbox'] += $this->db->get_where('keberangkatan', ['status' => 'dalam proses', 'user_id' => $a->member_id])->num_rows();
+		$member_id = (int) $this->input->get('id');
+		if ($member_id <= 0 || ! $this->user_model->is_member_managed_by_admin($this->current_user_id, $member_id))
+		{
+			$this->set_flash_alert('danger', 'Data anggota kapal tidak ditemukan.');
+			redirect('admin/member');
+			return;
 		}
 
-		$data['lihatanggota'] = $this->db->get_where('tb_member', ['id_member' => $this->input->get('id')]);
-		$data['user'] = $this->db->get_where('users', ['email' => $this->session->userdata('email')])->row_array();
-		$this->load->view('templates/admin/header', $data);
-		$this->load->view('admin/memberView', $data);
-		$this->load->view('templates/admin/footer');
+		$data['lihatanggota']    = $this->member_model->get_objects_by_owner($member_id);
+		$data['load_profil_css'] = TRUE;
+		$this->render_admin('admin/memberView', $data);
 	}
 
 	public function inbox()
 	{
-		if (!$this->input->get('status')) {
-			$data['inbox'] = 0;
-			$i = 0;
-			$anggota = $this->db->get_where('anggota', ['admin_id' => $this->session->userdata('id')]);
-			if($anggota->num_rows()>0){
-				foreach ($anggota->result() as $a) {
-					$data['inbox'] += $this->db->get_where('keberangkatan', ['status' => 'dalam proses', 'user_id' => $a->member_id])->num_rows();
-					$data['konfirmasi'][$i++] = $this->db->get_where('keberangkatan', ['status' => 'dalam proses', 'user_id' => $a->member_id]);
-				}
-			}else{
-				$data['konfirmasi'][$i]="kosong";
+		if (strtoupper($this->input->method()) === 'POST')
+		{
+			$keberangkatan_id = (int) $this->input->post('id');
+			$status           = $this->input->post('status', TRUE);
+
+			if ($this->keberangkatan_model->update_status_for_admin($keberangkatan_id, $this->current_user_id, $status))
+			{
+				$this->set_flash_alert('success', 'Status keberangkatan berhasil diperbarui.', TRUE);
+			}
+			else
+			{
+				$this->set_flash_alert('danger', 'Gagal memperbarui status keberangkatan.', TRUE);
 			}
 
-			$data['user'] = $this->db->get_where('users', ['email' => $this->session->userdata('email')])->row_array();
-			$this->load->view('templates/admin/header', $data);
-			$this->load->view('admin/inbox', $data);
-			$this->load->view('templates/admin/footer');
-		} else {
-			$this->db->set('status', $this->input->get('status'));
-			$this->db->where('id', $this->input->get('id'));
-			$this->db->update('keberangkatan');
 			redirect('admin/inbox');
+			return;
 		}
+
+		$data['konfirmasi']      = $this->keberangkatan_model->get_pending_for_admin($this->current_user_id);
+		$data['load_profil_css'] = TRUE;
+		$this->render_admin('admin/inbox', $data);
 	}
 
 	public function pesan()
 	{
-		$data['inbox'] = 0;
-		$anggota = $this->db->get_where('anggota', ['admin_id' => $this->session->userdata('id')])->result();
-		foreach ($anggota as $a) {
-			$data['inbox'] += $this->db->get_where('keberangkatan', ['status' => 'dalam proses', 'user_id' => $a->member_id])->num_rows();
+		$keberangkatan_id = (int) $this->input->get('id');
+		$keterangan       = $this->keberangkatan_model->get_for_admin_by_id($keberangkatan_id, $this->current_user_id);
+
+		if ( ! $keterangan)
+		{
+			$this->set_flash_alert('danger', 'Data keberangkatan tidak ditemukan.');
+			redirect('admin/inbox');
+			return;
 		}
 
-		$data['user'] = $this->db->get_where('users', ['email' => $this->session->userdata('email')])->row_array();
+		$hydrated = $this->keberangkatan_model->hydrate_crew_lists(array($keterangan), $this->member_model);
+		$data['keterangan'] = $hydrated[0];
 
-		$data['keterangan'] = $this->db->get_where('keberangkatan', ['id' => $this->input->get('id')])->row();
-		$data['anggotaIkut'] = $this->keberangkatan_model->getAnggotaIkutById($this->input->get('id'));
-
-		$this->load->view('templates/admin/header', $data);
-		$this->load->view('admin/pesan', $data);
-		$this->load->view('templates/admin/footer');
+		$this->render_admin('admin/pesan', $data);
 	}
 
 	public function cek_profile()
 	{
-		$data['inbox'] = 0;
-		$anggota = $this->db->get_where('anggota', ['admin_id' => $this->session->userdata('id')])->result();
-		foreach ($anggota as $a) {
-			$data['inbox'] += $this->db->get_where('keberangkatan', ['status' => 'dalam proses', 'user_id' => $a->member_id])->num_rows();
-		}
-
-		$data['user'] = $this->db->get_where('users', ['email' => $this->session->userdata('email')])->row_array();
-		$this->load->view('templates/admin/header', $data);
-		$this->load->view('admin/cek_profile', $data);
-		$this->load->view('templates/admin/footer');
+		$this->render_admin('admin/cek_profile', array('load_profil_css' => TRUE));
 	}
 
 	public function edit_profile()
 	{
-		$this->load->library('form_validation');
-
-		$data['inbox'] = 0;
-		$anggota = $this->db->get_where('anggota', ['admin_id' => $this->session->userdata('id')])->result();
-		foreach ($anggota as $a) {
-			$data['inbox'] += $this->db->get_where('keberangkatan', ['status' => 'dalam proses', 'user_id' => $a->member_id])->num_rows();
+		if (strtoupper($this->input->method()) !== 'POST')
+		{
+			$this->render_admin('admin/edit_profile', array('load_profil_css' => TRUE));
+			return;
 		}
 
-		$this->form_validation->set_rules('password', 'Password', 'trim|required|matches[password1]');
-		$this->form_validation->set_rules('password1', 'Password', 'trim|required|matches[password]');
-		if ($this->form_validation->run() == false) {
-			$data['user'] = $this->db->get_where('users', ['email' => $this->session->userdata('email')])->row_array();
-			$this->load->view('templates/admin/header', $data);
-			$this->load->view('admin/edit_profile', $data);
-			$this->load->view('templates/admin/footer');
-		} else {
-			$nama = $this->input->post('nama');
-			$email = $this->input->post('email');
-			$password = $this->input->post('password');
-			$agama = $this->input->post('agama');
-			$status = $this->input->post('status');
-			$noHp = $this->input->post('no_hp');
-			$alamat = $this->input->post('alamat');
-			$negara = $this->input->post('negara');
-			$kodepos = $this->input->post('kode_pos');
-			$deskripsi = $this->input->post('deskripsi');
-			$foto   = $_FILES['foto'];
-			if ($foto = '') { } else {
-				$config['upload_path'] = './assets/profil';
-				$config['allowed_types'] = 'jpg|png|gif';
+		$this->form_validation->set_rules('nama', 'Nama', 'trim|required');
+		$this->form_validation->set_rules('status', 'Status', 'trim|required');
+		$this->form_validation->set_rules('agama', 'Agama', 'trim|required');
+		$this->form_validation->set_rules('alamat', 'Alamat', 'trim|required');
+		$this->form_validation->set_rules('negara', 'Negara', 'trim|required');
+		$this->form_validation->set_rules('no_hp', 'No. HP/Telp', 'trim|required|max_length[12]');
 
-				$this->load->library('upload', $config);
-				if (!$this->upload->do_upload('foto')) {
-					echo "Mohon Masukkan Foto Anda";
-					die();
-				} else {
-					$foto = $this->upload->data('file_name');
-				}
-			}
-
-			$data = array(
-				'nama'              => $nama,
-				'password'              =>  password_hash($password, PASSWORD_DEFAULT),
-				'agama'             => $agama,
-				'status'            => $status,
-				'no_hp'              => $noHp,
-				'alamat'            => $alamat,
-				'negara'            => $negara,
-				'kode_pos'           => $kodepos,
-				'gambar'              => $foto,
-				'deskripsi'         => $deskripsi,
-			);
-
-			$this->db->where('email', $email);
-			$this->db->update('users', $data);
-			redirect('admin/cek_profile');
+		$password = $this->input->post('password');
+		if ($password !== '' && $password !== NULL)
+		{
+			$this->form_validation->set_rules('password', 'Password', 'trim|min_length[4]|matches[password1]');
+			$this->form_validation->set_rules('password1', 'Konfirmasi Password', 'trim|required|matches[password]');
 		}
+
+		if ($this->form_validation->run() === FALSE)
+		{
+			$this->render_admin('admin/edit_profile', array('load_profil_css' => TRUE));
+			return;
+		}
+
+		$upload = $this->handle_image_upload('foto', './assets/profil', $this->current_user['gambar']);
+		if ( ! $upload['ok'])
+		{
+			$this->set_flash_alert('danger', 'Upload foto gagal: ' . $upload['error']);
+			$this->render_admin('admin/edit_profile', array('load_profil_css' => TRUE));
+			return;
+		}
+
+		$update_data = array(
+			'nama'      => $this->input->post('nama', TRUE),
+			'agama'     => $this->input->post('agama', TRUE),
+			'status'    => $this->input->post('status', TRUE),
+			'no_hp'     => $this->input->post('no_hp', TRUE),
+			'alamat'    => $this->input->post('alamat', TRUE),
+			'negara'    => $this->input->post('negara', TRUE),
+			'kode_pos'  => (int) $this->input->post('kode_pos', TRUE),
+			'gambar'    => $upload['filename'],
+			'deskripsi' => $this->input->post('deskripsi', TRUE),
+		);
+
+		if ($password !== '' && $password !== NULL)
+		{
+			$update_data['password'] = password_hash($password, PASSWORD_DEFAULT);
+		}
+
+		$this->user_model->update_by_id($this->current_user_id, $update_data);
+		$this->set_flash_alert('success', 'Profil berhasil diperbarui.', TRUE);
+		redirect('admin/cek_profile');
 	}
 
 	public function delete()
 	{
-		$where = array('id' => $this->input->get('id'));
-		$this->member_model->hapus_data($where, 'anggota');
+		$this->require_post('admin/member');
+
+		$relation_id = (int) $this->input->post('id');
+		if ($relation_id > 0)
+		{
+			$this->user_model->remove_managed_member($relation_id, $this->current_user_id);
+			$this->set_flash_alert('danger', 'Anggota berhasil dihapus dari daftar.', TRUE);
+		}
+
 		redirect('admin/member');
 	}
 }

@@ -1,150 +1,148 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class Member extends CI_Controller
+class Member extends Member_Controller
 {
 	public function __construct()
 	{
 		parent::__construct();
-		$this->load->model('member_model');
+		$this->load->model('Member_model', 'member_model');
 	}
 
 	public function tambah_aksi()
 	{
-		$data['user'] = $this->db->get_where('users', ['email' => $this->session->userdata('email')])->row_array();
-		$data['tb_member'] = $this->db->get_where('tb_member', ['id_member' => $this->session->userdata('id')])->result_array();
+		$this->require_post('home/member');
 
-		//validasi untuk tambah anggota
-		$this->form_validation->set_rules('nama', 'Nama', 'required', ['required' => "Nama harus diisi"]);
-		$this->form_validation->set_rules('agama', 'Agama', 'required',  ['required' => "Agama harus diisi"]);
-		$this->form_validation->set_rules('status', 'Status', 'required', ['required' => "Status harus diisi"]);
-		$this->form_validation->set_rules('email', 'Email', 'required|valid_email', ['required' => "Email harus diisi"]);
-		$this->form_validation->set_rules('noHp', 'noHP/Telp', 'required|numeric|max_length[12]', ['required' => "NoHp/Telp harus diisi"]);
-		$this->form_validation->set_rules('alamat', 'Alamat', 'required', ['required' => "Alamat harus diisi"]);
-		$this->form_validation->set_rules('negara', 'Negara', 'required', ['required' => "Negara harus diisi"]);
-		$this->form_validation->set_rules('kotakabupaten', 'Kota/kabupaten', 'required', ['required' => "Kota Kabupaten harus diisi"]);
-		$this->form_validation->set_rules('kodepos', 'Kode pos', 'required|numeric|max_length[5]', ['required' => "Kode pos harus diisi[5 digit]"]);
-		$this->form_validation->set_rules('deskripsi', 'Deskripsi', 'required', ['required' => "deskripsi harus diisi"]);
+		$this->form_validation->set_rules('nama', 'Nama', 'required|trim', array('required' => 'Nama harus diisi'));
+		$this->form_validation->set_rules('agama', 'Agama', 'required|trim', array('required' => 'Agama harus diisi'));
+		$this->form_validation->set_rules('status', 'Status', 'required|trim', array('required' => 'Status harus diisi'));
+		$this->form_validation->set_rules('email', 'Email', 'required|trim|valid_email', array('required' => 'Email harus diisi'));
+		$this->form_validation->set_rules('noHp', 'NoHP/Telp', 'required|trim|numeric|max_length[12]', array('required' => 'NoHp/Telp harus diisi'));
+		$this->form_validation->set_rules('alamat', 'Alamat', 'required|trim', array('required' => 'Alamat harus diisi'));
+		$this->form_validation->set_rules('negara', 'Negara', 'required|trim', array('required' => 'Negara harus diisi'));
+		$this->form_validation->set_rules('kotakabupaten', 'Kota/kabupaten', 'required|trim', array('required' => 'Kota Kabupaten harus diisi'));
+		$this->form_validation->set_rules('kodepos', 'Kode pos', 'required|trim|numeric|max_length[5]', array('required' => 'Kode pos harus diisi [5 digit]'));
+		$this->form_validation->set_rules('deskripsi', 'Deskripsi', 'required|trim', array('required' => 'Deskripsi harus diisi'));
 
-		//kondisi untuk validasi 
-		if ($this->form_validation->run() == FALSE) {
-			$this->load->view('templates/member/header', $data);
-			$this->load->view('member/member', $data);
-			$this->load->view('templates/member/footer');
-		} else {
-			$this->member_model->input_data();
-			//flashdata
-			$this->session->set_flashdata('message', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-            </button> Data berhasil ditambahkan!
-            </div>');
-			redirect('home/member');
+		if ($this->form_validation->run() === FALSE)
+		{
+			$data['tb_member']       = $this->member_model->get_by_owner($this->current_user_id);
+			$data['load_profil_css'] = TRUE;
+			$this->render_member('member/member', $data);
+			return;
 		}
-	}
-	//fungsi untuk menghapus data anggota
-	public function hapus($id)
-	{
-		$where = array('id' => $id);
-		$this->member_model->hapus_data($where, 'tb_member');
-		//flashdata
-		$this->session->set_flashdata('message', '<div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-            </button> Data berhasil dihapus!
-            </div>');
-		redirect('home/member');
-	}
 
-	//fungsi untuk mengedit data anggota
-	public function edit($id)
-	{
-		$where = array('id' => $id);
-		$data['member'] = $this->member_model->edit_data($where, 'tb_member')->result();
-	}
-
-	//fungsi untuk update data anggota
-	public function update()
-	{
-		$id = $this->input->post('id');
-		$nama = $this->input->post('nama');
-		$agama = $this->input->post('agama');
-		$status = $this->input->post('status');
-		$email = $this->input->post('email');
-		$noHp = $this->input->post('noHp');
-		$alamat = $this->input->post('alamat');
-		$negara = $this->input->post('$negara');
-		$kotakabupaten = $this->input->post('kotakabupaten');
-		$kodepos = $this->input->post('kodepos');
-		$deskripsi = $this->input->post('deskripsi');
-		$foto   = $_FILES['foto'];
-		if ($foto = '') {
-			$foto = "default-avatar.png";
-		} else {
-			$config['upload_path'] = './assets/foto';
-			$config['allowed_types'] = 'jpg|png|gif';
-			$config['max_size']      = '2048';
-			$this->load->library('upload', $config);
-			if (!$this->upload->do_upload('foto')) {
-				$foto = "default-avatar.png";
-			} else {
-				$foto = $this->upload->data('file_name');
-			}
+		$upload = $this->handle_image_upload('foto', './assets/foto', 'default-avatar.png');
+		if ( ! $upload['ok'])
+		{
+			$this->set_flash_alert('danger', 'Upload foto gagal: ' . $upload['error'], TRUE);
+			redirect('home/member');
+			return;
 		}
 
 		$data = array(
-			'nama'                  => $nama,
-			'agama'                 => $agama,
-			'status'                => $status,
-			'email'                 => $email,
-			'noHp'                  => $noHp,
-			'alamat'                => $alamat,
-			'negara'                => $negara,
-			'kotakabupaten'         => $kotakabupaten,
-			'kodepos'               => $kodepos,
-			'deskripsi'             => $deskripsi,
-			'foto'             => $foto
+			'id_member'     => $this->current_user_id,
+			'nama'          => $this->input->post('nama', TRUE),
+			'agama'         => $this->input->post('agama', TRUE),
+			'status'        => $this->input->post('status', TRUE),
+			'email'         => $this->input->post('email', TRUE),
+			'noHp'          => $this->input->post('noHp', TRUE),
+			'alamat'        => $this->input->post('alamat', TRUE),
+			'negara'        => $this->input->post('negara', TRUE),
+			'kotakabupaten' => $this->input->post('kotakabupaten', TRUE),
+			'kodepos'       => (int) $this->input->post('kodepos', TRUE),
+			'deskripsi'     => $this->input->post('deskripsi', TRUE),
+			'foto'          => $upload['filename'],
 		);
-		$where = array(
-			'id'    => $id
-		);
-		$this->member_model->update_data($where, $data, 'tb_member');
-		//flashdata
-		$this->session->set_flashdata('message', '<div class="alert alert-info alert-dismissible fade show" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-            </button> Data berhasil diupdate!
-            </div>');
+
+		$this->member_model->create($data);
+		$this->set_flash_alert('success', 'Data berhasil ditambahkan!', TRUE);
 		redirect('home/member');
 	}
 
-	//fungsi untuk data foto yang dimasukkan
-	function data_foto()
+	public function hapus($id = NULL)
 	{
-		$data['foto'] = $this->member_model->ambil_foto('tb_member')->result();
-		$this->load->view('member/member', $data);
+		$this->require_post('home/member');
+
+		$crew_id = (int) $id;
+		if ($crew_id > 0)
+		{
+			$this->member_model->delete_for_owner($crew_id, $this->current_user_id);
+			$this->set_flash_alert('danger', 'Data berhasil dihapus!', TRUE);
+		}
+
+		redirect('home/member');
 	}
 
-	//fungsi untuk menampilkan profil anggota
-	public function detail($id)
+	public function update()
 	{
-		$this->load->model('member_model');
-		$detail = $this->member_model->detail_data($id);
-		$data['detail'] = $detail;
-		$this->load->view('member/member', $data);
+		$this->require_post('home/member');
+
+		$crew_id  = (int) $this->input->post('id');
+		$existing = $this->member_model->get_by_id_for_owner($crew_id, $this->current_user_id);
+
+		if ( ! $existing)
+		{
+			$this->set_flash_alert('danger', 'Data anggota tidak ditemukan.', TRUE);
+			redirect('home/member');
+			return;
+		}
+
+		$upload = $this->handle_image_upload('foto', './assets/foto', $existing['foto']);
+		if ( ! $upload['ok'])
+		{
+			$this->set_flash_alert('danger', 'Upload foto gagal: ' . $upload['error'], TRUE);
+			redirect('home/member');
+			return;
+		}
+
+		$data = array(
+			'nama'          => $this->input->post('nama', TRUE),
+			'agama'         => $this->input->post('agama', TRUE),
+			'status'        => $this->input->post('status', TRUE),
+			'email'         => $this->input->post('email', TRUE),
+			'noHp'          => $this->input->post('noHp', TRUE),
+			'alamat'        => $this->input->post('alamat', TRUE),
+			'negara'        => $this->input->post('negara', TRUE),
+			'kotakabupaten' => $this->input->post('kotakabupaten', TRUE),
+			'kodepos'       => (int) $this->input->post('kodepos', TRUE),
+			'deskripsi'     => $this->input->post('deskripsi', TRUE),
+			'foto'          => $upload['filename'],
+		);
+
+		$this->member_model->update_for_owner($crew_id, $this->current_user_id, $data);
+		$this->set_flash_alert('info', 'Data berhasil diupdate!', TRUE);
+		redirect('home/member');
 	}
-	//fungsi untuk mencetak data anggota
+
 	public function print()
 	{
-		$data['user'] = $this->db->get_where('users', ['email' => $this->session->userdata('email')])->row_array();
-		$data['tb_member'] = $this->db->get_where('tb_member', ['id_member' => $this->session->userdata('id')])->result_array();
+		$data['user']      = $this->current_user;
+		$data['tb_member'] = $this->member_model->get_by_owner($this->current_user_id);
 		$this->load->view('member/print_member', $data);
 	}
 
-	//fungsi untuk mencetak profil tiap anggota
-	public function print1()
+	public function print1($id = NULL)
 	{
-		$data['tb_member'] = $this->db->get_where('tb_member', ['id_member' => $this->session->userdata('id')])->result_array();
+		$crew = NULL;
+		if ($id !== NULL)
+		{
+			$crew = $this->member_model->get_by_id_for_owner((int) $id, $this->current_user_id);
+		}
+		else
+		{
+			$list = $this->member_model->get_by_owner($this->current_user_id);
+			$crew = ! empty($list) ? $list[0] : NULL;
+		}
+
+		if ( ! $crew)
+		{
+			$this->set_flash_alert('danger', 'Data anggota untuk dicetak tidak ditemukan.', TRUE);
+			redirect('home/member');
+			return;
+		}
+
+		$data['member'] = $crew;
 		$this->load->view('member/print_profil_anggota', $data);
 	}
 }

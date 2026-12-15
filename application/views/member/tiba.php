@@ -1,6 +1,5 @@
-<!-- content -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-<div class="container-fluid p-5 mt-5" style="min-height:100vh;">
+<div class="container-fluid p-5 mt-5 jcl-min-h-screen">
+	<?= $this->session->flashdata('message'); ?>
 	<div class="table-wrapper shadow-lg">
 		<div class="table-title">
 			<div class="row">
@@ -13,172 +12,163 @@
 			<table class="table table-striped table-hover">
 				<thead>
 					<tr>
-						<th>ID Kapal</th>
-						<th>Keberangkatan</th>
-						<th>Tiba</th>
-						<th>Anggota</th>
-						<th>Status</th>
-						<th>Aksi</th>
-						<th>Waktu Konfirmasi</th>
-
+						<th scope="col">ID Kapal</th>
+						<th scope="col">Keberangkatan</th>
+						<th scope="col">Tiba</th>
+						<th scope="col">Anggota</th>
+						<th scope="col">Status</th>
+						<th scope="col">Aksi</th>
+						<th scope="col">Waktu Konfirmasi</th>
 					</tr>
 				</thead>
 				<tbody>
-					<?php $i = 0;
-					$id = 1;
-					foreach ($keberangkatan->result() as $k) : ?>
-						<?php if ($k->keterangan == '') : ?>
+					<?php if (empty($keberangkatan)) : ?>
+						<tr>
+							<td colspan="7" class="text-center text-muted py-4">Tidak ada jadwal tiba yang menunggu konfirmasi.</td>
+						</tr>
+					<?php else : ?>
+						<?php $no = 1; ?>
+						<?php foreach ($keberangkatan as $k) : ?>
 							<tr>
-								<td><?php echo $id++ ?></td>
+								<td><?= $no++; ?></td>
+								<td><?= html_escape(date('d M Y', strtotime($k->keberangkatan))); ?></td>
+								<td><?= html_escape(date('d M Y', strtotime($k->tiba))); ?></td>
 								<td>
-									<?= date('d M Y', strtotime($k->keberangkatan)) ?>
-								</td>
-								<td>
-									<?= date('d M Y', strtotime($k->tiba)) ?>
-								</td>
-								<td>
-									<?php $data = json_decode($anggotaIkut[$i++]->anggota);
-									foreach ($data as $id) : $anggota = $this->db->get_where('tb_member', ['id' => $id])->row(); ?>
-										<img class="gambar" src="<?= base_url('assets/foto/' . $anggota->foto) ?>" alt="" />
+									<?php foreach ($k->crew_list as $anggota) : ?>
+										<img class="gambar" src="<?= base_url('assets/foto/' . html_escape($anggota->foto)); ?>" alt="Foto <?= html_escape($anggota->nama); ?>" title="<?= html_escape($anggota->nama); ?>" />
 									<?php endforeach; ?>
 								</td>
-								<?php if ($k->status == 'diterima') { ?>
-									<td><a href="#" class="badge badge-success text-light"><?= $k->status ?></a></td>
+								<?php if ($k->status === 'diterima') : ?>
+									<td><span class="badge badge-success text-light"><?= html_escape($k->status); ?></span></td>
 									<td>
-										<?php if (strtotime($k->tiba) >  time()) { ?>
-											<a href="#konfirmasiTepat-<?= $k->id ?>" class="konfirmasi mr-3" data-toggle="modal"><i class="material-icons" data-toggle="tooltip" title="Konfirmasi Tiba">&#xe0cf;</i> </a>
-										<?php } else { ?>
-											<a href="#konfirmasiTiba-<?= $k->id ?>" class="konfirmasi mr-3" data-toggle="modal"><i class="material-icons" data-toggle="tooltip" title="Konfirmasi tiba">&#xe0cf;</i></a>
-										<?php } ?>
+										<?php if (strtotime($k->tiba) > time()) : ?>
+											<a href="#konfirmasiTepat-<?= (int) $k->id; ?>" class="konfirmasi mr-3" data-toggle="modal" aria-label="Konfirmasi tiba tepat waktu">
+												<i class="material-icons" data-toggle="tooltip" title="Konfirmasi Tiba" aria-hidden="true">&#xe0cf;</i>
+											</a>
+										<?php else : ?>
+											<a href="#konfirmasiTiba-<?= (int) $k->id; ?>" class="konfirmasi mr-3" data-toggle="modal" aria-label="Konfirmasi keterlambatan tiba">
+												<i class="material-icons" data-toggle="tooltip" title="Konfirmasi tiba" aria-hidden="true">&#xe0cf;</i>
+											</a>
+										<?php endif; ?>
 									</td>
-
-								<?php } else if ($k->status == 'ditolak') { ?>
-									<td><a href="#" class="badge badge-danger text-light"><?= $k->status ?></a></td>
+								<?php elseif ($k->status === 'ditolak') : ?>
+									<td><span class="badge badge-danger text-light"><?= html_escape($k->status); ?></span></td>
 									<td>
-										<!-- <a href="<?= base_url('home/hapustiba') ?>?id=<?= $k->id ?>" class="konfirmasi" data-toggle="tooltip" title="Hapus"><i class="material-icons" data-toggle="tooltip" title="Hapus">&#xE872;</i> </a> -->
-										<a href="#hapusAnggota-<?= $k->id ?>" class="konfirmasi" data-toggle="modal"><i class="material-icons" data-toggle="tooltip" title="Hapus">&#xE872;</i> </a>
+										<a href="#hapusAnggota-<?= (int) $k->id; ?>" class="konfirmasi" data-toggle="modal" aria-label="Hapus pengajuan ditolak">
+											<i class="material-icons" data-toggle="tooltip" title="Hapus" aria-hidden="true">&#xE872;</i>
+										</a>
 									</td>
-								<?php } else { ?>
-									<td><a href="#" class="badge badge-warning text-light"><?= $k->status ?></a></td>
+								<?php else : ?>
+									<td><span class="badge badge-warning text-light"><?= html_escape($k->status); ?></span></td>
 									<td>Mohon Tunggu...</td>
-								<?php } ?>
-								<td><?= $k->waktu_konfirmasi ?></td>
+								<?php endif; ?>
+								<td><?= html_escape($k->waktu_konfirmasi); ?></td>
 							</tr>
-						<?php endif; ?>
-					<?php endforeach; ?>
+						<?php endforeach; ?>
+					<?php endif; ?>
 				</tbody>
 			</table>
 		</div>
 	</div>
 </div>
-</div>
-<!-- Hapus Data Anggota Modal -->
-<?php $i = 0;
-$id = 1;
-foreach ($keberangkatan->result() as $k) : ?>
-	<div id="hapusAnggota-<?= $k->id ?>" class="modal fade">
-		<div class="modal-dialog" style="max-width:400px;">
+
+<?php foreach ($keberangkatan as $k) : ?>
+	<!-- Hapus Pengajuan Ditolak Modal -->
+	<div id="hapusAnggota-<?= (int) $k->id; ?>" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="hapusTibaTitle-<?= (int) $k->id; ?>" aria-hidden="true">
+		<div class="modal-dialog jcl-modal-sm" role="document">
 			<div class="modal-content">
-				<form action="<?= base_url('home/hapustiba') ?>?id=<?= $k->id ?>" method="post">
+				<form action="<?= base_url('home/hapustiba'); ?>" method="post">
+					<input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>">
 					<div class="modal-header">
-						<h4 class="modal-title">Hapus Angota</h4>
-						<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+						<h4 class="modal-title" id="hapusTibaTitle-<?= (int) $k->id; ?>">Hapus Pengajuan</h4>
+						<button type="button" class="close" data-dismiss="modal" aria-label="Tutup">&times;</button>
 					</div>
 					<div class="modal-body">
-						<p>Anda yakin ingin menghapus data anggota?</p>
+						<p>Anda yakin ingin menghapus pengajuan keberangkatan ini?</p>
 						<p class="text-warning"><small>Keputusan tidak dapat diulang.</small></p>
 					</div>
 					<div class="modal-footer">
-						<input type="button" class="btn btn-default" data-dismiss="modal" value="Batal">
-						<button type="submit" class="btn btn-danger" name="tolak" value="<?= $k->id ?>">Hapus</button>
+						<button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+						<button type="submit" class="btn btn-danger" name="tolak" value="<?= (int) $k->id; ?>">Hapus</button>
 					</div>
 				</form>
 			</div>
 		</div>
 	</div>
-<?php endforeach; ?>
 
-<?php foreach ($keberangkatan->result() as $k) : ?>
-	<!-- Konfirmasi Sukses Anggota Modal -->
-	<div id="konfirmasiTepat-<?= $k->id ?>" class="modal fade">
-		<div class="modal-dialog" style="max-width:400px;">
+	<!-- Konfirmasi Tiba Tepat Waktu Modal -->
+	<div id="konfirmasiTepat-<?= (int) $k->id; ?>" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="konfirmasiTepatTitle-<?= (int) $k->id; ?>" aria-hidden="true">
+		<div class="modal-dialog jcl-modal-sm" role="document">
 			<div class="modal-content">
-				<form action="<?= base_url('home/tiba') ?>" method="get">
+				<form action="<?= base_url('home/tiba'); ?>" method="post">
+					<input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>">
 					<div class="modal-header">
-						<h4 class="modal-title">Konfimasi</h4>
-						<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+						<h4 class="modal-title" id="konfirmasiTepatTitle-<?= (int) $k->id; ?>">Konfirmasi</h4>
+						<button type="button" class="close" data-dismiss="modal" aria-label="Tutup">&times;</button>
 					</div>
 					<div class="modal-body">
 						<p>Waktu tiba anda telah dikonfirmasi</p>
 						<p class="text-success"><small>Terima kasih.</small></p>
 					</div>
 					<div class="modal-footer">
-						<button value="<?= $k->id ?>" name="id" type="submit" class="btn btn-success">OK</button>
+						<button value="<?= (int) $k->id; ?>" name="id" type="submit" class="btn btn-success">OK</button>
 					</div>
 				</form>
 			</div>
 		</div>
 	</div>
-<?php endforeach; ?>
 
-
-<?php foreach ($keberangkatan->result() as $k) : ?>
-	<div id="konfirmasiTiba-<?= $k->id ?>" class="modal fade">
-		<div class="modal-dialog">
+	<!-- Konfirmasi Keterlambatan Modal -->
+	<div id="konfirmasiTiba-<?= (int) $k->id; ?>" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="konfirmasiTibaTitle-<?= (int) $k->id; ?>" aria-hidden="true">
+		<div class="modal-dialog" role="document">
 			<div class="modal-content">
 				<div class="row justify-content-center">
 					<div class="col-lg-10">
 						<div class="card my-5">
 							<div class="card-body p-0">
-								<!-- Nested Row within Card Body -->
 								<div class="row">
 									<div class="col-lg-6 d-none d-lg-block bg-schedule-image"></div>
 									<div class="col-lg-6">
 										<div class="p-5">
 											<div class="text-center">
-												<h1 class="h4 text-gray-900 mb-4">Form Konfirmasi Keterlambatan</h1>
+												<h4 class="h4 text-gray-900 mb-4" id="konfirmasiTibaTitle-<?= (int) $k->id; ?>">Form Konfirmasi Keterlambatan</h4>
 												<hr>
 											</div>
-											<form class="user" action="<?= base_url('home/terlambat') ?>" method="post">
-												<label for="">ID</label>
+											<form class="user" action="<?= base_url('home/terlambat'); ?>" method="post">
+												<input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>">
 												<div class="form-group">
-													<input type="text" class="form-control form-control-user" id="idKapal" aria-describedby="emailHelp" value="<?= $k->id ?>" name="id" readonly>
+													<label for="terlambat-id-<?= (int) $k->id; ?>">ID</label>
+													<input type="text" class="form-control form-control-user" id="terlambat-id-<?= (int) $k->id; ?>" value="<?= (int) $k->id; ?>" name="id" readonly>
 												</div>
 												<div class="form-group">
-													<label for="">Sebab Keterlambatan</label>
+													<label>Sebab Keterlambatan</label>
 													<div class="form-check">
 														<label class="form-check-label">
-															<input class="form-check-input" name="keterangan" type="checkbox" value="kapal rusak">
+															<input class="form-check-input js-delay-reason" name="keterangan" type="checkbox" value="kapal rusak">
 															Kapal rusak
-															<span class="form-check-sign">
-																<span class="check"></span>
-															</span>
+															<span class="form-check-sign"><span class="check"></span></span>
 														</label>
 													</div>
 													<div class="form-check">
 														<label class="form-check-label">
-															<input class="form-check-input" name="keterangan" type="checkbox" value="cuaca buruk">
+															<input class="form-check-input js-delay-reason" name="keterangan" type="checkbox" value="cuaca buruk">
 															Cuaca buruk
-															<span class="form-check-sign">
-																<span class="check"></span>
-															</span>
+															<span class="form-check-sign"><span class="check"></span></span>
 														</label>
 													</div>
 													<div class="form-check">
 														<label class="form-check-label">
-															<input class="form-check-input" type="checkbox" value="hasil tangkapan belum mencapai target" name="keterangan">
+															<input class="form-check-input js-delay-reason" name="keterangan" type="checkbox" value="hasil tangkapan belum mencapai target">
 															Minim target
-															<span class="form-check-sign">
-																<span class="check"></span>
-															</span>
+															<span class="form-check-sign"><span class="check"></span></span>
 														</label>
 													</div>
 													<button type="submit" class="btn btn-warning btn-user btn-block btn-round">
-														Konfimasi
+														Konfirmasi
 													</button>
-													<a href="#" class="btn btn-danger btn-user btn-block btn-round" class="close" data-dismiss="modal" aria-hidden="true">
+													<button type="button" class="btn btn-danger btn-user btn-block btn-round" data-dismiss="modal">
 														Batal
-													</a>
+													</button>
 												</div>
 											</form>
 											<hr>

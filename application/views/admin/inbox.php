@@ -1,24 +1,26 @@
-<!-- content -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-<link href="<?php echo base_url() ?>assets/css/profil.css" rel="stylesheet" />
-<div class="container-fluid p-5 mt-5" style="min-height:100vh;">
-	<?php if ($konfirmasi[0] != "kosong") : ?>
+<div class="container-fluid p-5 mt-5 jcl-min-h-screen">
+	<?= $this->session->flashdata('message'); ?>
+	<?php if (empty($konfirmasi)) : ?>
+		<div class="card shadow-sm text-center p-5">
+			<div class="card-body">
+				<h4 class="card-title mb-2">Tidak ada pesan masuk</h4>
+				<p class="text-muted mb-0">Belum ada pengajuan keberangkatan yang menunggu konfirmasi.</p>
+			</div>
+		</div>
+	<?php else : ?>
 		<div class="row">
-			<?php for ($i = 0; $i < count($konfirmasi); $i++) : ?>
-				<?php foreach ($konfirmasi[$i]->result() as $konfir) : ?>
-					<div class="col-xl-3 col-md-6 mb-4">
-						<div class="card card-nav-tabs text-center p-1">
-							<div class="mt-3 card-header card-header-primary">
-							</div>
-							<div class="card-body">
-								<h4 class="card-title">ID <?= $konfir->id ?></h4>
-								<a href="<?php echo base_url() ?>admin/pesan?id=<?= $konfir->id ?>" class="btn btn-primary">Check</a>
-								<span class="badge badge-danger badge-counter" style="position: absolute;">1</span>
-							</div>
+			<?php foreach ($konfirmasi as $konfir) : ?>
+				<div class="col-xl-3 col-md-6 mb-4">
+					<div class="card card-nav-tabs text-center p-1">
+						<div class="mt-3 card-header card-header-primary"></div>
+						<div class="card-body">
+							<h4 class="card-title">ID <?= (int) $konfir->id; ?></h4>
+							<a href="<?= base_url('admin/pesan?id=' . (int) $konfir->id); ?>" class="btn btn-primary">Check</a>
+							<span class="badge badge-danger badge-counter jcl-badge-float">1</span>
 						</div>
 					</div>
-				<?php endforeach; ?>
-			<?php endfor; ?>
+				</div>
+			<?php endforeach; ?>
 		</div>
 	<?php endif; ?>
 </div>
