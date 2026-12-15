@@ -1,135 +1,138 @@
-<!-- content -->
-<link href="<?php echo base_url() ?>assets/css/profil.css" rel="stylesheet" />
 <div class="container-fluid p-5 mt-5">
+	<?= $this->session->flashdata('message'); ?>
 	<div class="user-profle">
-		<div class="row">
-			<div class="col-md-8">
-				<div class="card">
-					<div class="card-header text-primary">
-						<h5 class="title">Edit Profile</h5>
-					</div>
-					<div class="card-body">
-						<form class="p-2" method="post" action="<?= base_url('home/edit_profile') ?>" enctype="multipart/form-data">
+		<form method="post" action="<?= base_url('home/edit_profile'); ?>" enctype="multipart/form-data">
+			<input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>">
+			<div class="row">
+				<div class="col-md-8">
+					<div class="card">
+						<div class="card-header text-primary">
+							<h5 class="title">Edit Profile</h5>
+						</div>
+						<div class="card-body p-3">
 							<div class="row">
 								<div class="col-md-5 pr-1">
 									<div class="form-group">
-										<h6>ID Kapal</h6>
-										<input type="text" class="form-control" disabled="" placeholder="Company" value="<?= $user['id_kapal'] ?>">
-									</div>
-								</div>
-								<div class="col-md-3  pr-1">
-									<div class="form-group">
-										<h6>Nama</h6>
-										<input type="text" name="nama" class="form-control" placeholder="Username" required>
-									</div>
-								</div>
-								<div class="col-md-4 pr-1">
-									<div class="form-group">
-										<h6 for="exampleInputEmail1">Email</h6>
-										<input name="email" type="email" class="form-control" value="<?= $user['email'] ?>" placeholder="Email" readonly>
-									</div>
-								</div>
-							</div>
-							<div class="row">
-								<div class="col-md-5 pr-1">
-									<div class="form-group">
-										<h6>Status</h6>
-										<input type="text" name="status" class="form-control" placeholder="Status">
+										<label for="member-id-kapal" class="jcl-field-label">ID Kapal</label>
+										<input type="text" id="member-id-kapal" class="form-control" disabled value="<?= html_escape($user['id_kapal']); ?>">
 									</div>
 								</div>
 								<div class="col-md-3 pr-1">
 									<div class="form-group">
-										<h6>Agama</h6>
-										<input type="text" name="agama" class="form-control" placeholder="Agama" required>
+										<label for="member-nama" class="jcl-field-label">Nama</label>
+										<input type="text" id="member-nama" name="nama" class="form-control" placeholder="Nama" value="<?= set_value('nama', $user['nama']); ?>" required>
+										<?= form_error('nama', '<small class="text-danger">', '</small>'); ?>
 									</div>
 								</div>
 								<div class="col-md-4 pr-1">
 									<div class="form-group">
-										<h6>No HP/Telp</h6>
-										<input type="number" name="no_hp" class="form-control" placeholder="No HP/Telp" required>
+										<label for="member-email" class="jcl-field-label">Email</label>
+										<input id="member-email" name="email" type="email" class="form-control" value="<?= html_escape($user['email']); ?>" readonly>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-5 pr-1">
+									<div class="form-group">
+										<label for="member-status" class="jcl-field-label">Status</label>
+										<input type="text" id="member-status" name="status" class="form-control" placeholder="Status" value="<?= set_value('status', $user['status']); ?>">
+									</div>
+								</div>
+								<div class="col-md-3 pr-1">
+									<div class="form-group">
+										<label for="member-agama" class="jcl-field-label">Agama</label>
+										<input type="text" id="member-agama" name="agama" class="form-control" placeholder="Agama" value="<?= set_value('agama', $user['agama']); ?>" required>
+										<?= form_error('agama', '<small class="text-danger">', '</small>'); ?>
+									</div>
+								</div>
+								<div class="col-md-4 pr-1">
+									<div class="form-group">
+										<label for="member-nohp" class="jcl-field-label">No HP/Telp</label>
+										<input type="tel" id="member-nohp" name="no_hp" class="form-control" placeholder="No HP/Telp" value="<?= set_value('no_hp', $user['no_hp']); ?>" maxlength="12" required>
+										<?= form_error('no_hp', '<small class="text-danger">', '</small>'); ?>
 									</div>
 								</div>
 							</div>
 							<div class="row">
 								<div class="col-md-6 pr-1">
 									<div class="form-group">
-										<h6>Password</h6>
-										<input type="password" name="password" class="form-control" placeholder="Password" required>
+										<label for="member-password" class="jcl-field-label">Password</label>
+										<input type="password" id="member-password" name="password" class="form-control" placeholder="Kosongkan jika tidak diubah">
+										<?= form_error('password', '<small class="text-danger">', '</small>'); ?>
 									</div>
 								</div>
 								<div class="col-md-6 pr-1">
 									<div class="form-group">
-										<h6>Confirm Password</h6>
-										<input type="password" name="password1" class="form-control" placeholder="Password" required>
+										<label for="member-password1" class="jcl-field-label">Confirm Password</label>
+										<input type="password" id="member-password1" name="password1" class="form-control" placeholder="Konfirmasi Password">
+										<?= form_error('password1', '<small class="text-danger">', '</small>'); ?>
 									</div>
 								</div>
 							</div>
 							<div class="row">
 								<div class="col-md-12 pr-1">
 									<div class="form-group">
-										<h6>Alamat</h6>
-										<input type="text" name="alamat" class="form-control" placeholder="Home Address" value="<?= $user['alamat'] ?>" required>
+										<label for="member-alamat" class="jcl-field-label">Alamat</label>
+										<input type="text" id="member-alamat" name="alamat" class="form-control" placeholder="Alamat Rumah" value="<?= set_value('alamat', $user['alamat']); ?>" required>
+										<?= form_error('alamat', '<small class="text-danger">', '</small>'); ?>
 									</div>
 								</div>
 							</div>
 							<div class="row">
 								<div class="col-md-6 pr-1">
 									<div class="form-group">
-										<h6>Negara</h6>
-										<input type="text" class="form-control" name="negara" placeholder="Negara" value="<?= $user['negara'] ?>">
+										<label for="member-negara" class="jcl-field-label">Negara</label>
+										<input type="text" id="member-negara" class="form-control" name="negara" placeholder="Negara" value="<?= set_value('negara', $user['negara']); ?>">
 									</div>
 								</div>
 								<div class="col-md-6 pr-1">
 									<div class="form-group">
-										<h6>Kode Pos</h6>
-										<input type="number" class="form-control" name="kode_pos" placeholder="1234567" value="<?= $user['kode_pos'] ?>">
+										<label for="member-kodepos" class="jcl-field-label">Kode Pos</label>
+										<input type="number" id="member-kodepos" class="form-control" name="kode_pos" placeholder="Kode Pos (5 digit)" value="<?= set_value('kode_pos', $user['kode_pos']); ?>">
 									</div>
 								</div>
 							</div>
 							<div class="row col pr-1">
-								<h6>Gambar Profil</h6><br>
+								<label for="memberFotoProfil" class="jcl-field-label">Gambar Profil</label>
 							</div>
-							<div class="row col pr-1">
+							<div class="row col pr-1 mb-3">
 								<div class="input-group form-control">
 									<div class="custom-file">
-										<input type="file" name="foto" ass="custom-file-input" id="inputGroupFile01" aria-describedby="inputGroupFileAddon01">
+										<input type="file" name="foto" class="custom-file-input" id="memberFotoProfil" accept="image/png,image/jpeg,image/gif">
 									</div>
 								</div>
 							</div>
-
 							<div class="row">
 								<div class="col-md-12">
 									<div class="form-group">
-										<h6>Deskripsi</h6>
-										<textarea rows="4" cols="80" class="form-control" name="deskripsi" placeholder="Ceritakan deskripsimu"></textarea>
+										<label for="member-deskripsi" class="jcl-field-label">Deskripsi</label>
+										<textarea id="member-deskripsi" rows="4" cols="80" class="form-control" name="deskripsi" placeholder="Ceritakan deskripsimu"><?= set_value('deskripsi', $user['deskripsi']); ?></textarea>
 									</div>
 								</div>
 							</div>
+						</div>
 					</div>
 				</div>
-			</div>
-			<div class="col-md-4">
-				<div class="card card-user">
-					<div class="belakang">
-						<img src="<?php echo base_url() ?>assets/img/header.jpg" alt="...">
-					</div>
-					<div class="card-body">
-						<div class="author">
-							<div class="form-group shadow-none ">
-								<img class="avatar border-gray rounded-circle" src="<?php echo base_url('assets/profil/' . $user['gambar']) ?>" alt="...">
-								<h5 class="title text-primary"><?= $user['nama'] ?></h5>
-							</div>
-							<div>
-								<button type="submit" class="btn btn-success">Simpan</button>
-								<a href="<?php echo base_url('home/cek_profile') ?>" class="btn btn-danger">Batal</a>
+				<div class="col-md-4">
+					<div class="card card-user">
+						<div class="belakang">
+							<img src="<?= base_url('assets/img/header.jpg'); ?>" alt="Banner profil">
+						</div>
+						<div class="card-body">
+							<div class="author">
+								<div class="form-group shadow-none">
+									<img class="avatar border-gray rounded-circle" src="<?= base_url('assets/profil/' . html_escape($user['gambar'])); ?>" alt="Foto <?= html_escape($user['nama']); ?>">
+									<h5 class="title text-primary"><?= html_escape($user['nama']); ?></h5>
+								</div>
+								<div>
+									<button type="submit" class="btn btn-success">Simpan</button>
+									<a href="<?= base_url('home/cek_profile'); ?>" class="btn btn-danger">Batal</a>
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
 			</div>
-		</div>
 		</form>
 	</div>
 </div>
-</div>
-<!-- /content -->

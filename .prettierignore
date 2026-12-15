@@ -1,0 +1,10 @@
+node_modules/
+system/
+assets/vendor/
+assets/css/bootstrap.min.css
+assets/css/now-ui-kit*.css
+assets/js/core/
+assets/js/plugins/
+assets/js/now-ui-kit*.js
+assets/demo/
+assets/scss/

@@ -72,18 +72,6 @@ body {
     background-color: #fff
 }
 
-.bg-schedule-image {
-    background: url(https://images.pexels.com/photos/2131904/pexels-photo-2131904.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940);
-    background-position: center;
-    background-size: cover
-}
-
-.bg-preview-image {
-    background: url(https://images.pexels.com/photos/2131967/pexels-photo-2131967.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940);
-    background-position: center;
-    background-size: cover
-}
-
 [tabindex="-1"]:focus {
     outline: 0 !important
 }

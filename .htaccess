@@ -1,4 +1,12 @@
 RewriteEngine On
+RewriteBase /
+
+# Block direct HTTP access to sensitive configuration and metadata files
+<FilesMatch "^(\.env|\.env\.example|\.gitignore|\.editorconfig|composer\.(json|lock)|package(-lock)?\.json|justchecklist\.sql|eslint\.config\.mjs|\.prettier.*)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ index.php/$1 [L]

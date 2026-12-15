@@ -1,85 +1,69 @@
-<style>
-    #title {
-        margin-top: 50px;
-        margin-left: 40px;
-        margin-right: 80px;
-        margin-bottom: 40px;
-        font-size: 28px;
-        border-bottom: 2px solid black;
-    }
+<!DOCTYPE html>
+<html lang="id">
 
-    .table {
-        padding: 20px;
-    }
-</style>
-<?php
-$data = $tb_member[0];
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Profil Anggota - <?= html_escape($member['nama']); ?></title>
+	<link rel="stylesheet" href="<?= base_url('assets/css/bootstrap.min.css'); ?>">
+	<link rel="stylesheet" href="<?= base_url('assets/css/style.css'); ?>">
+</head>
 
-?>
-<section id="title">
-    <div>
-        <p>Profil Anggota</p>
-    </div>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
-</section>
-
-<body>
-    <div class="container">
-        <table class="table mt-2 data">
-            <tbody>
-                <tr>
-                    <td>ID </td>
-                    <td><?= $data['id'] ?></td>
-                </tr>
-                <tr>
-                    <td>NAMA</td>
-                    <td><?= $data['nama'] ?></td>
-                </tr>
-                <tr>
-                    <td>AGAMA</td>
-                    <td><?= $data['agama'] ?></td>
-                </tr>
-                <tr>
-                    <td>STATUS</td>
-                    <td><?= $data['status'] ?></td>
-                </tr>
-                <tr>
-                    <td>EMAIL</td>
-                    <td><?= $data['email'] ?></td>
-                </tr>
-                <tr>
-                    <td>NoHP/TELP</td>
-                    <td><?= $data['noHp'] ?></td>
-                </tr>
-                <tr>
-                    <td>Alamat</td>
-                    <td><?= $data['alamat'] ?></td>
-                </tr>
-                <tr>
-                    <td>NEGARA</td>
-                    <td><?= $data['negara'] ?></td>
-                </tr>
-                <tr>
-                    <td>KOTA/KABUPATEN</td>
-                    <td><?= $data['kotakabupaten'] ?></td>
-                </tr>
-                <tr>
-                    <td>KODE POS</td>
-                    <td><?= $data['kodepos'] ?></td>
-                </tr>
-                <tr>
-                    <td>DESKRIPSI</td>
-                    <td><?= $data['deskripsi'] ?></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-    <script type="text/javascript">
-        window.print();
-    </script>
+<body data-auto-print="true">
+	<header id="title" class="jcl-print-title">
+		<h1>Profil Anggota</h1>
+	</header>
+	<main class="container">
+		<table class="table mt-2 data jcl-print-table">
+			<tbody>
+				<tr>
+					<th scope="row">ID</th>
+					<td><?= (int) $member['id']; ?></td>
+				</tr>
+				<tr>
+					<th scope="row">NAMA</th>
+					<td><?= html_escape($member['nama']); ?></td>
+				</tr>
+				<tr>
+					<th scope="row">AGAMA</th>
+					<td><?= html_escape($member['agama']); ?></td>
+				</tr>
+				<tr>
+					<th scope="row">STATUS</th>
+					<td><?= html_escape($member['status']); ?></td>
+				</tr>
+				<tr>
+					<th scope="row">EMAIL</th>
+					<td><?= html_escape($member['email']); ?></td>
+				</tr>
+				<tr>
+					<th scope="row">NoHP/TELP</th>
+					<td><?= html_escape($member['noHp']); ?></td>
+				</tr>
+				<tr>
+					<th scope="row">ALAMAT</th>
+					<td><?= html_escape($member['alamat']); ?></td>
+				</tr>
+				<tr>
+					<th scope="row">NEGARA</th>
+					<td><?= html_escape($member['negara']); ?></td>
+				</tr>
+				<tr>
+					<th scope="row">KOTA/KABUPATEN</th>
+					<td><?= html_escape($member['kotakabupaten']); ?></td>
+				</tr>
+				<tr>
+					<th scope="row">KODE POS</th>
+					<td><?= html_escape($member['kodepos']); ?></td>
+				</tr>
+				<tr>
+					<th scope="row">DESKRIPSI</th>
+					<td><?= html_escape($member['deskripsi']); ?></td>
+				</tr>
+			</tbody>
+		</table>
+	</main>
+	<script src="<?= base_url('assets/js/app.js'); ?>"></script>
 </body>
+
+</html>

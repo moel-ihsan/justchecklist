@@ -53,7 +53,35 @@
  *
  * NOTE: If you change these, also change the error_reporting() code below
  */
-	define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'development');
+// Load optional local .env file without overriding OS environment variables
+$envFile = __DIR__ . DIRECTORY_SEPARATOR . '.env';
+if (is_file($envFile) && is_readable($envFile))
+{
+	foreach (file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line)
+	{
+		$trimmed = trim($line);
+		if ($trimmed === '' || strpos($trimmed, '#') === 0 || strpos($trimmed, '=') === FALSE)
+		{
+			continue;
+		}
+		list($key, $val) = explode('=', $trimmed, 2);
+		$key = trim($key);
+		$val = trim($val, " \t\n\r\0\x0B\"'");
+		if ($key !== '' && getenv($key) === FALSE)
+		{
+			putenv($key . '=' . $val);
+			$_ENV[$key] = $val;
+			$_SERVER[$key] = $val;
+		}
+	}
+}
+
+$ciEnv = getenv('CI_ENV');
+if ($ciEnv === FALSE || $ciEnv === '')
+{
+	$ciEnv = isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'development';
+}
+define('ENVIRONMENT', $ciEnv);
 
 /*
  *---------------------------------------------------------------
@@ -66,7 +94,7 @@
 switch (ENVIRONMENT)
 {
 	case 'development':
-		error_reporting(-1);
+		error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 		ini_set('display_errors', 1);
 	break;
 

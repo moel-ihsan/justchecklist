@@ -1,45 +1,43 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
-    <title>Data Anggota</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+	<title>Data Anggota</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="<?= base_url('assets/css/bootstrap.min.css'); ?>">
 </head>
 
-<body>
-    <div class="container">
-        <h2 align="center" class="mt-5">DAFTAR ANGGOTA</h2>
-        <table class="table">
-            <th>ID</th>
-            <th>NAMA</th>
-            <th>EMAIL</th>
-            <th>No.HP/TELP</th>
-            </tr>
-            <?php
-            $no = 1;
-            foreach ($tb_member as $mbr) :
-                ?>
-                <tr>
-                    <td><?php echo $no++ ?></td>
-                    <td>
-                        <img class="avatar border-gray rounded-circle" src="<?php echo base_url("assets/foto/" . $mbr['foto']); ?>" width="50px" height="50px">
-                    </td>
-                    <td><?php echo $mbr['nama'];  ?></td>
-                    <td><?php echo $mbr['email']; ?></td>
-                    <td><?php echo $mbr['noHp']; ?></td>
-                </tr>
-            <?php endforeach; ?>
-        </table>
-    </div>
-    <script type="text/javascript">
-        window.print();
-    </script>
+<body data-auto-print="true">
+	<main class="container">
+		<h1 class="h2 text-center mt-5 mb-4">DAFTAR ANGGOTA</h1>
+		<table class="table">
+			<thead>
+				<tr>
+					<th scope="col">No</th>
+					<th scope="col">Foto</th>
+					<th scope="col">Nama</th>
+					<th scope="col">Email</th>
+					<th scope="col">No.HP/Telp</th>
+				</tr>
+			</thead>
+			<tbody>
+				<?php $no = 1; ?>
+				<?php foreach ($tb_member as $mbr) : ?>
+					<tr>
+						<td><?= $no++; ?></td>
+						<td>
+							<img class="avatar border-gray rounded-circle" src="<?= base_url('assets/foto/' . html_escape($mbr['foto'])); ?>" width="50" height="50" alt="Foto <?= html_escape($mbr['nama']); ?>">
+						</td>
+						<td><?= html_escape($mbr['nama']); ?></td>
+						<td><?= html_escape($mbr['email']); ?></td>
+						<td><?= html_escape($mbr['noHp']); ?></td>
+					</tr>
+				<?php endforeach; ?>
+			</tbody>
+		</table>
+	</main>
+	<script src="<?= base_url('assets/js/app.js'); ?>"></script>
 </body>
 
 </html>
