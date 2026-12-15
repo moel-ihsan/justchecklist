@@ -2,7 +2,7 @@
 
 **JustCheckList** adalah aplikasi web pencatatan, verifikasi keberangkatan, dan pemantauan keterlambatan kapal nelayan di pelabuhan berbasis **CodeIgniter 3 (PHP)** dan **MySQL/MariaDB**.
 
-- **Live Demo:** `[URL live demo akan diperbarui setelah deploy ke InfinityFree]`
+- **Live Demo:** http://justchecklist.rf.gd
 
 ---
 
