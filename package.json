@@ -1,0 +1,16 @@
+{
+  "name": "justchecklist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Code quality tooling (ESLint & Prettier) for JustCheckList custom frontend assets",
+  "scripts": {
+    "lint": "eslint assets/js/app.js",
+    "format": "prettier --write assets/js/app.js assets/css/style.css assets/css/grafik.css assets/css/profil.css",
+    "format:check": "prettier --check assets/js/app.js assets/css/style.css assets/css/grafik.css assets/css/profil.css"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "prettier": "^3.3.0"
+  }
+}
