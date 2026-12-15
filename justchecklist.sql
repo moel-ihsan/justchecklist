@@ -1,11 +1,8 @@
 -- JustCheckList SQL Schema & Seed Data
--- Compatible with MySQL, MariaDB, and TiDB Cloud (inline PRIMARY KEY & AUTO_INCREMENT)
+-- Compatible with MySQL, MariaDB, InfinityFree phpMyAdmin, and TiDB Cloud
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET time_zone = "+00:00";
-
-CREATE DATABASE IF NOT EXISTS `justchecklist` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE `justchecklist`;
 
 DROP TABLE IF EXISTS `anggota`;
 DROP TABLE IF EXISTS `keberangkatan`;

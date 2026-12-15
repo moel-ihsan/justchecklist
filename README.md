@@ -2,7 +2,7 @@
 
 **JustCheckList** adalah aplikasi web pencatatan, verifikasi keberangkatan, dan pemantauan keterlambatan kapal nelayan di pelabuhan berbasis **CodeIgniter 3 (PHP)** dan **MySQL/MariaDB**.
 
-- **Live Demo:** `[URL live demo akan diperbarui setelah deploy ke Render]`
+- **Live Demo:** `[URL live demo akan diperbarui setelah deploy ke InfinityFree]`
 
 ---
 
@@ -87,11 +87,11 @@
 ```text
 justchecklist/
 ├── index.php                     # Entry point CodeIgniter + loader .env
-├── .htaccess                     # Apache URL rewrite (clean URL)
+├── .htaccess                     # Apache URL rewrite + proteksi file sensitif
 ├── .env.example                  # Template konfigurasi environment
 ├── justchecklist.sql             # Skema & seed data MySQL/MariaDB
-├── Dockerfile                    # Image produksi PHP 8.2 + Apache (Render)
-├── render.yaml                   # Blueprint deploy otomatis Render
+├── .github/
+│   └── workflows/deploy.yml      # Auto-deploy FTP ke InfinityFree via GitHub Actions
 ├── package.json                  # Script ESLint & Prettier
 ├── docs/
 │   └── UX-RECOMMENDATIONS.md     # Rekomendasi peningkatan UI/UX visual
