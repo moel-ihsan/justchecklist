@@ -9,7 +9,7 @@
 						<div class="col-lg-6">
 							<div class="p-5">
 								<div class="text-center">
-									<h1 class="h4 text-gray-900 mb-4">Form Keberangkatan</h1>
+									<h1 class="h4 text-gray-900 text-uppercase mb-4">Form Keberangkatan</h1>
 									<hr>
 								</div>
 								<form class="user" action="<?= base_url('home/insertBerangkat'); ?>" method="post">

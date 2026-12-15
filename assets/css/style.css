@@ -31,6 +31,11 @@ select:focus-visible {
 	outline-offset: 2px;
 }
 
+/* Prevent Bootstrap tooltips from intercepting clicks on avatar/action links */
+.tooltip {
+	pointer-events: none;
+}
+
 /* Shared layout & hero helpers extracted from inline styles */
 .jcl-min-h-screen {
 	min-height: 100vh;
@@ -89,8 +94,8 @@ select:focus-visible {
 	color: var(--jcl-icon-muted);
 }
 
-.jcl-chart-header {
-	background: var(--jcl-header-bg);
+.card .card-header.jcl-chart-header {
+	background-color: var(--jcl-header-bg);
 	border-radius: var(--jcl-radius-lg);
 }
 

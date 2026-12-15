@@ -32,7 +32,7 @@
 							<tr>
 								<td><?= $no++; ?></td>
 								<td>
-									<a href="#cekAnggota-<?= (int) $anggota->id; ?>" class="view" data-toggle="modal" aria-label="Lihat profil <?= html_escape($anggota->nama); ?>">
+									<a href="#cekAnggota-<?= (int) $anggota->id; ?>" data-target="#cekAnggota-<?= (int) $anggota->id; ?>" class="view" data-toggle="modal" aria-label="Lihat profil <?= html_escape($anggota->nama); ?>">
 										<img class="gambar" src="<?= base_url('assets/profil/' . html_escape($anggota->gambar)); ?>" alt="Foto <?= html_escape($anggota->nama); ?>" rel="tooltip" title="Klik di sini untuk melihat profil" data-placement="top" />
 									</a>
 								</td>
