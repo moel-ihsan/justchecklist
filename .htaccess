@@ -3,8 +3,13 @@ RewriteBase /
 
 # Block direct HTTP access to sensitive configuration and metadata files
 <FilesMatch "^(\.env|\.env\.example|\.gitignore|\.editorconfig|composer\.(json|lock)|package(-lock)?\.json|justchecklist\.sql|eslint\.config\.mjs|\.prettier.*)$">
-    Order allow,deny
-    Deny from all
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
 </FilesMatch>
 
 RewriteCond %{REQUEST_FILENAME} !-f

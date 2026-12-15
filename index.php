@@ -53,7 +53,38 @@
  *
  * NOTE: If you change these, also change the error_reporting() code below
  */
-// Load optional local .env file without overriding OS environment variables
+// Prevent PHP 8.1+ mysqli from throwing uncaught exceptions before CodeIgniter handles DB errors
+if (function_exists('mysqli_report'))
+{
+	mysqli_report(MYSQLI_REPORT_OFF);
+}
+
+// Safe environment variable reader (works even when putenv/getenv are disabled on shared hosting)
+if ( ! function_exists('jcl_env'))
+{
+	function jcl_env($key, $default = NULL)
+	{
+		if (array_key_exists($key, $_ENV))
+		{
+			return $_ENV[$key];
+		}
+		if (array_key_exists($key, $_SERVER))
+		{
+			return $_SERVER[$key];
+		}
+		if (function_exists('getenv'))
+		{
+			$val = getenv($key);
+			if ($val !== FALSE)
+			{
+				return $val;
+			}
+		}
+		return $default;
+	}
+}
+
+// Load optional local .env file without calling putenv() (disabled on some shared hosts like InfinityFree)
 $envFile = __DIR__ . DIRECTORY_SEPARATOR . '.env';
 if (is_file($envFile) && is_readable($envFile))
 {
@@ -67,19 +98,18 @@ if (is_file($envFile) && is_readable($envFile))
 		list($key, $val) = explode('=', $trimmed, 2);
 		$key = trim($key);
 		$val = trim($val, " \t\n\r\0\x0B\"'");
-		if ($key !== '' && getenv($key) === FALSE)
+		if ($key !== '' && jcl_env($key, NULL) === NULL)
 		{
-			putenv($key . '=' . $val);
 			$_ENV[$key] = $val;
 			$_SERVER[$key] = $val;
 		}
 	}
 }
 
-$ciEnv = getenv('CI_ENV');
-if ($ciEnv === FALSE || $ciEnv === '')
+$ciEnv = jcl_env('CI_ENV', 'development');
+if ($ciEnv === NULL || $ciEnv === '')
 {
-	$ciEnv = isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'development';
+	$ciEnv = 'development';
 }
 define('ENVIRONMENT', $ciEnv);
 

@@ -38,3 +38,5 @@ jobs:
             .prettierignore
             justchecklist.sql
             .editorconfig
+            assets/vendor/fontawesome-free/**
+            assets/scss/**
