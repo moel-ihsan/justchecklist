@@ -29,8 +29,8 @@ $is_https = (
 	|| (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443)
 );
 
-$app_url = getenv('APP_URL');
-if ($app_url !== FALSE && $app_url !== '')
+$app_url = function_exists('jcl_env') ? jcl_env('APP_URL', '') : '';
+if ($app_url !== NULL && $app_url !== '')
 {
 	$config['base_url'] = rtrim($app_url, '/') . '/';
 }
@@ -343,7 +343,7 @@ $config['cache_query_string'] = FALSE;
 | https://codeigniter.com/user_guide/libraries/encryption.html
 |
 */
-$config['encryption_key'] = getenv('APP_KEY') ?: 'justchecklist-dev-key-change-in-production';
+$config['encryption_key'] = (function_exists('jcl_env') ? jcl_env('APP_KEY', '') : '') ?: 'justchecklist-dev-key-change-in-production';
 
 /*
 |--------------------------------------------------------------------------
@@ -399,7 +399,14 @@ $config['encryption_key'] = getenv('APP_KEY') ?: 'justchecklist-dev-key-change-i
 $config['sess_driver'] = 'files';
 $config['sess_cookie_name'] = 'ci_session';
 $config['sess_expiration'] = 7200;
-$config['sess_save_path'] = sys_get_temp_dir();
+$sess_save_dir = APPPATH . 'cache' . DIRECTORY_SEPARATOR . 'sessions';
+if ( ! is_dir($sess_save_dir))
+{
+	@mkdir($sess_save_dir, 0700, TRUE);
+}
+$config['sess_save_path'] = is_dir($sess_save_dir) && is_writable($sess_save_dir)
+	? $sess_save_dir
+	: APPPATH . 'cache';
 $config['sess_match_ip'] = FALSE;
 $config['sess_time_to_update'] = 300;
 $config['sess_regenerate_destroy'] = FALSE;
@@ -539,4 +546,4 @@ $config['rewrite_short_tags'] = FALSE;
 | Comma-separated:	'10.0.1.200,192.168.5.0/24'
 | Array:		array('10.0.1.200', '192.168.5.0/24')
 */
-$config['proxy_ips'] = getenv('PROXY_IPS') ?: '';
+$config['proxy_ips'] = (function_exists('jcl_env') ? jcl_env('PROXY_IPS', '') : '') ?: '';

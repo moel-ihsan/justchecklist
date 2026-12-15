@@ -73,13 +73,17 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $active_group = 'default';
 $query_builder = TRUE;
 
-$db_host = getenv('DB_HOST') ?: 'localhost';
-$db_port = getenv('DB_PORT') ?: 3306;
-$db_user = getenv('DB_USER') ?: 'root';
-$db_pass = getenv('DB_PASS') !== FALSE ? getenv('DB_PASS') : '';
-$db_name = getenv('DB_NAME') ?: 'justchecklist';
-$db_ssl  = filter_var(getenv('DB_SSL') ?: 'false', FILTER_VALIDATE_BOOLEAN);
-$db_ssl_ca = getenv('DB_SSL_CA') ?: '/etc/ssl/certs/ca-certificates.crt';
+$env_reader = function ($key, $default = '') {
+	return function_exists('jcl_env') ? jcl_env($key, $default) : $default;
+};
+
+$db_host   = $env_reader('DB_HOST', 'localhost') ?: 'localhost';
+$db_port   = $env_reader('DB_PORT', '3306') ?: '3306';
+$db_user   = $env_reader('DB_USER', 'root') ?: 'root';
+$db_pass   = (string) $env_reader('DB_PASS', '');
+$db_name   = $env_reader('DB_NAME', 'justchecklist') ?: 'justchecklist';
+$db_ssl    = filter_var($env_reader('DB_SSL', 'false') ?: 'false', FILTER_VALIDATE_BOOLEAN);
+$db_ssl_ca = $env_reader('DB_SSL_CA', '/etc/ssl/certs/ca-certificates.crt') ?: '/etc/ssl/certs/ca-certificates.crt';
 
 $db['default'] = array(
 	'dsn'	=> '',
