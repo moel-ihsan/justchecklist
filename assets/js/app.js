@@ -273,7 +273,7 @@
 		const gridColor = 'rgba(17, 24, 39, 0.06)';
 		const tickColor = '#647084';
 		const monoFont = "'JetBrains Mono', monospace";
-		const sansFont = "'Plus Jakarta Sans', sans-serif";
+		const sansFont = "'Source Sans 3', sans-serif";
 
 		const barCanvas = document.getElementById('bar-chart');
 		if (barCanvas) {

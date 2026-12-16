@@ -1,7 +1,7 @@
 /* ==========================================================================
    JustCheckList Design System
    Direction: Harbor Operations Log (Ink Light neutrals + Slate-blue #435d7d)
-   Typography: Plus Jakarta Sans (UI) + JetBrains Mono (tabular IDs, dates, counts)
+   Typography: Sora (headings) + Source Sans 3 (UI) + JetBrains Mono (tabular IDs, dates, counts)
    ========================================================================== */
 
 :root {
@@ -40,7 +40,8 @@
 	--jcl-danger-border: rgba(220, 38, 38, 0.22);
 
 	/* Typography */
-	--jcl-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--jcl-font-display: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--jcl-font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 	--jcl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
 	/* Spacing scale (4px grid) */
@@ -111,10 +112,10 @@ h3,
 h4,
 h5,
 h6 {
-	font-family: var(--jcl-font-sans);
-	font-weight: 500;
+	font-family: var(--jcl-font-display);
+	font-weight: 600;
 	color: var(--jcl-text);
-	letter-spacing: -0.01em;
+	letter-spacing: -0.015em;
 }
 
 .jcl-mono {
@@ -1269,9 +1270,10 @@ textarea.form-control {
 }
 
 .jcl-auth-brand {
+	font-family: var(--jcl-font-display);
 	font-size: 15px;
 	font-weight: 600;
-	letter-spacing: 0.02em;
+	letter-spacing: 0.01em;
 	color: rgba(255, 255, 255, 0.94);
 }
 

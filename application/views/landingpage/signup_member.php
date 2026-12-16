@@ -37,16 +37,17 @@
 					<?= form_error('email', '<small class="jcl-auth-error">', '</small>'); ?>
 				</div>
 
-				<div class="jcl-auth-field">
-					<label for="member-alamat" class="jcl-auth-label">Alamat</label>
-					<div class="jcl-auth-input-wrap">
-						<span class="jcl-auth-input-icon"><?= jcl_icon('map-pin', 16); ?></span>
-						<input type="text" id="member-alamat" class="jcl-auth-input" name="alamat" placeholder="Alamat domisili" value="<?= set_value('alamat'); ?>" autocomplete="street-address" required>
-					</div>
-					<?= form_error('alamat', '<small class="jcl-auth-error">', '</small>'); ?>
-				</div>
-
 				<div class="row">
+					<div class="col-sm-6">
+						<div class="jcl-auth-field">
+							<label for="member-alamat" class="jcl-auth-label">Alamat</label>
+							<div class="jcl-auth-input-wrap">
+								<span class="jcl-auth-input-icon"><?= jcl_icon('map-pin', 16); ?></span>
+								<input type="text" id="member-alamat" class="jcl-auth-input" name="alamat" placeholder="Alamat domisili" value="<?= set_value('alamat'); ?>" autocomplete="street-address" required>
+							</div>
+							<?= form_error('alamat', '<small class="jcl-auth-error">', '</small>'); ?>
+						</div>
+					</div>
 					<div class="col-sm-6">
 						<div class="jcl-auth-field">
 							<label for="member-nohp" class="jcl-auth-label">No. HP/Telp</label>
@@ -55,15 +56,6 @@
 								<input type="tel" id="member-nohp" class="jcl-auth-input" name="nohp" placeholder="08xxxxxxxxxx" value="<?= set_value('nohp'); ?>" maxlength="12" autocomplete="tel" required>
 							</div>
 							<?= form_error('nohp', '<small class="jcl-auth-error">', '</small>'); ?>
-						</div>
-					</div>
-					<div class="col-sm-6">
-						<div class="jcl-auth-field">
-							<label for="id_kapal" class="jcl-auth-label">ID Kapal (otomatis)</label>
-							<div class="jcl-auth-input-wrap">
-								<span class="jcl-auth-input-icon"><?= jcl_icon('key', 16); ?></span>
-								<input type="text" id="id_kapal" class="jcl-auth-input jcl-mono" name="id_kapal" value="<?= isset($next_id_kapal) ? (int) $next_id_kapal : ''; ?>" readonly>
-							</div>
 						</div>
 					</div>
 				</div>

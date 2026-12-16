@@ -27,7 +27,7 @@
 
 - **Backend:** PHP 8.2+ (kompatibel PHP 7.4 sampai 8.2), CodeIgniter 3.1.10 (dengan patch kompatibilitas PHP 8)
 - **Basis Data:** MySQL / MariaDB (driver `mysqli`, mendukung TLS/SSL via variabel lingkungan)
-- **Frontend:** HTML5 semantik, CSS3 Design System (variabel CSS, palet *Ink Light* + Slate-blue `#435d7d`, Plus Jakarta Sans & JetBrains Mono, ikon garis SVG seragam), Bootstrap 4.3.1, jQuery 3.7.1, Chart.js 2.8.0, Bootstrap Datepicker
+- **Frontend:** HTML5 semantik, CSS3 Design System (variabel CSS, palet *Ink Light* + Slate-blue `#435d7d`, Sora, Source Sans 3 & JetBrains Mono, ikon garis SVG seragam), Bootstrap 4.3.1, jQuery 3.7.1, Chart.js 2.8.0, Bootstrap Datepicker
 - **Kualitas Kode:** ESLint 9 + Prettier 3 (untuk JS/CSS kustom)
 
 ---

@@ -112,8 +112,7 @@ class Landing extends MY_Controller
 
 	public function signup_member()
 	{
-		$data['next_id_kapal'] = $this->user_model->get_next_id_kapal();
-		$this->load->view('landingpage/signup_member', $data);
+		$this->load->view('landingpage/signup_member');
 	}
 
 	public function dosignup_user()
@@ -129,8 +128,7 @@ class Landing extends MY_Controller
 
 		if ($this->form_validation->run() === FALSE)
 		{
-			$data['next_id_kapal'] = $this->user_model->get_next_id_kapal();
-			$this->load->view('landingpage/signup_member', $data);
+			$this->load->view('landingpage/signup_member');
 			return;
 		}
 
