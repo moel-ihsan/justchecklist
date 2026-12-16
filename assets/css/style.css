@@ -43,7 +43,27 @@ select:focus-visible {
 
 .login-page .card-login .jcl-logo-container {
 	height: auto;
-	width: 130px;
+	width: 160px;
+}
+
+.navbar .navbar-brand.jcl-navbar-brand {
+	padding-top: 0.2rem;
+	padding-bottom: 0.2rem;
+	display: inline-flex;
+	align-items: center;
+}
+
+.jcl-navbar-brand img {
+	height: 34px;
+	width: auto;
+	display: block;
+}
+
+.jcl-welcome-logo {
+	width: 180px;
+	max-width: 65%;
+	height: auto;
+	margin-bottom: 18px;
 }
 
 .login-page .card-login .card-body .input-group:last-child {
@@ -355,9 +375,22 @@ table.table .avatar {
 
 /* Print view styles */
 .jcl-print-title {
-	margin: 50px 80px 40px 40px;
+	margin: 40px 80px 32px 40px;
+	padding-bottom: 12px;
 	font-size: 28px;
-	border-bottom: 2px solid #000000;
+	border-bottom: 2px solid var(--jcl-header-bg);
+}
+
+.jcl-print-brand {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.jcl-print-logo {
+	height: 48px;
+	width: auto;
 }
 
 .jcl-print-table {

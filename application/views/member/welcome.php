@@ -3,9 +3,9 @@
 		<div class="page-header-image jcl-hero-bg--welcome" data-parallax="true"></div>
 		<div class="container">
 			<div class="content-center brand">
-				<img class="n-logo" src="<?= base_url('assets/img/logohitamputih.png'); ?>" alt="Logo Just Check List">
-				<h1 class="h1-seo">JUST CHECK YOUR LIST TODAY</h1>
-				<h3>A beautiful day is waiting for you.</h3>
+				<img class="jcl-welcome-logo" src="<?= base_url('assets/brand/logo/logo-full-dark.svg'); ?>" alt="Logo JustCheckList">
+				<h1 class="h1-seo">SELAMAT DATANG DI JUSTCHECKLIST</h1>
+				<h3>Periksa daftar keberangkatan dan kelengkapan kapal hari ini.</h3>
 			</div>
 		</div>
 	</div>
