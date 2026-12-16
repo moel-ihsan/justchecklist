@@ -1,129 +1,117 @@
 <?php $this->load->view('templates/auth_head', array('page_title' => 'Daftar Admin - JustCheckList')); ?>
 
-<body class="login-page sidebar-collapse">
-	<header>
-		<nav class="navbar navbar-expand-lg bg-primary fixed-top navbar-transparent" color-on-scroll="400" aria-label="Navigasi utama">
-			<div class="container">
-				<div class="navbar-translate">
-					<a class="navbar-brand" href="<?= base_url('landing'); ?>" rel="tooltip" title="Halaman Utama" data-placement="bottom">
-						JUST CHECK LIST
-					</a>
-				</div>
+<body class="jcl-auth-page">
+	<div class="jcl-auth-bg jcl-hero-bg--signup" aria-hidden="true"></div>
+	<header class="jcl-auth-nav">
+		<nav class="navbar navbar-expand navbar-dark" aria-label="Navigasi utama">
+			<div class="container px-0">
+				<a class="jcl-auth-brand" href="<?= base_url('landing'); ?>">JustCheckList</a>
 			</div>
 		</nav>
 	</header>
 
-	<div class="page-header clear-filter" filter-color="orange">
-		<div class="page-header-image jcl-hero-bg--signup"></div>
-		<main class="content">
-			<div class="container">
-				<div class="col-md-4 ml-auto mr-auto">
-					<div class="card card-login card-plain">
-						<form class="form" method="post" action="<?= base_url('landing/signup_admin'); ?>">
-							<input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>">
-							<div class="card-header text-center">
-								<div class="logo-container mb-1 jcl-logo-container">
-									<img src="<?= base_url('assets/brand/logo/logo-full-dark.svg'); ?>" alt="Logo JustCheckList">
-								</div>
+	<main class="jcl-auth-main">
+		<section class="jcl-auth-card jcl-auth-card--wide" aria-labelledby="signup-admin-heading">
+			<img class="jcl-auth-logo" src="<?= base_url('assets/brand/logo/logo-full-dark.svg'); ?>" alt="Logo JustCheckList">
+			<h1 id="signup-admin-heading" class="jcl-auth-heading">Daftar sebagai Admin Pelabuhan</h1>
+			<p class="jcl-auth-sub">Kelola kapal binaan dan verifikasi jadwal keberangkatan dari satu tempat</p>
+
+			<form method="post" action="<?= base_url('landing/signup_admin'); ?>">
+				<input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>">
+
+				<div class="jcl-auth-field">
+					<label for="admin-nama" class="jcl-auth-label">Nama lengkap</label>
+					<div class="jcl-auth-input-wrap">
+						<span class="jcl-auth-input-icon"><?= jcl_icon('user', 16); ?></span>
+						<input type="text" id="admin-nama" class="jcl-auth-input" name="nama" placeholder="Nama lengkap" value="<?= set_value('nama'); ?>" autocomplete="name" required>
+					</div>
+					<?= form_error('nama', '<small class="jcl-auth-error">', '</small>'); ?>
+				</div>
+
+				<div class="jcl-auth-field">
+					<label for="admin-email" class="jcl-auth-label">Email</label>
+					<div class="jcl-auth-input-wrap">
+						<span class="jcl-auth-input-icon"><?= jcl_icon('mail', 16); ?></span>
+						<input type="email" id="admin-email" class="jcl-auth-input" name="email" placeholder="nama@email.com" value="<?= set_value('email'); ?>" autocomplete="email" required>
+					</div>
+					<?= form_error('email', '<small class="jcl-auth-error">', '</small>'); ?>
+				</div>
+
+				<div class="row">
+					<div class="col-sm-6">
+						<div class="jcl-auth-field">
+							<label for="admin-alamat" class="jcl-auth-label">Alamat</label>
+							<div class="jcl-auth-input-wrap">
+								<span class="jcl-auth-input-icon"><?= jcl_icon('map-pin', 16); ?></span>
+								<input type="text" id="admin-alamat" class="jcl-auth-input" name="alamat" placeholder="Alamat" value="<?= set_value('alamat'); ?>" autocomplete="street-address" required>
 							</div>
-							<div class="card-body">
-								<div class="input-group no-border input-lg">
-									<div class="input-group-prepend">
-										<span class="input-group-text">
-											<i class="now-ui-icons users_circle-08" aria-hidden="true"></i>
-										</span>
-									</div>
-									<label for="admin-nama" class="sr-only">Nama</label>
-									<input type="text" id="admin-nama" class="form-control" name="nama" placeholder="Nama..." value="<?= set_value('nama'); ?>" required>
-								</div>
-								<?= form_error('nama', '<small class="text-danger d-block mb-2 pl-3">', '</small>'); ?>
-
-								<div class="input-group no-border input-lg">
-									<div class="input-group-prepend">
-										<span class="input-group-text">
-											<i class="now-ui-icons ui-1_email-85" aria-hidden="true"></i>
-										</span>
-									</div>
-									<label for="admin-email" class="sr-only">Email</label>
-									<input type="email" id="admin-email" placeholder="Email..." name="email" class="form-control" value="<?= set_value('email'); ?>" required>
-								</div>
-								<?= form_error('email', '<small class="text-danger d-block mb-2 pl-3">', '</small>'); ?>
-
-								<div class="input-group no-border input-lg">
-									<div class="input-group-prepend">
-										<span class="input-group-text">
-											<i class="now-ui-icons location_pin" aria-hidden="true"></i>
-										</span>
-									</div>
-									<label for="admin-alamat" class="sr-only">Alamat</label>
-									<input type="text" id="admin-alamat" placeholder="Alamat..." name="alamat" class="form-control" value="<?= set_value('alamat'); ?>" required>
-								</div>
-								<?= form_error('alamat', '<small class="text-danger d-block mb-2 pl-3">', '</small>'); ?>
-
-								<div class="input-group no-border input-lg">
-									<div class="input-group-prepend">
-										<span class="input-group-text">
-											<i class="now-ui-icons tech_mobile" aria-hidden="true"></i>
-										</span>
-									</div>
-									<label for="admin-nohp" class="sr-only">Nomor HP/Telp</label>
-									<input type="tel" id="admin-nohp" placeholder="Nomor HP/Telp..." name="nohp" class="form-control" value="<?= set_value('nohp'); ?>" maxlength="12" required>
-								</div>
-								<?= form_error('nohp', '<small class="text-danger d-block mb-2 pl-3">', '</small>'); ?>
-
-								<div class="input-group no-border input-lg">
-									<div class="input-group-prepend">
-										<span class="input-group-text">
-											<i class="now-ui-icons ui-1_lock-circle-open" aria-hidden="true"></i>
-										</span>
-									</div>
-									<label for="admin-password1" class="sr-only">Kata Sandi</label>
-									<input type="password" id="admin-password1" placeholder="Kata Sandi..." class="form-control" name="password1" required>
-								</div>
-								<?= form_error('password1', '<small class="text-danger d-block mb-2 pl-3">', '</small>'); ?>
-
-								<div class="input-group no-border input-lg">
-									<div class="input-group-prepend">
-										<span class="input-group-text">
-											<i class="now-ui-icons ui-1_lock-circle-open" aria-hidden="true"></i>
-										</span>
-									</div>
-									<label for="admin-password2" class="sr-only">Konfirmasi Kata Sandi</label>
-									<input type="password" id="admin-password2" placeholder="Konfirmasi Kata Sandi..." name="password2" class="form-control" required>
-								</div>
-								<?= form_error('password2', '<small class="text-danger d-block mb-2 pl-3">', '</small>'); ?>
-
-								<div class="input-group no-border input-lg">
-									<div class="input-group-prepend">
-										<span class="input-group-text">
-											<i class="now-ui-icons business_bank" aria-hidden="true"></i>
-										</span>
-									</div>
-									<label for="admin-pelabuhan" class="sr-only">Pelabuhan</label>
-									<input type="text" id="admin-pelabuhan" placeholder="Pelabuhan..." class="form-control" name="pelabuhan" value="<?= set_value('pelabuhan'); ?>" required>
-								</div>
-								<?= form_error('pelabuhan', '<small class="text-danger d-block mb-2 pl-3">', '</small>'); ?>
-
-								<div class="input-group no-border input-lg">
-									<div class="input-group-prepend">
-										<span class="input-group-text">
-											<i class="now-ui-icons business_bank" aria-hidden="true"></i>
-										</span>
-									</div>
-									<label for="id_pelabuhan" class="sr-only">ID Pelabuhan</label>
-									<input type="number" placeholder="ID Pelabuhan..." name="id_pelabuhan" id="id_pelabuhan" class="form-control" value="<?= set_value('id_pelabuhan'); ?>" required>
-								</div>
-								<?= form_error('id_pelabuhan', '<small class="text-danger d-block mb-2 pl-3">', '</small>'); ?>
+							<?= form_error('alamat', '<small class="jcl-auth-error">', '</small>'); ?>
+						</div>
+					</div>
+					<div class="col-sm-6">
+						<div class="jcl-auth-field">
+							<label for="admin-nohp" class="jcl-auth-label">No. HP/Telp</label>
+							<div class="jcl-auth-input-wrap">
+								<span class="jcl-auth-input-icon"><?= jcl_icon('phone', 16); ?></span>
+								<input type="tel" id="admin-nohp" class="jcl-auth-input" name="nohp" placeholder="08xxxxxxxxxx" value="<?= set_value('nohp'); ?>" maxlength="12" autocomplete="tel" required>
 							</div>
-							<div class="card-footer text-center">
-								<button type="submit" class="btn btn-primary btn-round btn-lg btn-block">Daftar</button>
-								<div class="pull-center">
-									<p class="jcl-tagline">Daftar sebagai admin</p>
-								</div>
-							</div>
-						</form>
+							<?= form_error('nohp', '<small class="jcl-auth-error">', '</small>'); ?>
+						</div>
 					</div>
 				</div>
+
+				<div class="row">
+					<div class="col-sm-6">
+						<div class="jcl-auth-field">
+							<label for="admin-pelabuhan" class="jcl-auth-label">Nama pelabuhan</label>
+							<div class="jcl-auth-input-wrap">
+								<span class="jcl-auth-input-icon"><?= jcl_icon('building', 16); ?></span>
+								<input type="text" id="admin-pelabuhan" class="jcl-auth-input" name="pelabuhan" placeholder="Contoh: Lampulo" value="<?= set_value('pelabuhan'); ?>" required>
+							</div>
+							<?= form_error('pelabuhan', '<small class="jcl-auth-error">', '</small>'); ?>
+						</div>
+					</div>
+					<div class="col-sm-6">
+						<div class="jcl-auth-field">
+							<label for="id_pelabuhan" class="jcl-auth-label">ID Pelabuhan</label>
+							<div class="jcl-auth-input-wrap">
+								<span class="jcl-auth-input-icon"><?= jcl_icon('key', 16); ?></span>
+								<input type="number" id="id_pelabuhan" class="jcl-auth-input jcl-mono" name="id_pelabuhan" placeholder="Nomor ID" value="<?= set_value('id_pelabuhan'); ?>" required>
+							</div>
+							<?= form_error('id_pelabuhan', '<small class="jcl-auth-error">', '</small>'); ?>
+						</div>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-sm-6">
+						<div class="jcl-auth-field">
+							<label for="admin-password1" class="jcl-auth-label">Kata sandi</label>
+							<div class="jcl-auth-input-wrap">
+								<span class="jcl-auth-input-icon"><?= jcl_icon('lock', 16); ?></span>
+								<input type="password" id="admin-password1" class="jcl-auth-input" name="password1" placeholder="Minimal 4 karakter" autocomplete="new-password" required>
+							</div>
+							<?= form_error('password1', '<small class="jcl-auth-error">', '</small>'); ?>
+						</div>
+					</div>
+					<div class="col-sm-6">
+						<div class="jcl-auth-field mb-4">
+							<label for="admin-password2" class="jcl-auth-label">Konfirmasi kata sandi</label>
+							<div class="jcl-auth-input-wrap">
+								<span class="jcl-auth-input-icon"><?= jcl_icon('lock', 16); ?></span>
+								<input type="password" id="admin-password2" class="jcl-auth-input" name="password2" placeholder="Ulangi kata sandi" autocomplete="new-password" required>
+							</div>
+							<?= form_error('password2', '<small class="jcl-auth-error">', '</small>'); ?>
+						</div>
+					</div>
+				</div>
+
+				<button type="submit" class="btn btn-lg btn-block jcl-btn-auth-cta">Daftar Admin</button>
+			</form>
+
+			<div class="jcl-auth-link-row">
+				Sudah memiliki akun? <a href="<?= base_url('landing/login'); ?>">Masuk</a>
 			</div>
-		</main>
+		</section>
+	</main>
 <?php $this->load->view('templates/auth_footer'); ?>

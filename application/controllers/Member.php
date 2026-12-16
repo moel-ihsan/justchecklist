@@ -56,7 +56,7 @@ class Member extends Member_Controller
 		);
 
 		$this->member_model->create($data);
-		$this->set_flash_alert('success', 'Data berhasil ditambahkan!', TRUE);
+		$this->set_flash_alert('success', 'Data anggota berhasil ditambahkan.', TRUE);
 		redirect('home/member');
 	}
 
@@ -68,7 +68,7 @@ class Member extends Member_Controller
 		if ($crew_id > 0)
 		{
 			$this->member_model->delete_for_owner($crew_id, $this->current_user_id);
-			$this->set_flash_alert('danger', 'Data berhasil dihapus!', TRUE);
+			$this->set_flash_alert('danger', 'Data anggota berhasil dihapus.', TRUE);
 		}
 
 		redirect('home/member');
@@ -111,7 +111,7 @@ class Member extends Member_Controller
 		);
 
 		$this->member_model->update_for_owner($crew_id, $this->current_user_id, $data);
-		$this->set_flash_alert('info', 'Data berhasil diperbarui!', TRUE);
+		$this->set_flash_alert('info', 'Data anggota berhasil diperbarui.', TRUE);
 		redirect('home/member');
 	}
 
