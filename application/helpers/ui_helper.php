@@ -208,6 +208,79 @@ if ( ! function_exists('jcl_input_value'))
 	}
 }
 
+if ( ! function_exists('jcl_ref_options'))
+{
+	/**
+	 * Load a named reference option list from application/config/reference_options.php.
+	 *
+	 * @param string $key Config key (e.g. 'jcl_ref_agama')
+	 * @return array
+	 */
+	function jcl_ref_options($key)
+	{
+		$ci = &get_instance();
+		$ci->config->load('reference_options', FALSE, TRUE);
+		$items = $ci->config->item($key);
+		return is_array($items) ? $items : array();
+	}
+}
+
+if ( ! function_exists('jcl_select_options'))
+{
+	/**
+	 * Render <option> tags with an empty disabled placeholder and backward-compatible
+	 * matching for legacy DB values (case-insensitive + common aliases like "belum nikah").
+	 *
+	 * @param array  $options     Indexed list of labels or associative value => label array
+	 * @param mixed  $selected    Current saved or POSTed value
+	 * @param string $placeholder Empty placeholder option label
+	 * @return string
+	 */
+	function jcl_select_options($options, $selected = '', $placeholder = 'Pilih salah satu')
+	{
+		$clean = jcl_input_value($selected);
+		$lower = strtolower($clean);
+
+		$aliases = array(
+			'belum nikah' => 'belum menikah',
+			'nikah'       => 'menikah',
+			'kawin'       => 'menikah',
+			'belum kawin' => 'belum menikah',
+			'lampulo'     => 'pps kutaraja (lampulo)',
+		);
+		$normalized_selected = isset($aliases[$lower]) ? $aliases[$lower] : $lower;
+
+		$is_assoc = array_keys($options) !== range(0, count($options) - 1);
+		$matched  = FALSE;
+		$html     = '';
+
+		$opts_html = '';
+		foreach ($options as $key => $label)
+		{
+			$val = $is_assoc ? (string) $key : (string) $label;
+			$is_sel = ($normalized_selected !== '' && (strtolower($val) === $normalized_selected || strtolower((string) $label) === $normalized_selected));
+			if ($is_sel)
+			{
+				$matched = TRUE;
+			}
+			$opts_html .= '<option value="' . html_escape($val) . '"' . ($is_sel ? ' selected' : '') . '>'
+				. html_escape((string) $label) . '</option>';
+		}
+
+		// Preserve any unexpected legacy custom value so editing never silently drops data
+		if ($clean !== '' && ! $matched)
+		{
+			$opts_html = '<option value="' . html_escape($clean) . '" selected>' . html_escape($clean) . '</option>' . $opts_html;
+			$matched = TRUE;
+		}
+
+		$html .= '<option value="" disabled' . ($matched ? '' : ' selected') . '>' . html_escape($placeholder) . '</option>';
+		$html .= $opts_html;
+
+		return $html;
+	}
+}
+
 if ( ! function_exists('jcl_nav_active_attrs'))
 {
 	/**

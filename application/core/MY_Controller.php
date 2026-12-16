@@ -173,8 +173,9 @@ class Admin_Controller extends MY_Controller
 	 */
 	protected function render_admin($view, $data = array())
 	{
-		$data['user']  = $this->current_user;
-		$data['inbox'] = $this->inbox_count;
+		$data['user']              = $this->current_user;
+		$data['inbox']             = $this->inbox_count;
+		$data['invitable_members'] = $this->user_model->get_unmanaged_members($this->current_user_id);
 
 		$this->load->view('templates/admin/header', $data);
 		$this->load->view($view, $data);

@@ -49,13 +49,17 @@
 							<div class="col-sm-4">
 								<div class="form-group">
 									<label for="member-status" class="jcl-field-label">Status</label>
-									<input type="text" id="member-status" name="status" class="form-control" placeholder="Status" value="<?= set_value('status', jcl_input_value($user['status'])); ?>">
+									<select id="member-status" name="status" class="form-control jcl-select">
+										<?= jcl_select_options(jcl_ref_options('jcl_ref_status'), set_value('status', $user['status']), 'Pilih status'); ?>
+									</select>
 								</div>
 							</div>
 							<div class="col-sm-4">
 								<div class="form-group">
 									<label for="member-agama" class="jcl-field-label">Agama</label>
-									<input type="text" id="member-agama" name="agama" class="form-control" placeholder="Agama" value="<?= set_value('agama', jcl_input_value($user['agama'])); ?>" required>
+									<select id="member-agama" name="agama" class="form-control jcl-select" required>
+										<?= jcl_select_options(jcl_ref_options('jcl_ref_agama'), set_value('agama', $user['agama']), 'Pilih agama'); ?>
+									</select>
 									<?= form_error('agama', '<small class="text-danger">', '</small>'); ?>
 								</div>
 							</div>
@@ -95,7 +99,9 @@
 							<div class="col-sm-6">
 								<div class="form-group">
 									<label for="member-negara" class="jcl-field-label">Negara</label>
-									<input type="text" id="member-negara" class="form-control" name="negara" placeholder="Negara" value="<?= set_value('negara', jcl_input_value($user['negara'])); ?>">
+									<select id="member-negara" class="form-control jcl-select" name="negara">
+										<?= jcl_select_options(jcl_ref_options('jcl_ref_negara'), set_value('negara', $user['negara']), 'Pilih negara'); ?>
+									</select>
 								</div>
 							</div>
 							<div class="col-sm-6">

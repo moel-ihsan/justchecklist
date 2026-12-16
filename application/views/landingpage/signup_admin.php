@@ -66,7 +66,9 @@
 							<label for="admin-pelabuhan" class="jcl-auth-label">Nama pelabuhan</label>
 							<div class="jcl-auth-input-wrap">
 								<span class="jcl-auth-input-icon"><?= jcl_icon('building', 16); ?></span>
-								<input type="text" id="admin-pelabuhan" class="jcl-auth-input" name="pelabuhan" placeholder="Contoh: Lampulo" value="<?= set_value('pelabuhan'); ?>" required>
+								<select id="admin-pelabuhan" class="jcl-auth-input jcl-auth-select" name="pelabuhan" required>
+									<?= jcl_select_options(jcl_ref_options('jcl_ref_pelabuhan'), set_value('pelabuhan'), 'Pilih pelabuhan'); ?>
+								</select>
 							</div>
 							<?= form_error('pelabuhan', '<small class="jcl-auth-error">', '</small>'); ?>
 						</div>

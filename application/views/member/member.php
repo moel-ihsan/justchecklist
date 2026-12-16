@@ -104,7 +104,9 @@
 								<div class="col-sm-4">
 									<div class="form-group">
 										<label for="add-agama" class="jcl-field-label">Agama</label>
-										<input type="text" id="add-agama" name="agama" class="form-control" placeholder="Agama" value="<?= set_value('agama'); ?>" required>
+										<select id="add-agama" name="agama" class="form-control jcl-select" required>
+											<?= jcl_select_options(jcl_ref_options('jcl_ref_agama'), set_value('agama'), 'Pilih agama'); ?>
+										</select>
 										<small class="text-danger"><?= form_error('agama'); ?></small>
 									</div>
 								</div>
@@ -114,7 +116,9 @@
 								<div class="col-sm-4">
 									<div class="form-group">
 										<label for="add-status" class="jcl-field-label">Status</label>
-										<input type="text" id="add-status" name="status" class="form-control" placeholder="Status" value="<?= set_value('status'); ?>" required>
+										<select id="add-status" name="status" class="form-control jcl-select" required>
+											<?= jcl_select_options(jcl_ref_options('jcl_ref_status'), set_value('status'), 'Pilih status'); ?>
+										</select>
 										<small class="text-danger"><?= form_error('status'); ?></small>
 									</div>
 								</div>
@@ -144,14 +148,18 @@
 								<div class="col-sm-4">
 									<div class="form-group">
 										<label for="add-negara" class="jcl-field-label">Negara</label>
-										<input type="text" id="add-negara" name="negara" class="form-control" placeholder="Indonesia" value="<?= set_value('negara'); ?>" required>
+										<select id="add-negara" name="negara" class="form-control jcl-select" required>
+											<?= jcl_select_options(jcl_ref_options('jcl_ref_negara'), set_value('negara', 'Indonesia'), 'Pilih negara'); ?>
+										</select>
 										<small class="text-danger"><?= form_error('negara'); ?></small>
 									</div>
 								</div>
 								<div class="col-sm-4">
 									<div class="form-group">
 										<label for="add-kota" class="jcl-field-label">Kota/Kabupaten</label>
-										<input type="text" id="add-kota" name="kotakabupaten" class="form-control" placeholder="Kota/Kabupaten" value="<?= set_value('kotakabupaten'); ?>" required>
+										<select id="add-kota" name="kotakabupaten" class="form-control jcl-select" required>
+											<?= jcl_select_options(jcl_ref_options('jcl_ref_kota_aceh'), set_value('kotakabupaten'), 'Pilih kota/kabupaten'); ?>
+										</select>
 										<small class="text-danger"><?= form_error('kotakabupaten'); ?></small>
 									</div>
 								</div>
@@ -234,7 +242,9 @@
 									<div class="col-sm-4">
 										<div class="form-group">
 											<label for="edit-agama-<?= (int) $mbr['id']; ?>" class="jcl-field-label">Agama</label>
-											<input type="text" id="edit-agama-<?= (int) $mbr['id']; ?>" class="form-control" value="<?= html_escape($mbr['agama']); ?>" name="agama" required>
+											<select id="edit-agama-<?= (int) $mbr['id']; ?>" class="form-control jcl-select" name="agama" required>
+												<?= jcl_select_options(jcl_ref_options('jcl_ref_agama'), $mbr['agama'], 'Pilih agama'); ?>
+											</select>
 										</div>
 									</div>
 								</div>
@@ -243,7 +253,9 @@
 									<div class="col-sm-4">
 										<div class="form-group">
 											<label for="edit-status-<?= (int) $mbr['id']; ?>" class="jcl-field-label">Status</label>
-											<input type="text" id="edit-status-<?= (int) $mbr['id']; ?>" class="form-control" value="<?= html_escape($mbr['status']); ?>" name="status" required>
+											<select id="edit-status-<?= (int) $mbr['id']; ?>" class="form-control jcl-select" name="status" required>
+												<?= jcl_select_options(jcl_ref_options('jcl_ref_status'), $mbr['status'], 'Pilih status'); ?>
+											</select>
 										</div>
 									</div>
 									<div class="col-sm-4">
@@ -269,13 +281,17 @@
 									<div class="col-sm-4">
 										<div class="form-group">
 											<label for="edit-negara-<?= (int) $mbr['id']; ?>" class="jcl-field-label">Negara</label>
-											<input type="text" id="edit-negara-<?= (int) $mbr['id']; ?>" class="form-control" value="<?= html_escape($mbr['negara']); ?>" name="negara">
+											<select id="edit-negara-<?= (int) $mbr['id']; ?>" class="form-control jcl-select" name="negara">
+												<?= jcl_select_options(jcl_ref_options('jcl_ref_negara'), $mbr['negara'], 'Pilih negara'); ?>
+											</select>
 										</div>
 									</div>
 									<div class="col-sm-4">
 										<div class="form-group">
 											<label for="edit-kota-<?= (int) $mbr['id']; ?>" class="jcl-field-label">Kota/Kabupaten</label>
-											<input type="text" id="edit-kota-<?= (int) $mbr['id']; ?>" class="form-control" value="<?= html_escape($mbr['kotakabupaten']); ?>" name="kotakabupaten">
+											<select id="edit-kota-<?= (int) $mbr['id']; ?>" class="form-control jcl-select" name="kotakabupaten">
+												<?= jcl_select_options(jcl_ref_options('jcl_ref_kota_aceh'), $mbr['kotakabupaten'], 'Pilih kota/kabupaten'); ?>
+											</select>
 										</div>
 									</div>
 									<div class="col-sm-4">

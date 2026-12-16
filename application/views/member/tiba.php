@@ -146,19 +146,10 @@
 							<input type="text" class="form-control jcl-mono" id="terlambat-id-<?= (int) $k->id; ?>" value="<?= (int) $k->id; ?>" name="id" readonly>
 						</div>
 						<div class="form-group mb-0">
-							<span class="jcl-field-label">Pilih penyebab keterlambatan</span>
-							<label class="jcl-check-option">
-								<input class="jcl-checkbox js-delay-reason" name="keterangan" type="checkbox" value="kapal rusak">
-								<span>Kapal rusak</span>
-							</label>
-							<label class="jcl-check-option">
-								<input class="jcl-checkbox js-delay-reason" name="keterangan" type="checkbox" value="cuaca buruk">
-								<span>Cuaca buruk</span>
-							</label>
-							<label class="jcl-check-option mb-0">
-								<input class="jcl-checkbox js-delay-reason" name="keterangan" type="checkbox" value="hasil tangkapan belum mencapai target">
-								<span>Hasil tangkapan belum mencapai target</span>
-							</label>
+							<label for="terlambat-alasan-<?= (int) $k->id; ?>" class="jcl-field-label">Penyebab keterlambatan</label>
+							<select id="terlambat-alasan-<?= (int) $k->id; ?>" name="keterangan" class="form-control jcl-select" required>
+								<?= jcl_select_options(jcl_ref_options('jcl_ref_alasan_terlambat'), '', 'Pilih penyebab keterlambatan'); ?>
+							</select>
 						</div>
 					</div>
 					<div class="modal-footer">

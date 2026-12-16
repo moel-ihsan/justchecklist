@@ -78,6 +78,32 @@ class User_model extends CI_Model
 			->result();
 	}
 
+	/**
+	 * Get all boat-owner members (role = 2) not yet managed by this admin.
+	 *
+	 * @param int $admin_id
+	 * @return array
+	 */
+	public function get_unmanaged_members($admin_id)
+	{
+		$managed_ids = $this->get_managed_member_ids($admin_id);
+
+		$this->db
+			->select('id, nama, email, id_kapal')
+			->from('users')
+			->where('role', '2');
+
+		if ( ! empty($managed_ids))
+		{
+			$this->db->where_not_in('id', $managed_ids);
+		}
+
+		return $this->db
+			->order_by('nama', 'ASC')
+			->get()
+			->result();
+	}
+
 	public function get_managed_member_ids($admin_id)
 	{
 		$rows = $this->db

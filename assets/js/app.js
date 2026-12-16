@@ -128,26 +128,6 @@
 		});
 	};
 
-	const initSingleDelayReasonSelection = () => {
-		const checkboxes = document.querySelectorAll('.js-delay-reason');
-		checkboxes.forEach((checkbox) => {
-			checkbox.addEventListener('change', () => {
-				if (!checkbox.checked) {
-					return;
-				}
-				const form = checkbox.closest('form');
-				if (!form) {
-					return;
-				}
-				form.querySelectorAll('.js-delay-reason').forEach((other) => {
-					if (other !== checkbox) {
-						other.checked = false;
-					}
-				});
-			});
-		});
-	};
-
 	const initAutoOpenModal = () => {
 		const trigger = document.querySelector('[data-auto-open-modal]');
 		if (!trigger || !window.jQuery || typeof window.jQuery.fn.modal !== 'function') {
@@ -254,6 +234,22 @@
 			}
 			const prev = dirtyState.get(target) || { interacted: false, blurred: false };
 			prev.interacted = true;
+			dirtyState.set(target, prev);
+			syncField(target);
+		});
+
+		document.addEventListener('change', (event) => {
+			const target = event.target;
+			if (
+				!target ||
+				!target.matches ||
+				!target.matches('select, input[type="checkbox"], input[type="radio"]')
+			) {
+				return;
+			}
+			const prev = dirtyState.get(target) || { interacted: false, blurred: false };
+			prev.interacted = true;
+			prev.blurred = true;
 			dirtyState.set(target, prev);
 			syncField(target);
 		});
@@ -414,7 +410,6 @@
 		initCopyrightYear();
 		initTooltips();
 		initDatepickers();
-		initSingleDelayReasonSelection();
 		initAutoOpenModal();
 		initImageUploadPreviews();
 		initAccessibleValidation();

@@ -21,14 +21,25 @@
 						<button type="button" class="close" data-dismiss="modal" aria-label="Tutup">&times;</button>
 					</div>
 					<div class="modal-body">
-						<div class="form-group mb-0">
-							<label for="invite-member-name" class="jcl-field-label">Nama akun anggota</label>
-							<input type="search" id="invite-member-name" name="nama" class="form-control" placeholder="Masukkan nama terdaftar" required>
-						</div>
+						<?php if (empty($invitable_members)) : ?>
+							<p class="text-muted mb-0">Semua akun anggota kapal yang terdaftar sudah terhubung dengan pelabuhan Anda.</p>
+						<?php else : ?>
+							<div class="form-group mb-0">
+								<label for="invite-member-name" class="jcl-field-label">Pilih akun anggota kapal</label>
+								<select id="invite-member-name" name="nama" class="form-control jcl-select" required>
+									<option value="" disabled selected>Pilih anggota terdaftar</option>
+									<?php foreach ($invitable_members as $cand) : ?>
+										<option value="<?= html_escape($cand->nama); ?>">
+											<?= html_escape($cand->nama); ?> (ID Kapal #<?= (int) $cand->id_kapal; ?> - <?= html_escape($cand->email); ?>)
+										</option>
+									<?php endforeach; ?>
+								</select>
+							</div>
+						<?php endif; ?>
 					</div>
 					<div class="modal-footer">
 						<button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
-						<button type="submit" class="btn btn-primary">Tambahkan</button>
+						<button type="submit" class="btn btn-primary"<?= empty($invitable_members) ? ' disabled' : ''; ?>>Tambahkan</button>
 					</div>
 				</form>
 			</div>

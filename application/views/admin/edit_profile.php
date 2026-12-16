@@ -55,14 +55,18 @@
 							<div class="col-sm-4">
 								<div class="form-group">
 									<label for="admin-status" class="jcl-field-label">Status</label>
-									<input id="admin-status" name="status" type="text" class="form-control" placeholder="Status" value="<?= set_value('status', jcl_input_value($user['status'])); ?>" required>
+									<select id="admin-status" name="status" class="form-control jcl-select" required>
+										<?= jcl_select_options(jcl_ref_options('jcl_ref_status'), set_value('status', $user['status']), 'Pilih status'); ?>
+									</select>
 									<?= form_error('status', '<small class="text-danger">', '</small>'); ?>
 								</div>
 							</div>
 							<div class="col-sm-4">
 								<div class="form-group">
 									<label for="admin-agama" class="jcl-field-label">Agama</label>
-									<input id="admin-agama" type="text" name="agama" class="form-control" placeholder="Agama" value="<?= set_value('agama', jcl_input_value($user['agama'])); ?>" required>
+									<select id="admin-agama" name="agama" class="form-control jcl-select" required>
+										<?= jcl_select_options(jcl_ref_options('jcl_ref_agama'), set_value('agama', $user['agama']), 'Pilih agama'); ?>
+									</select>
 									<?= form_error('agama', '<small class="text-danger">', '</small>'); ?>
 								</div>
 							</div>
@@ -95,7 +99,9 @@
 							<div class="col-sm-4">
 								<div class="form-group">
 									<label for="admin-negara" class="jcl-field-label">Negara</label>
-									<input id="admin-negara" type="text" class="form-control" name="negara" placeholder="Negara" value="<?= set_value('negara', jcl_input_value($user['negara'])); ?>" required>
+									<select id="admin-negara" class="form-control jcl-select" name="negara" required>
+										<?= jcl_select_options(jcl_ref_options('jcl_ref_negara'), set_value('negara', $user['negara']), 'Pilih negara'); ?>
+									</select>
 									<?= form_error('negara', '<small class="text-danger">', '</small>'); ?>
 								</div>
 							</div>
