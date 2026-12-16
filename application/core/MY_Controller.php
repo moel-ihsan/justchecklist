@@ -32,28 +32,47 @@ class MY_Controller extends CI_Controller
 	}
 
 	/**
-	 * Set a Bootstrap alert flash message with escaped text.
+	 * Set a semantic alert flash message with icon, close button, and optional auto-dismiss.
 	 *
-	 * @param string $type        Bootstrap alert variant (success, danger, info, warning)
-	 * @param string $message     Plain text message (escaped automatically)
-	 * @param bool   $dismissible Whether to render a dismiss button
+	 * @param string    $type         Alert variant (success, danger, info, warning)
+	 * @param string    $message      Plain text message (escaped automatically)
+	 * @param bool      $dismissible  Whether to render a dismiss button (default TRUE)
+	 * @param bool|null $auto_dismiss Auto-dismiss after 5s (defaults to TRUE for success/info, FALSE for danger/warning)
 	 */
-	protected function set_flash_alert($type, $message, $dismissible = FALSE)
+	protected function set_flash_alert($type, $message, $dismissible = TRUE, $auto_dismiss = NULL)
 	{
-		$safe_type = in_array($type, array('success', 'danger', 'info', 'warning'), TRUE) ? $type : 'info';
-		$safe_msg  = html_escape($message);
+		$icon_map = array(
+			'success' => 'check-circle',
+			'danger'  => 'x-circle',
+			'warning' => 'alert-circle',
+			'info'    => 'info',
+		);
 
-		if ($dismissible)
+		$safe_type = isset($icon_map[$type]) ? $type : 'info';
+		$safe_msg  = html_escape($message);
+		$role      = in_array($safe_type, array('danger', 'warning'), TRUE) ? 'alert' : 'status';
+
+		if ($auto_dismiss === NULL)
 		{
-			$html = '<div class="alert alert-' . $safe_type . ' alert-dismissible fade show" role="alert">'
-				. '<button type="button" class="close" data-dismiss="alert" aria-label="Tutup">'
-				. '<span aria-hidden="true">&times;</span>'
-				. '</button> ' . $safe_msg . '</div>';
+			$auto_dismiss = in_array($safe_type, array('success', 'info'), TRUE);
 		}
-		else
-		{
-			$html = '<div class="alert alert-' . $safe_type . '" role="alert">' . $safe_msg . '</div>';
-		}
+
+		$icon_html = function_exists('jcl_icon')
+			? '<span class="jcl-alert-icon" aria-hidden="true">' . jcl_icon($icon_map[$safe_type], 18) . '</span>'
+			: '';
+
+		$close_icon = function_exists('jcl_icon') ? jcl_icon('x', 16) : '<span aria-hidden="true">&times;</span>';
+		$close_html = $dismissible
+			? '<button type="button" class="jcl-alert-close" data-dismiss="alert" aria-label="Tutup">' . $close_icon . '</button>'
+			: '';
+
+		$auto_attr = $auto_dismiss ? ' data-auto-dismiss="5000"' : '';
+
+		$html = '<div class="alert alert-' . $safe_type . ' jcl-alert fade show" role="' . $role . '"' . $auto_attr . '>'
+			. $icon_html
+			. '<span class="jcl-alert-text">' . $safe_msg . '</span>'
+			. $close_html
+			. '</div>';
 
 		$this->session->set_flashdata('message', $html);
 	}
@@ -125,7 +144,7 @@ class MY_Controller extends CI_Controller
 
 		if ($user_id <= 0 || $this->session->userdata('status') !== 'logged_in')
 		{
-			$this->set_flash_alert('warning', 'Silakan masuk terlebih dahulu.');
+			$this->set_flash_alert('warning', 'Silakan masuk terlebih dahulu');
 			redirect('landing/login');
 			exit;
 		}

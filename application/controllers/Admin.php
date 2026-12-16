@@ -29,7 +29,7 @@ class Admin extends Admin_Controller
 
 		if ($this->form_validation->run() === FALSE)
 		{
-			$this->set_flash_alert('danger', 'Nama anggota wajib diisi.');
+			$this->set_flash_alert('danger', 'Nama anggota wajib diisi');
 			redirect('admin');
 			return;
 		}
@@ -39,20 +39,20 @@ class Admin extends Admin_Controller
 
 		if ( ! $member)
 		{
-			$this->set_flash_alert('danger', 'Anggota dengan nama ' . $nama . ' tidak ditemukan.');
+			$this->set_flash_alert('danger', 'Anggota dengan nama ' . $nama . ' tidak ditemukan');
 			redirect('admin');
 			return;
 		}
 
 		if ($this->user_model->is_member_managed_by_admin($this->current_user_id, $member->id))
 		{
-			$this->set_flash_alert('danger', 'Anggota dengan nama ' . $nama . ' sudah terdaftar.');
+			$this->set_flash_alert('warning', 'Anggota dengan nama ' . $nama . ' sudah terdaftar');
 			redirect('admin');
 			return;
 		}
 
 		$this->user_model->add_managed_member($this->current_user_id, $member->id);
-		$this->set_flash_alert('success', 'Anggota ' . $nama . ' berhasil ditambahkan.', TRUE);
+		$this->set_flash_alert('success', 'Anggota ' . $nama . ' berhasil ditambahkan');
 		redirect('admin/member');
 	}
 
@@ -72,7 +72,7 @@ class Admin extends Admin_Controller
 		$member_id = (int) $this->input->get('id');
 		if ($member_id <= 0 || ! $this->user_model->is_member_managed_by_admin($this->current_user_id, $member_id))
 		{
-			$this->set_flash_alert('danger', 'Data anggota kapal tidak ditemukan.');
+			$this->set_flash_alert('danger', 'Data anggota kapal tidak ditemukan');
 			redirect('admin/member');
 			return;
 		}
@@ -90,11 +90,11 @@ class Admin extends Admin_Controller
 
 			if ($this->keberangkatan_model->update_status_for_admin($keberangkatan_id, $this->current_user_id, $status))
 			{
-				$this->set_flash_alert('success', 'Status keberangkatan berhasil diperbarui.', TRUE);
+				$this->set_flash_alert('success', 'Status keberangkatan berhasil diperbarui');
 			}
 			else
 			{
-				$this->set_flash_alert('danger', 'Gagal memperbarui status keberangkatan.', TRUE);
+				$this->set_flash_alert('danger', 'Gagal memperbarui status keberangkatan');
 			}
 
 			redirect('admin/inbox');
@@ -112,7 +112,7 @@ class Admin extends Admin_Controller
 
 		if ( ! $keterangan)
 		{
-			$this->set_flash_alert('danger', 'Data keberangkatan tidak ditemukan.');
+			$this->set_flash_alert('danger', 'Data keberangkatan tidak ditemukan');
 			redirect('admin/inbox');
 			return;
 		}
@@ -182,7 +182,7 @@ class Admin extends Admin_Controller
 		}
 
 		$this->user_model->update_by_id($this->current_user_id, $update_data);
-		$this->set_flash_alert('success', 'Profil berhasil diperbarui.', TRUE);
+		$this->set_flash_alert('success', 'Profil berhasil diperbarui');
 		redirect('admin/cek_profile');
 	}
 
@@ -194,7 +194,7 @@ class Admin extends Admin_Controller
 		if ($relation_id > 0)
 		{
 			$this->user_model->remove_managed_member($relation_id, $this->current_user_id);
-			$this->set_flash_alert('danger', 'Anggota berhasil dihapus dari daftar.', TRUE);
+			$this->set_flash_alert('success', 'Anggota berhasil dihapus dari daftar');
 		}
 
 		redirect('admin/member');

@@ -1132,13 +1132,59 @@ textarea.form-control {
 	margin: 0;
 }
 
-/* Alerts */
+/* Alerts (semantic line icon + message + close button) */
 .alert {
 	border-radius: var(--jcl-radius-sm);
 	border: 1px solid transparent;
 	font-size: 14px;
 	padding: var(--jcl-space-3) var(--jcl-space-4);
 	margin-bottom: var(--jcl-space-4);
+}
+
+.jcl-alert {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	text-align: left;
+}
+
+.jcl-alert-icon {
+	display: inline-flex;
+	align-items: center;
+	flex-shrink: 0;
+	margin-top: 2px;
+}
+
+.jcl-alert-text {
+	flex: 1 1 auto;
+	line-height: 1.45;
+	word-break: break-word;
+}
+
+.jcl-alert-close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 24px;
+	height: 24px;
+	margin: -2px -4px -2px 4px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--jcl-radius-xs);
+	background: transparent;
+	color: currentColor;
+	opacity: 0.7;
+	cursor: pointer;
+	transition:
+		opacity var(--jcl-duration-fast) var(--jcl-ease),
+		background-color var(--jcl-duration-fast) var(--jcl-ease);
+}
+
+.jcl-alert-close:hover,
+.jcl-alert-close:focus-visible {
+	opacity: 1;
+	background-color: rgba(17, 24, 39, 0.08);
 }
 
 .alert-success {

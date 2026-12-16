@@ -48,7 +48,7 @@ jobs:
             {
               printf '%s\n' "index.php" ".htaccess" "favicon.ico" "favicon.svg" "site.webmanifest"
               find application -type f -name '*.php' ! -path 'application/cache/*' ! -path 'application/logs/*'
-              find assets/css assets/js assets/brand -type f 2>/dev/null || true
+              find assets/css assets/js -type f 2>/dev/null || true
               printf '%s\n' "$CHANGED_FILES"
             } | sed '/^$/d' | sort -u
           )

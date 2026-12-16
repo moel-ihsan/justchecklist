@@ -20,8 +20,9 @@
 						<p class="text-center text-muted py-4">Belum ada data keberangkatan untuk ditampilkan</p>
 						<a href="<?= base_url('home/berangkat'); ?>" class="btn btn-primary btn-block">Buat Pengajuan Keberangkatan</a>
 					<?php else : ?>
-						<div class="alert alert-success mb-4" role="status">
-							Pengajuan keberangkatan <strong>#<?= (int) $departure->id; ?></strong> berhasil dikirim dan sedang menunggu konfirmasi admin.
+						<div class="alert alert-success jcl-alert mb-4" role="status">
+							<span class="jcl-alert-icon" aria-hidden="true"><?= jcl_icon('check-circle', 18); ?></span>
+							<span class="jcl-alert-text">Pengajuan keberangkatan <strong>#<?= (int) $departure->id; ?></strong> berhasil dikirim dan sedang menunggu konfirmasi admin</span>
 						</div>
 
 						<div class="row">

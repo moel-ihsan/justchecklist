@@ -55,7 +55,7 @@ class Member extends Member_Controller
 		);
 
 		$this->member_model->create($data);
-		$this->set_flash_alert('success', 'Data anggota berhasil ditambahkan.', TRUE);
+		$this->set_flash_alert('success', 'Data anggota berhasil ditambahkan');
 		redirect('home/member');
 	}
 
@@ -67,7 +67,7 @@ class Member extends Member_Controller
 		if ($crew_id > 0)
 		{
 			$this->member_model->delete_for_owner($crew_id, $this->current_user_id);
-			$this->set_flash_alert('danger', 'Data anggota berhasil dihapus.', TRUE);
+			$this->set_flash_alert('success', 'Data anggota berhasil dihapus');
 		}
 
 		redirect('home/member');
@@ -82,7 +82,7 @@ class Member extends Member_Controller
 
 		if ( ! $existing)
 		{
-			$this->set_flash_alert('danger', 'Data anggota tidak ditemukan.', TRUE);
+			$this->set_flash_alert('danger', 'Data anggota tidak ditemukan');
 			redirect('home/member');
 			return;
 		}
@@ -110,7 +110,7 @@ class Member extends Member_Controller
 		);
 
 		$this->member_model->update_for_owner($crew_id, $this->current_user_id, $data);
-		$this->set_flash_alert('info', 'Data anggota berhasil diperbarui.', TRUE);
+		$this->set_flash_alert('success', 'Data anggota berhasil diperbarui');
 		redirect('home/member');
 	}
 
@@ -136,7 +136,7 @@ class Member extends Member_Controller
 
 		if ( ! $crew)
 		{
-			$this->set_flash_alert('danger', 'Data anggota untuk dicetak tidak ditemukan.', TRUE);
+			$this->set_flash_alert('danger', 'Data anggota untuk dicetak tidak ditemukan');
 			redirect('home/member');
 			return;
 		}

@@ -45,14 +45,14 @@ class Landing extends MY_Controller
 
 		if ( ! $user)
 		{
-			$this->set_flash_alert('danger', 'Email belum terdaftar.');
+			$this->set_flash_alert('danger', 'Email belum terdaftar');
 			redirect('landing/login');
 			return;
 		}
 
 		if ( ! password_verify($password, $user['password']))
 		{
-			$this->set_flash_alert('danger', 'Kata sandi salah.');
+			$this->set_flash_alert('danger', 'Kata sandi salah');
 			redirect('landing/login');
 			return;
 		}
@@ -72,7 +72,7 @@ class Landing extends MY_Controller
 	{
 		$this->form_validation->set_rules('nama', 'Nama', 'required|trim');
 		$this->form_validation->set_rules('email', 'Email', 'required|trim|valid_email|is_unique[users.email]', array(
-			'is_unique' => 'Email ini sudah terdaftar.',
+			'is_unique' => 'Email ini sudah terdaftar',
 		));
 		$this->form_validation->set_rules('alamat', 'Alamat', 'required|trim');
 		$this->form_validation->set_rules('nohp', 'No. HP/Telp', 'required|trim|max_length[12]');
@@ -106,7 +106,7 @@ class Landing extends MY_Controller
 		);
 
 		$this->user_model->create($data);
-		$this->set_flash_alert('success', 'Selamat, admin telah terdaftar dengan ID Pelabuhan #' . $id_pelabuhan . '. Silakan masuk.');
+		$this->set_flash_alert('success', 'Admin berhasil terdaftar dengan ID Pelabuhan #' . $id_pelabuhan . ', silakan masuk', TRUE, FALSE);
 		redirect('landing/login');
 	}
 
@@ -119,7 +119,7 @@ class Landing extends MY_Controller
 	{
 		$this->form_validation->set_rules('nama', 'Nama', 'required|trim');
 		$this->form_validation->set_rules('email', 'Email', 'required|trim|valid_email|is_unique[users.email]', array(
-			'is_unique' => 'Email ini sudah terdaftar.',
+			'is_unique' => 'Email ini sudah terdaftar',
 		));
 		$this->form_validation->set_rules('alamat', 'Alamat', 'required|trim');
 		$this->form_validation->set_rules('nohp', 'No. HP/Telp', 'required|trim|max_length[12]');
@@ -151,7 +151,7 @@ class Landing extends MY_Controller
 		);
 
 		$this->user_model->create($data);
-		$this->set_flash_alert('success', 'Selamat, anggota telah terdaftar dengan ID Kapal #' . $id_kapal . '. Silakan masuk.');
+		$this->set_flash_alert('success', 'Anggota berhasil terdaftar dengan ID Kapal #' . $id_kapal . ', silakan masuk', TRUE, FALSE);
 		redirect('landing/login');
 	}
 
@@ -159,7 +159,7 @@ class Landing extends MY_Controller
 	{
 		$this->session->unset_userdata(array('email', 'role', 'id', 'status'));
 		$this->session->sess_regenerate(TRUE);
-		$this->set_flash_alert('info', 'Anda telah keluar dari akun.');
+		$this->set_flash_alert('info', 'Anda telah keluar dari akun');
 		redirect('landing/login');
 	}
 }

@@ -45,7 +45,7 @@ class Home extends Member_Controller
 
 		if ($keberangkatan === '' || $tiba === '')
 		{
-			$this->set_flash_alert('danger', 'Tanggal keberangkatan dan tiba wajib diisi.');
+			$this->set_flash_alert('danger', 'Tanggal keberangkatan dan tiba wajib diisi');
 			redirect('home/berangkat');
 			return;
 		}
@@ -71,7 +71,7 @@ class Home extends Member_Controller
 
 		if (empty($valid_crew_ids))
 		{
-			$this->set_flash_alert('danger', 'Pilih minimal satu anggota yang ikut berlayar.');
+			$this->set_flash_alert('warning', 'Pilih minimal satu anggota yang ikut berlayar');
 			redirect('home/berangkat');
 			return;
 		}
@@ -121,11 +121,11 @@ class Home extends Member_Controller
 			$keberangkatan_id = (int) $this->input->post('id');
 			if ($this->keberangkatan_model->confirm_on_time($keberangkatan_id, $this->current_user_id))
 			{
-				$this->set_flash_alert('success', 'Waktu tiba berhasil dikonfirmasi (Tepat Waktu).', TRUE);
+				$this->set_flash_alert('success', 'Waktu tiba berhasil dikonfirmasi (Tepat Waktu)');
 			}
 			else
 			{
-				$this->set_flash_alert('danger', 'Gagal mengonfirmasi waktu tiba.', TRUE);
+				$this->set_flash_alert('danger', 'Gagal mengonfirmasi waktu tiba');
 			}
 			redirect('home/tiba');
 			return;
@@ -146,11 +146,11 @@ class Home extends Member_Controller
 
 		if ($this->keberangkatan_model->confirm_late($keberangkatan_id, $this->current_user_id, $reason))
 		{
-			$this->set_flash_alert('info', 'Keterlambatan berhasil dikonfirmasi.', TRUE);
+			$this->set_flash_alert('info', 'Keterlambatan berhasil dikonfirmasi');
 		}
 		else
 		{
-			$this->set_flash_alert('danger', 'Pilih salah satu sebab keterlambatan yang valid.', TRUE);
+			$this->set_flash_alert('warning', 'Pilih salah satu sebab keterlambatan yang valid');
 		}
 
 		redirect('home/tiba');
@@ -164,7 +164,7 @@ class Home extends Member_Controller
 		if ($keberangkatan_id > 0)
 		{
 			$this->keberangkatan_model->delete_rejected_for_user($keberangkatan_id, $this->current_user_id);
-			$this->set_flash_alert('danger', 'Pengajuan ditolak berhasil dihapus.', TRUE);
+			$this->set_flash_alert('success', 'Pengajuan ditolak berhasil dihapus');
 		}
 
 		redirect('home/tiba');
@@ -235,7 +235,7 @@ class Home extends Member_Controller
 		}
 
 		$this->user_model->update_by_id($this->current_user_id, $update_data);
-		$this->set_flash_alert('success', 'Profil berhasil diperbarui.', TRUE);
+		$this->set_flash_alert('success', 'Profil berhasil diperbarui');
 		redirect('home/cek_profile');
 	}
 }

@@ -406,6 +406,50 @@
 		}
 	};
 
+	const initAutoDismissAlerts = () => {
+		document.querySelectorAll('.jcl-alert[data-auto-dismiss]').forEach((alertEl) => {
+			const delay = Number(alertEl.getAttribute('data-auto-dismiss')) || 5000;
+			let remaining = delay;
+			let startedAt = Date.now();
+			let timerId = null;
+
+			const dismiss = () => {
+				if (!alertEl.isConnected) {
+					return;
+				}
+				if (window.jQuery && typeof window.jQuery.fn.alert === 'function') {
+					window.jQuery(alertEl).alert('close');
+				} else {
+					alertEl.remove();
+				}
+			};
+
+			const start = () => {
+				if (remaining <= 0) {
+					dismiss();
+					return;
+				}
+				startedAt = Date.now();
+				timerId = window.setTimeout(dismiss, remaining);
+			};
+
+			const pause = () => {
+				if (timerId !== null) {
+					window.clearTimeout(timerId);
+					timerId = null;
+					remaining = Math.max(0, remaining - (Date.now() - startedAt));
+				}
+			};
+
+			alertEl.addEventListener('mouseenter', pause);
+			alertEl.addEventListener('focusin', pause);
+			alertEl.addEventListener('mouseleave', start);
+			alertEl.addEventListener('focusout', start);
+
+			start();
+		});
+	};
+
 	const boot = () => {
 		initCopyrightYear();
 		initTooltips();
@@ -413,6 +457,7 @@
 		initAutoOpenModal();
 		initImageUploadPreviews();
 		initAccessibleValidation();
+		initAutoDismissAlerts();
 		initDashboardCharts();
 		initAutoPrint();
 	};
