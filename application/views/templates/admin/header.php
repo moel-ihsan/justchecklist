@@ -17,7 +17,7 @@
 	<header>
 		<nav class="navbar navbar-expand-lg navbar-dark fixed-top jcl-navbar jcl-nav-dark" aria-label="Navigasi admin">
 			<div class="container-fluid">
-				<a class="navbar-brand jcl-navbar-brand" href="<?= base_url('admin/welcome'); ?>" title="Halaman Selamat Datang" aria-label="JustCheckList — Halaman Selamat Datang">
+				<a class="navbar-brand jcl-navbar-brand" href="<?= base_url('admin/welcome'); ?>" title="Halaman Selamat Datang" aria-label="JustCheckList, Halaman Selamat Datang">
 					<img src="<?= base_url('assets/brand/logo/logo-compact-dark.svg'); ?>" alt="JustCheckList">
 				</a>
 				<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Buka menu navigasi">

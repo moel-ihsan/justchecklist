@@ -29,7 +29,7 @@
 						<th scope="col">Email</th>
 						<th scope="col">Alamat</th>
 						<th scope="col">No. HP/Telp</th>
-						<th scope="col" class="text-right">Aksi</th>
+						<th scope="col" class="text-right pr-4">Aksi</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -71,7 +71,7 @@
 <?php foreach ($members as $anggota) : ?>
 	<!-- Detail Profil Anggota Modal -->
 	<div id="cekAnggota-<?= (int) $anggota->id; ?>" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="cekAnggotaTitle-<?= (int) $anggota->id; ?>" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered jcl-modal-lg" role="document">
+		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable jcl-modal-lg" role="document">
 			<div class="modal-content">
 				<div class="modal-header">
 					<h4 class="modal-title" id="cekAnggotaTitle-<?= (int) $anggota->id; ?>">Profil Anggota</h4>
@@ -95,31 +95,31 @@
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">Status</span>
-									<p class="jcl-dl-value"><?= html_escape($anggota->status); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($anggota->status); ?></p>
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">Agama</span>
-									<p class="jcl-dl-value"><?= html_escape($anggota->agama); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($anggota->agama); ?></p>
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">No. HP/Telp</span>
-									<p class="jcl-dl-value jcl-mono"><?= html_escape($anggota->no_hp); ?></p>
+									<p class="jcl-dl-value jcl-mono"><?= jcl_field_value($anggota->no_hp); ?></p>
 								</div>
 								<div class="col-12">
 									<span class="jcl-dl-label">Alamat</span>
-									<p class="jcl-dl-value"><?= html_escape($anggota->alamat); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($anggota->alamat); ?></p>
 								</div>
 								<div class="col-sm-6">
 									<span class="jcl-dl-label">Negara</span>
-									<p class="jcl-dl-value"><?= html_escape($anggota->negara); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($anggota->negara); ?></p>
 								</div>
 								<div class="col-sm-6">
 									<span class="jcl-dl-label">Kode Pos</span>
-									<p class="jcl-dl-value jcl-mono"><?= html_escape($anggota->kode_pos); ?></p>
+									<p class="jcl-dl-value jcl-mono"><?= jcl_field_value($anggota->kode_pos); ?></p>
 								</div>
 								<div class="col-12">
 									<span class="jcl-dl-label">Deskripsi</span>
-									<p class="jcl-dl-value mb-0"><?= html_escape($anggota->deskripsi); ?></p>
+									<p class="jcl-dl-value mb-0"><?= jcl_field_value($anggota->deskripsi); ?></p>
 								</div>
 							</div>
 						</div>

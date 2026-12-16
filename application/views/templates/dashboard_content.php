@@ -120,8 +120,8 @@
 						<?php foreach ($keberangkatan as $k) : ?>
 							<tr>
 								<td><span class="jcl-id-chip">#<?= (int) $k->id; ?></span></td>
-								<td class="jcl-mono"><?= html_escape(jcl_date_id($k->keberangkatan)); ?></td>
-								<td class="jcl-mono"><?= html_escape(jcl_date_id($k->tiba)); ?></td>
+								<td class="jcl-mono jcl-date-cell"><?= html_escape(jcl_date_id($k->keberangkatan)); ?></td>
+								<td class="jcl-mono jcl-date-cell"><?= html_escape(jcl_date_id($k->tiba)); ?></td>
 							</tr>
 						<?php endforeach; ?>
 					<?php endif; ?>

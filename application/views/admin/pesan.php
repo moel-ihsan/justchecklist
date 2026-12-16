@@ -17,7 +17,7 @@
 			<div class="col-lg-5 d-none d-lg-block jcl-split-media jcl-split-media--preview">
 				<div class="jcl-split-caption">
 					<h2>Pengajuan #<?= (int) $keterangan->id; ?></h2>
-					<p>Kapal ID <?= html_escape($keterangan->id_kapal); ?> — pastikan seluruh kru terdata sebelum konfirmasi.</p>
+					<p>Kapal ID <?= html_escape($keterangan->id_kapal); ?>. Pastikan seluruh kru terdata sebelum konfirmasi.</p>
 				</div>
 			</div>
 			<div class="col-lg-7">

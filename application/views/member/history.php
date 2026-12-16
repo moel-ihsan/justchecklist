@@ -34,8 +34,8 @@
 						<?php foreach ($keberangkatan as $k) : ?>
 							<tr>
 								<td class="jcl-mono"><?= $no++; ?></td>
-								<td class="jcl-mono"><?= html_escape(jcl_date_id($k->keberangkatan)); ?></td>
-								<td class="jcl-mono"><?= html_escape(jcl_date_id($k->tiba)); ?></td>
+								<td class="jcl-mono jcl-date-cell"><?= html_escape(jcl_date_id($k->keberangkatan)); ?></td>
+								<td class="jcl-mono jcl-date-cell"><?= html_escape(jcl_date_id($k->tiba)); ?></td>
 								<td>
 									<div class="jcl-avatar-stack">
 										<?php foreach ($k->crew_list as $anggota) : ?>
@@ -44,7 +44,7 @@
 									</div>
 								</td>
 								<td><?= jcl_status_badge($k->status); ?></td>
-								<td class="jcl-mono"><?= html_escape(jcl_date_id($k->waktu_konfirmasi, TRUE)); ?></td>
+								<td class="jcl-mono jcl-date-cell"><?= html_escape(jcl_date_id($k->waktu_konfirmasi, TRUE)); ?></td>
 								<td><?= jcl_status_badge($k->keterangan); ?></td>
 							</tr>
 						<?php endforeach; ?>

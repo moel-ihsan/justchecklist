@@ -102,7 +102,7 @@ if ( ! function_exists('jcl_status_badge'))
 		}
 		else
 		{
-			$label   = $status !== '' ? (string) $status : '—';
+			$label   = $status !== '' ? (string) $status : '-';
 			$variant = 'neutral';
 		}
 
@@ -127,7 +127,7 @@ if ( ! function_exists('jcl_date_id'))
 		$raw = trim((string) $date_str);
 		if ($raw === '' || $raw === '0000-00-00' || $raw === '0000-00-00 00:00:00')
 		{
-			return '—';
+			return '-';
 		}
 
 		$ts = strtotime($raw);
@@ -161,6 +161,47 @@ if ( ! function_exists('jcl_date_id'))
 		}
 
 		return $day . ' ' . $month . ' ' . $year;
+	}
+}
+
+if ( ! function_exists('jcl_field_value'))
+{
+	/**
+	 * Format an optional profile/crew text field, replacing legacy "kosong"/0 placeholders.
+	 *
+	 * @param mixed  $value
+	 * @param string $fallback
+	 * @return string Safe HTML output
+	 */
+	function jcl_field_value($value, $fallback = 'Belum diisi')
+	{
+		$str = trim((string) $value);
+		if ($str === '' || strtolower($str) === 'kosong' || $str === '0')
+		{
+			return '<span class="text-muted font-weight-normal">' . html_escape($fallback) . '</span>';
+		}
+
+		return html_escape($str);
+	}
+}
+
+if ( ! function_exists('jcl_input_value'))
+{
+	/**
+	 * Clean legacy "kosong"/0 placeholders before pre-filling edit form inputs.
+	 *
+	 * @param mixed $value
+	 * @return string
+	 */
+	function jcl_input_value($value)
+	{
+		$str = trim((string) $value);
+		if ($str === '' || strtolower($str) === 'kosong' || $str === '0')
+		{
+			return '';
+		}
+
+		return $str;
 	}
 }
 

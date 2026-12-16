@@ -55,14 +55,14 @@
 							<div class="col-sm-4">
 								<div class="form-group">
 									<label for="admin-status" class="jcl-field-label">Status</label>
-									<input id="admin-status" name="status" type="text" class="form-control" placeholder="Status" value="<?= set_value('status', $user['status']); ?>" required>
+									<input id="admin-status" name="status" type="text" class="form-control" placeholder="Status" value="<?= set_value('status', jcl_input_value($user['status'])); ?>" required>
 									<?= form_error('status', '<small class="text-danger">', '</small>'); ?>
 								</div>
 							</div>
 							<div class="col-sm-4">
 								<div class="form-group">
 									<label for="admin-agama" class="jcl-field-label">Agama</label>
-									<input id="admin-agama" type="text" name="agama" class="form-control" placeholder="Agama" value="<?= set_value('agama', $user['agama']); ?>" required>
+									<input id="admin-agama" type="text" name="agama" class="form-control" placeholder="Agama" value="<?= set_value('agama', jcl_input_value($user['agama'])); ?>" required>
 									<?= form_error('agama', '<small class="text-danger">', '</small>'); ?>
 								</div>
 							</div>
@@ -95,37 +95,40 @@
 							<div class="col-sm-4">
 								<div class="form-group">
 									<label for="admin-negara" class="jcl-field-label">Negara</label>
-									<input id="admin-negara" type="text" class="form-control" name="negara" placeholder="Negara" value="<?= set_value('negara', $user['negara']); ?>" required>
+									<input id="admin-negara" type="text" class="form-control" name="negara" placeholder="Negara" value="<?= set_value('negara', jcl_input_value($user['negara'])); ?>" required>
 									<?= form_error('negara', '<small class="text-danger">', '</small>'); ?>
 								</div>
 							</div>
 							<div class="col-sm-4">
 								<div class="form-group">
 									<label for="admin-nohp" class="jcl-field-label">No. HP/Telp</label>
-									<input id="admin-nohp" type="tel" class="form-control jcl-mono" name="no_hp" placeholder="08xxxxxxxxxx" value="<?= set_value('no_hp', $user['no_hp']); ?>" maxlength="12" required>
+									<input id="admin-nohp" type="tel" class="form-control jcl-mono" name="no_hp" placeholder="08xxxxxxxxxx" value="<?= set_value('no_hp', jcl_input_value($user['no_hp'])); ?>" maxlength="12" required>
 									<?= form_error('no_hp', '<small class="text-danger">', '</small>'); ?>
 								</div>
 							</div>
 							<div class="col-sm-4">
 								<div class="form-group">
 									<label for="admin-kodepos" class="jcl-field-label">Kode Pos</label>
-									<input id="admin-kodepos" type="number" class="form-control jcl-mono" name="kode_pos" placeholder="5 digit" value="<?= set_value('kode_pos', $user['kode_pos']); ?>">
+									<input id="admin-kodepos" type="number" class="form-control jcl-mono" name="kode_pos" placeholder="5 digit" value="<?= set_value('kode_pos', jcl_input_value($user['kode_pos'])); ?>">
 								</div>
 							</div>
 						</div>
 
 						<div class="form-group">
-							<label for="adminFotoProfil" class="jcl-field-label">Foto Profil</label>
+							<span class="jcl-field-label">Foto Profil</span>
 							<div class="jcl-file-picker">
-								<?= jcl_icon('upload', 18); ?>
-								<input type="file" name="foto" id="adminFotoProfil" class="js-image-upload" data-preview-target="adminAvatarPreview" data-filename-target="adminFileName" accept="image/png,image/jpeg,image/gif">
+								<input type="file" name="foto" id="adminFotoProfil" class="d-none js-image-upload" data-preview-target="adminAvatarPreview" data-filename-target="adminFileName" accept="image/png,image/jpeg,image/gif">
+								<label for="adminFotoProfil" class="btn btn-sm btn-secondary jcl-file-picker-btn">
+									<?= jcl_icon('upload', 15); ?>
+									<span>Pilih Foto</span>
+								</label>
+								<span id="adminFileName" class="jcl-file-picker-name">Belum ada berkas dipilih (JPG, PNG, atau GIF, maks. 2 MB)</span>
 							</div>
-							<small id="adminFileName" class="text-muted d-block mt-1">Format JPG, PNG, atau GIF (maks. 2 MB).</small>
 						</div>
 
 						<div class="form-group mb-0">
 							<label for="admin-deskripsi" class="jcl-field-label">Deskripsi</label>
-							<textarea id="admin-deskripsi" rows="3" name="deskripsi" class="form-control" placeholder="Deskripsi singkat"><?= set_value('deskripsi', $user['deskripsi']); ?></textarea>
+							<textarea id="admin-deskripsi" rows="3" name="deskripsi" class="form-control" placeholder="Deskripsi singkat"><?= set_value('deskripsi', jcl_input_value($user['deskripsi'])); ?></textarea>
 						</div>
 					</div>
 				</div>

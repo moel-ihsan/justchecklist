@@ -5,7 +5,7 @@
 	<link rel="apple-touch-icon" sizes="180x180" href="<?= base_url('assets/brand/icons/apple-touch-icon.png'); ?>">
 	<link rel="manifest" href="<?= base_url('site.webmanifest'); ?>">
 	<meta name="theme-color" content="#435d7d">
-	<meta name="description" content="JustCheckList — Sistem pencatatan, verifikasi keberangkatan, dan pemantauan keterlambatan kapal perikanan di pelabuhan.">
+	<meta name="description" content="JustCheckList: sistem pencatatan, verifikasi keberangkatan, dan pemantauan keterlambatan kapal perikanan di pelabuhan.">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="JustCheckList">
 	<meta property="og:title" content="<?= isset($page_title) ? html_escape($page_title) : 'JustCheckList'; ?>">

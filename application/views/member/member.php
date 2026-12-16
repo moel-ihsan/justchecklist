@@ -32,7 +32,7 @@
 						<th scope="col">Nama</th>
 						<th scope="col">Email</th>
 						<th scope="col">No. HP/Telp</th>
-						<th scope="col" class="text-right">Aksi</th>
+						<th scope="col" class="text-right pr-4">Aksi</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -75,7 +75,7 @@
 
 <!-- Tambah Data Anggota Modal -->
 <div id="tambahAnggota" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="tambahAnggotaTitle" aria-hidden="true">
-	<div class="modal-dialog modal-dialog-centered jcl-modal-lg" role="document">
+	<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable jcl-modal-lg" role="document">
 		<div class="modal-content">
 			<form method="post" action="<?= base_url('member/tambah_aksi'); ?>" enctype="multipart/form-data">
 				<input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>">
@@ -164,12 +164,15 @@
 							</div>
 
 							<div class="form-group">
-								<label for="add-foto" class="jcl-field-label">Foto Profil</label>
+								<span class="jcl-field-label">Foto Profil</span>
 								<div class="jcl-file-picker">
-									<?= jcl_icon('upload', 18); ?>
-									<input type="file" name="foto" id="add-foto" class="js-image-upload" data-preview-target="addCrewPreview" data-filename-target="addCrewFileName" accept="image/png,image/jpeg,image/gif">
+									<input type="file" name="foto" id="add-foto" class="d-none js-image-upload" data-preview-target="addCrewPreview" data-filename-target="addCrewFileName" accept="image/png,image/jpeg,image/gif">
+									<label for="add-foto" class="btn btn-sm btn-secondary jcl-file-picker-btn">
+										<?= jcl_icon('upload', 15); ?>
+										<span>Pilih Foto</span>
+									</label>
+									<span id="addCrewFileName" class="jcl-file-picker-name">Opsional. Format JPG, PNG, atau GIF.</span>
 								</div>
-								<small id="addCrewFileName" class="text-muted d-block mt-1">Opsional — format JPG, PNG, atau GIF.</small>
 							</div>
 
 							<div class="form-group mb-0">
@@ -203,7 +206,7 @@
 <?php foreach ($tb_member as $mbr) : ?>
 	<!-- Edit Data Anggota Modal -->
 	<div id="editAnggota-<?= (int) $mbr['id']; ?>" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="editAnggotaTitle-<?= (int) $mbr['id']; ?>" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered jcl-modal-lg" role="document">
+		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable jcl-modal-lg" role="document">
 			<div class="modal-content">
 				<form enctype="multipart/form-data" action="<?= base_url('member/update'); ?>" method="post">
 					<input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>">
@@ -317,7 +320,7 @@
 
 	<!-- Cek Data Anggota Modal -->
 	<div id="cekAnggota-<?= (int) $mbr['id']; ?>" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="cekAnggotaModalTitle-<?= (int) $mbr['id']; ?>" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered jcl-modal-lg" role="document">
+		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable jcl-modal-lg" role="document">
 			<div class="modal-content">
 				<div class="modal-header">
 					<h4 class="modal-title" id="cekAnggotaModalTitle-<?= (int) $mbr['id']; ?>">Profil Anggota</h4>
@@ -337,39 +340,39 @@
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">Agama</span>
-									<p class="jcl-dl-value"><?= html_escape($mbr['agama']); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($mbr['agama']); ?></p>
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">Status</span>
-									<p class="jcl-dl-value"><?= html_escape($mbr['status']); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($mbr['status']); ?></p>
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">Email</span>
-									<p class="jcl-dl-value"><?= html_escape($mbr['email']); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($mbr['email']); ?></p>
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">No. HP/Telp</span>
-									<p class="jcl-dl-value jcl-mono"><?= html_escape($mbr['noHp']); ?></p>
+									<p class="jcl-dl-value jcl-mono"><?= jcl_field_value($mbr['noHp']); ?></p>
 								</div>
 								<div class="col-12">
 									<span class="jcl-dl-label">Alamat</span>
-									<p class="jcl-dl-value"><?= html_escape($mbr['alamat']); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($mbr['alamat']); ?></p>
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">Negara</span>
-									<p class="jcl-dl-value"><?= html_escape($mbr['negara']); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($mbr['negara']); ?></p>
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">Kota/Kabupaten</span>
-									<p class="jcl-dl-value"><?= html_escape($mbr['kotakabupaten']); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($mbr['kotakabupaten']); ?></p>
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">Kode Pos</span>
-									<p class="jcl-dl-value jcl-mono"><?= html_escape($mbr['kodepos']); ?></p>
+									<p class="jcl-dl-value jcl-mono"><?= jcl_field_value($mbr['kodepos']); ?></p>
 								</div>
 								<div class="col-12">
 									<span class="jcl-dl-label">Deskripsi</span>
-									<p class="jcl-dl-value mb-0"><?= html_escape($mbr['deskripsi']); ?></p>
+									<p class="jcl-dl-value mb-0"><?= jcl_field_value($mbr['deskripsi']); ?></p>
 								</div>
 							</div>
 						</div>

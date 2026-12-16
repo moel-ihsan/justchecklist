@@ -45,7 +45,7 @@
 			<div class="jcl-auth-link-row">
 				Belum terdaftar?
 				<a href="<?= base_url('landing/signup_member'); ?>">Daftar Anggota</a>
-				&middot;
+				atau
 				<a href="<?= base_url('landing/signup_admin'); ?>">Daftar Admin</a>
 			</div>
 		</section>

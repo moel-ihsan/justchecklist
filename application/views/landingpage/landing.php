@@ -1,4 +1,4 @@
-<?php $this->load->view('templates/auth_head', array('page_title' => 'JustCheckList — Sistem Checklist Kapal')); ?>
+<?php $this->load->view('templates/auth_head', array('page_title' => 'JustCheckList - Sistem Checklist Kapal')); ?>
 
 <body class="jcl-auth-page">
 	<div class="jcl-auth-bg jcl-hero-bg--landing" aria-hidden="true"></div>

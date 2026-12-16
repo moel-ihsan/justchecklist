@@ -1,6 +1,6 @@
 /* ==========================================================================
    JustCheckList Design System
-   Direction: Harbor Operations Log — Ink Light neutrals + Slate-blue #435d7d
+   Direction: Harbor Operations Log (Ink Light neutrals + Slate-blue #435d7d)
    Typography: IBM Plex Sans (UI) + IBM Plex Mono (tabular IDs, dates, counts)
    ========================================================================== */
 
@@ -758,8 +758,12 @@ select:focus-visible,
 .jcl-avatar-stack {
 	display: flex;
 	align-items: center;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	gap: 6px;
+}
+
+.jcl-date-cell {
+	white-space: nowrap;
 }
 
 .jcl-id-chip {
@@ -943,9 +947,10 @@ textarea.form-control {
 	}
 }
 
-/* File upload drop-bar with instant filename + avatar preview */
+/* File upload drop-bar with localized Indonesian button + instant preview */
 .jcl-file-picker {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	gap: var(--jcl-space-3);
 	padding: var(--jcl-space-3);
@@ -954,13 +959,18 @@ textarea.form-control {
 	background-color: var(--jcl-surface-subtle);
 }
 
-.jcl-file-picker input[type='file'] {
-	font-size: 13px;
-	color: var(--jcl-text-secondary);
-	max-width: 100%;
+.jcl-file-picker-btn {
+	margin-bottom: 0;
+	cursor: pointer;
 }
 
-/* Split form layout (Berangkat, Preview, Pesan) — 100% local maritime photos */
+.jcl-file-picker-name {
+	font-size: 13px;
+	color: var(--jcl-text-secondary);
+	word-break: break-word;
+}
+
+/* Split form layout (Berangkat, Preview, Pesan) with local maritime photos */
 .jcl-split-card {
 	overflow: hidden;
 	background-color: var(--jcl-surface);
@@ -1113,6 +1123,19 @@ textarea.form-control {
 
 .modal .modal-dialog.jcl-modal-lg {
 	max-width: 960px;
+}
+
+/* Preserve Bootstrap 4 modal-dialog-scrollable when <form> wraps header/body/footer */
+.modal-dialog-scrollable .modal-content > form {
+	display: flex;
+	flex-direction: column;
+	max-height: 100%;
+	overflow: hidden;
+}
+
+.modal-dialog-scrollable .modal-content > form .modal-body {
+	overflow-y: auto;
+	flex: 1 1 auto;
 }
 
 .jcl-danger-note {
@@ -1551,6 +1574,30 @@ textarea.form-control {
    Responsive & Reduced Motion / Forced Colors
    ========================================================================== */
 
+@media screen and (max-width: 991.98px) {
+	.jcl-navbar .navbar-collapse {
+		max-height: calc(100dvh - 72px);
+		overflow-y: auto;
+		margin-top: var(--jcl-space-2);
+		padding: var(--jcl-space-2) 0 var(--jcl-space-3);
+		border-top: 1px solid var(--jcl-nav-border);
+	}
+
+	.jcl-navbar .navbar-nav {
+		align-items: stretch;
+	}
+
+	.jcl-navbar .nav-link.active::after,
+	.jcl-navbar .nav-link[aria-current='page']::after {
+		left: 0;
+		right: auto;
+		top: 6px;
+		bottom: 6px;
+		width: 3px;
+		height: auto;
+	}
+}
+
 @media screen and (max-width: 767.98px) {
 	.jcl-page {
 		padding: 76px var(--jcl-space-4) var(--jcl-space-8);
@@ -1567,21 +1614,6 @@ textarea.form-control {
 
 	.jcl-welcome-title {
 		font-size: 24px;
-	}
-
-	.jcl-navbar .navbar-nav {
-		align-items: stretch;
-		padding-top: var(--jcl-space-3);
-	}
-
-	.jcl-navbar .nav-link.active::after,
-	.jcl-navbar .nav-link[aria-current='page']::after {
-		left: 0;
-		right: auto;
-		top: 6px;
-		bottom: 6px;
-		width: 3px;
-		height: auto;
 	}
 
 	.jcl-footer-inner {

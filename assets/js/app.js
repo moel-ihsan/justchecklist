@@ -79,9 +79,51 @@
 		if (!window.jQuery || typeof window.jQuery.fn.datepicker !== 'function') {
 			return;
 		}
+
+		window.jQuery.fn.datepicker.dates.id = {
+			days: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'],
+			daysShort: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
+			daysMin: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
+			months: [
+				'Januari',
+				'Februari',
+				'Maret',
+				'April',
+				'Mei',
+				'Juni',
+				'Juli',
+				'Agustus',
+				'September',
+				'Oktober',
+				'November',
+				'Desember',
+			],
+			monthsShort: [
+				'Jan',
+				'Feb',
+				'Mar',
+				'Apr',
+				'Mei',
+				'Jun',
+				'Jul',
+				'Agu',
+				'Sep',
+				'Okt',
+				'Nov',
+				'Des',
+			],
+			today: 'Hari Ini',
+			clear: 'Hapus',
+			format: 'mm/dd/yyyy',
+			titleFormat: 'MM yyyy',
+			weekStart: 1,
+		};
+
 		window.jQuery('.date-picker').datepicker({
+			language: 'id',
 			autoclose: true,
 			todayHighlight: true,
+			orientation: 'bottom auto',
 			format: 'mm/dd/yyyy',
 		});
 	};

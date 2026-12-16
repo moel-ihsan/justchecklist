@@ -65,7 +65,7 @@
 
 <?php foreach ($lihatanggota as $lihat) : ?>
 	<div id="cekAnggota-<?= (int) $lihat->id; ?>" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="cekCrewTitle-<?= (int) $lihat->id; ?>" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered jcl-modal-lg" role="document">
+		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable jcl-modal-lg" role="document">
 			<div class="modal-content">
 				<div class="modal-header">
 					<h4 class="modal-title" id="cekCrewTitle-<?= (int) $lihat->id; ?>">Profil ABK</h4>
@@ -85,39 +85,39 @@
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">Agama</span>
-									<p class="jcl-dl-value"><?= html_escape($lihat->agama); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($lihat->agama); ?></p>
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">Status</span>
-									<p class="jcl-dl-value"><?= html_escape($lihat->status); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($lihat->status); ?></p>
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">Email</span>
-									<p class="jcl-dl-value"><?= html_escape($lihat->email); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($lihat->email); ?></p>
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">No. HP/Telp</span>
-									<p class="jcl-dl-value jcl-mono"><?= html_escape($lihat->noHp); ?></p>
+									<p class="jcl-dl-value jcl-mono"><?= jcl_field_value($lihat->noHp); ?></p>
 								</div>
 								<div class="col-12">
 									<span class="jcl-dl-label">Alamat</span>
-									<p class="jcl-dl-value"><?= html_escape($lihat->alamat); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($lihat->alamat); ?></p>
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">Negara</span>
-									<p class="jcl-dl-value"><?= html_escape($lihat->negara); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($lihat->negara); ?></p>
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">Kota/Kabupaten</span>
-									<p class="jcl-dl-value"><?= html_escape($lihat->kotakabupaten); ?></p>
+									<p class="jcl-dl-value"><?= jcl_field_value($lihat->kotakabupaten); ?></p>
 								</div>
 								<div class="col-sm-4">
 									<span class="jcl-dl-label">Kode Pos</span>
-									<p class="jcl-dl-value jcl-mono"><?= html_escape($lihat->kodepos); ?></p>
+									<p class="jcl-dl-value jcl-mono"><?= jcl_field_value($lihat->kodepos); ?></p>
 								</div>
 								<div class="col-12">
 									<span class="jcl-dl-label">Deskripsi</span>
-									<p class="jcl-dl-value mb-0"><?= html_escape($lihat->deskripsi); ?></p>
+									<p class="jcl-dl-value mb-0"><?= jcl_field_value($lihat->deskripsi); ?></p>
 								</div>
 							</div>
 						</div>

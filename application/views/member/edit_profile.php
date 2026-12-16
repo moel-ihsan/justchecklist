@@ -49,20 +49,20 @@
 							<div class="col-sm-4">
 								<div class="form-group">
 									<label for="member-status" class="jcl-field-label">Status</label>
-									<input type="text" id="member-status" name="status" class="form-control" placeholder="Status" value="<?= set_value('status', $user['status']); ?>">
+									<input type="text" id="member-status" name="status" class="form-control" placeholder="Status" value="<?= set_value('status', jcl_input_value($user['status'])); ?>">
 								</div>
 							</div>
 							<div class="col-sm-4">
 								<div class="form-group">
 									<label for="member-agama" class="jcl-field-label">Agama</label>
-									<input type="text" id="member-agama" name="agama" class="form-control" placeholder="Agama" value="<?= set_value('agama', $user['agama']); ?>" required>
+									<input type="text" id="member-agama" name="agama" class="form-control" placeholder="Agama" value="<?= set_value('agama', jcl_input_value($user['agama'])); ?>" required>
 									<?= form_error('agama', '<small class="text-danger">', '</small>'); ?>
 								</div>
 							</div>
 							<div class="col-sm-4">
 								<div class="form-group">
 									<label for="member-nohp" class="jcl-field-label">No. HP/Telp</label>
-									<input type="tel" id="member-nohp" name="no_hp" class="form-control jcl-mono" placeholder="08xxxxxxxxxx" value="<?= set_value('no_hp', $user['no_hp']); ?>" maxlength="12" required>
+									<input type="tel" id="member-nohp" name="no_hp" class="form-control jcl-mono" placeholder="08xxxxxxxxxx" value="<?= set_value('no_hp', jcl_input_value($user['no_hp'])); ?>" maxlength="12" required>
 									<?= form_error('no_hp', '<small class="text-danger">', '</small>'); ?>
 								</div>
 							</div>
@@ -95,29 +95,32 @@
 							<div class="col-sm-6">
 								<div class="form-group">
 									<label for="member-negara" class="jcl-field-label">Negara</label>
-									<input type="text" id="member-negara" class="form-control" name="negara" placeholder="Negara" value="<?= set_value('negara', $user['negara']); ?>">
+									<input type="text" id="member-negara" class="form-control" name="negara" placeholder="Negara" value="<?= set_value('negara', jcl_input_value($user['negara'])); ?>">
 								</div>
 							</div>
 							<div class="col-sm-6">
 								<div class="form-group">
 									<label for="member-kodepos" class="jcl-field-label">Kode Pos</label>
-									<input type="number" id="member-kodepos" class="form-control jcl-mono" name="kode_pos" placeholder="5 digit" value="<?= set_value('kode_pos', $user['kode_pos']); ?>">
+									<input type="number" id="member-kodepos" class="form-control jcl-mono" name="kode_pos" placeholder="5 digit" value="<?= set_value('kode_pos', jcl_input_value($user['kode_pos'])); ?>">
 								</div>
 							</div>
 						</div>
 
 						<div class="form-group">
-							<label for="memberFotoProfil" class="jcl-field-label">Foto Profil</label>
+							<span class="jcl-field-label">Foto Profil</span>
 							<div class="jcl-file-picker">
-								<?= jcl_icon('upload', 18); ?>
-								<input type="file" name="foto" id="memberFotoProfil" class="js-image-upload" data-preview-target="memberAvatarPreview" data-filename-target="memberFileName" accept="image/png,image/jpeg,image/gif">
+								<input type="file" name="foto" id="memberFotoProfil" class="d-none js-image-upload" data-preview-target="memberAvatarPreview" data-filename-target="memberFileName" accept="image/png,image/jpeg,image/gif">
+								<label for="memberFotoProfil" class="btn btn-sm btn-secondary jcl-file-picker-btn">
+									<?= jcl_icon('upload', 15); ?>
+									<span>Pilih Foto</span>
+								</label>
+								<span id="memberFileName" class="jcl-file-picker-name">Belum ada berkas dipilih (JPG, PNG, atau GIF, maks. 2 MB)</span>
 							</div>
-							<small id="memberFileName" class="text-muted d-block mt-1">Format JPG, PNG, atau GIF (maks. 2 MB).</small>
 						</div>
 
 						<div class="form-group mb-0">
 							<label for="member-deskripsi" class="jcl-field-label">Deskripsi</label>
-							<textarea id="member-deskripsi" rows="3" class="form-control" name="deskripsi" placeholder="Deskripsi singkat"><?= set_value('deskripsi', $user['deskripsi']); ?></textarea>
+							<textarea id="member-deskripsi" rows="3" class="form-control" name="deskripsi" placeholder="Deskripsi singkat"><?= set_value('deskripsi', jcl_input_value($user['deskripsi'])); ?></textarea>
 						</div>
 					</div>
 				</div>

@@ -30,13 +30,13 @@
 							<div class="col-sm-6">
 								<div class="form-group">
 									<label for="tgl-keberangkatan" class="jcl-field-label">Tanggal keberangkatan</label>
-									<input type="text" id="tgl-keberangkatan" class="form-control date-picker jcl-mono" name="Keberangkatan" placeholder="Pilih tanggal (BB/HH/TTTT)" autocomplete="off" required>
+									<input type="text" id="tgl-keberangkatan" class="form-control date-picker jcl-mono" name="Keberangkatan" placeholder="Pilih tanggal berangkat" autocomplete="off" required>
 								</div>
 							</div>
 							<div class="col-sm-6">
 								<div class="form-group">
 									<label for="tgl-tiba" class="jcl-field-label">Perkiraan tanggal tiba</label>
-									<input type="text" id="tgl-tiba" class="form-control date-picker jcl-mono" name="Tiba" placeholder="Pilih tanggal (BB/HH/TTTT)" autocomplete="off" required>
+									<input type="text" id="tgl-tiba" class="form-control date-picker jcl-mono" name="Tiba" placeholder="Pilih tanggal tiba" autocomplete="off" required>
 								</div>
 							</div>
 						</div>

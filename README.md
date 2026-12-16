@@ -25,7 +25,7 @@
 
 ## Teknologi yang Digunakan
 
-- **Backend:** PHP 8.2+ (kompatibel PHP 7.4–8.2), CodeIgniter 3.1.10 (dengan patch kompatibilitas PHP 8)
+- **Backend:** PHP 8.2+ (kompatibel PHP 7.4 sampai 8.2), CodeIgniter 3.1.10 (dengan patch kompatibilitas PHP 8)
 - **Basis Data:** MySQL / MariaDB (driver `mysqli`, mendukung TLS/SSL via variabel lingkungan)
 - **Frontend:** HTML5 semantik, CSS3 Design System (variabel CSS, palet *Ink Light* + Slate-blue `#435d7d`, IBM Plex Sans & Mono, ikon garis SVG seragam), Bootstrap 4.3.1, jQuery 3.7.1, Chart.js 2.8.0, Bootstrap Datepicker
 - **Kualitas Kode:** ESLint 9 + Prettier 3 (untuk JS/CSS kustom)
@@ -59,18 +59,18 @@
    ```
    Variabel utama di `.env`:
    - `CI_ENV=development`
-   - `APP_URL=` *(opsional — otomatis terdeteksi jika dikosongkan)*
+   - `APP_URL=` *(opsional, otomatis terdeteksi jika dikosongkan)*
    - `APP_KEY=` *(string acak minimal 32 karakter untuk produksi)*
    - `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME`
    - `DB_SSL=false` *(set `true` jika basis data cloud mewajibkan TLS)*
 
 4. **Jalankan aplikasi secara lokal:**
-   - **Cara 1 — Server Bawaan PHP (paling cepat):**
+   - **Cara 1: Server Bawaan PHP (paling cepat)**
      ```bash
      php -S 127.0.0.1:8080
      ```
      Lalu buka `http://127.0.0.1:8080/` di peramban. *(Catatan: jika routing tanpa `index.php` dibutuhkan di server bawaan PHP, gunakan Apache/XAMPP atau skrip router yang meneruskan permintaan non-berkas ke `index.php`.)*
-   - **Cara 2 — Apache / XAMPP:**
+   - **Cara 2: Apache / XAMPP**
      Letakkan atau tautkan folder repositori di `htdocs`, aktifkan `mod_rewrite`, lalu buka `http://localhost/justchecklist/`.
 
 5. **Pemeriksaan Lint & Format (opsional, untuk pengembangan):**
@@ -132,4 +132,4 @@ justchecklist/
 ---
 
 ## Lisensi
-Lisensi MIT — lihat [license.txt](license.txt).
+Lisensi MIT. Lihat berkas [license.txt](license.txt).

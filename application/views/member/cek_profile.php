@@ -36,31 +36,31 @@
 						</div>
 						<div class="col-sm-4">
 							<span class="jcl-dl-label">Status</span>
-							<p class="jcl-dl-value"><?= html_escape($user['status']); ?></p>
+							<p class="jcl-dl-value"><?= jcl_field_value($user['status']); ?></p>
 						</div>
 						<div class="col-sm-4">
 							<span class="jcl-dl-label">Agama</span>
-							<p class="jcl-dl-value"><?= html_escape($user['agama']); ?></p>
+							<p class="jcl-dl-value"><?= jcl_field_value($user['agama']); ?></p>
 						</div>
 						<div class="col-sm-4">
 							<span class="jcl-dl-label">No. HP/Telp</span>
-							<p class="jcl-dl-value jcl-mono"><?= html_escape($user['no_hp']); ?></p>
+							<p class="jcl-dl-value jcl-mono"><?= jcl_field_value($user['no_hp']); ?></p>
 						</div>
 						<div class="col-12">
 							<span class="jcl-dl-label">Alamat</span>
-							<p class="jcl-dl-value"><?= html_escape($user['alamat']); ?></p>
+							<p class="jcl-dl-value"><?= jcl_field_value($user['alamat']); ?></p>
 						</div>
 						<div class="col-sm-6">
 							<span class="jcl-dl-label">Negara</span>
-							<p class="jcl-dl-value"><?= html_escape($user['negara']); ?></p>
+							<p class="jcl-dl-value"><?= jcl_field_value($user['negara']); ?></p>
 						</div>
 						<div class="col-sm-6">
 							<span class="jcl-dl-label">Kode Pos</span>
-							<p class="jcl-dl-value jcl-mono"><?= html_escape($user['kode_pos']); ?></p>
+							<p class="jcl-dl-value jcl-mono"><?= jcl_field_value($user['kode_pos']); ?></p>
 						</div>
 						<div class="col-12">
 							<span class="jcl-dl-label">Deskripsi</span>
-							<p class="jcl-dl-value mb-0"><?= html_escape($user['deskripsi']); ?></p>
+							<p class="jcl-dl-value mb-0"><?= jcl_field_value($user['deskripsi']); ?></p>
 						</div>
 					</div>
 				</div>

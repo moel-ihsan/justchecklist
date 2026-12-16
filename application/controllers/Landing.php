@@ -152,7 +152,9 @@ class Landing extends MY_Controller
 
 	public function logout()
 	{
-		$this->session->sess_destroy();
+		$this->session->unset_userdata(array('email', 'role', 'id', 'status'));
+		$this->session->sess_regenerate(TRUE);
+		$this->set_flash_alert('info', 'Anda telah keluar dari akun.');
 		redirect('landing/login');
 	}
 }
