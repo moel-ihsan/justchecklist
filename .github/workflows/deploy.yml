@@ -40,6 +40,8 @@ jobs:
             .prettierignore
             justchecklist.sql
             .editorconfig
+            assets/foto/**
+            application/cache/sessions/**
 
       - name: Verify uploaded file sizes and repair any 0-byte InfinityFree FTP truncations
         env:
@@ -65,7 +67,9 @@ jobs:
                 "application/views/landingpage/login.php" \
                 "application/views/landingpage/signup_member.php" \
                 "application/views/landingpage/signup_admin.php" \
-                "application/views/member/member.php"
+                "application/views/member/member.php" \
+                "application/views/templates/dashboard_content.php" \
+                "application/views/admin/inbox.php"
               git diff --name-only --diff-filter=AM HEAD~1 HEAD 2>/dev/null || true
             } | grep -E '^(application|assets)/' | sort -u
           )
