@@ -11,7 +11,7 @@
 	<script src="<?= base_url('assets/js/core/jquery.min.js'); ?>"></script>
 	<script src="<?= base_url('assets/js/core/popper.min.js'); ?>"></script>
 	<script src="<?= base_url('assets/js/core/bootstrap.min.js'); ?>"></script>
-	<script src="<?= base_url('assets/js/app.js'); ?>"></script>
+	<script src="<?= jcl_asset('assets/js/app.js'); ?>"></script>
 </body>
 
 </html>

@@ -10,7 +10,7 @@
 	<link rel="icon" type="image/png" sizes="32x32" href="<?= base_url('assets/brand/icons/favicon-32.png'); ?>">
 	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="<?= base_url('assets/css/bootstrap.min.css'); ?>">
-	<link rel="stylesheet" href="<?= base_url('assets/css/style.css'); ?>">
+	<link rel="stylesheet" href="<?= jcl_asset('assets/css/style.css'); ?>">
 </head>
 
 <body data-auto-print="true" style="background-color: #ffffff;">
@@ -45,7 +45,7 @@
 			</tbody>
 		</table>
 	</main>
-	<script src="<?= base_url('assets/js/app.js'); ?>"></script>
+	<script src="<?= jcl_asset('assets/js/app.js'); ?>"></script>
 </body>
 
 </html>

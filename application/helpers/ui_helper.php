@@ -1,6 +1,23 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
+if ( ! function_exists('jcl_asset'))
+{
+	/**
+	 * Build a cache-busted asset URL using file modification time.
+	 *
+	 * @param string $relative_path Path relative to document root (e.g. 'assets/css/style.css')
+	 * @return string
+	 */
+	function jcl_asset($relative_path)
+	{
+		$clean = ltrim((string) $relative_path, '/');
+		$full  = FCPATH . $clean;
+		$ver   = is_file($full) ? (string) filemtime($full) : '1';
+		return base_url($clean) . '?v=' . $ver;
+	}
+}
+
 if ( ! function_exists('jcl_icon'))
 {
 	/**
