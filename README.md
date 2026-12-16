@@ -1,8 +1,22 @@
-# JustCheckList
+<p align="center">
+  <a href="https://justchecklist.rf.gd/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo/logo-full-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/brand/logo/logo-full-light.svg" />
+      <img src="assets/brand/logo/logo-full-light.svg" alt="Logo JustCheckList" width="240" />
+    </picture>
+  </a>
+</p>
 
-**JustCheckList** adalah aplikasi web pencatatan, verifikasi keberangkatan, dan pemantauan keterlambatan kapal perikanan di pelabuhan berbasis **CodeIgniter 3 (PHP)** dan **MySQL/MariaDB**.
+# JustCheckList: Sistem Checklist Keberangkatan dan Kedatangan Kapal Perikanan
 
-- **Demo Langsung:** https://justchecklist.rf.gd/
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-justchecklist.rf.gd-15803d?style=flat)](https://justchecklist.rf.gd/)
+[![PHP](https://img.shields.io/badge/PHP-8.2-435d7d?style=flat&logo=php&logoColor=white)](https://www.php.net/)
+[![CodeIgniter](https://img.shields.io/badge/CodeIgniter-3.1-ee4323?style=flat&logo=codeigniter&logoColor=white)](https://codeigniter.com/)
+[![Database](https://img.shields.io/badge/Database-MySQL%20%2F%20MariaDB-0f766e?style=flat&logo=mariadb&logoColor=white)](https://mariadb.org/)
+[![License](https://img.shields.io/badge/License-MIT-15803d?style=flat)](license.txt)
+
+**JustCheckList** adalah aplikasi web pencatatan kru, verifikasi keberangkatan, dan pemantauan ketepatan waktu kedatangan kapal perikanan di pelabuhan berbasis **CodeIgniter 3 (PHP)** dan **MySQL/MariaDB**.
 
 ---
 
@@ -79,6 +93,18 @@
    npm run lint
    npm run format:check
    ```
+
+---
+
+## Akun Demo (Data Dummy)
+
+Setelah mengimpor [justchecklist.sql](justchecklist.sql), akun berikut siap digunakan untuk menguji seluruh alur per peran:
+
+| Peran | Nama | Email | Kata Sandi | Keterangan |
+| :--- | :--- | :--- | :--- | :--- |
+| **Admin Pelabuhan** | Rahmat Hidayat | `admin@justchecklist.test` | `admin123` | PPS Kutaraja (Lampulo) (`#1`), memiliki 1 pengajuan menunggu verifikasi |
+| **Anggota (Nakhoda)** | Fajar Pratama | `nakhoda@justchecklist.test` | `member123` | Kapal `#1`, memiliki 3 ABK dan jadwal lintas seluruh status |
+| **Anggota (Belum Diundang)** | Teuku Reza | `reza@justchecklist.test` | `member123` | Kapal `#2`, siap diuji lewat fitur Undang Anggota pada akun Admin |
 
 ---
 
