@@ -391,7 +391,7 @@
 		}
 	};
 
-	document.addEventListener('DOMContentLoaded', () => {
+	const boot = () => {
 		initCopyrightYear();
 		initTooltips();
 		initDatepickers();
@@ -402,5 +402,11 @@
 		initAccessibleValidation();
 		initDashboardCharts();
 		initAutoPrint();
-	});
+	};
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', boot);
+	} else {
+		boot();
+	}
 })();

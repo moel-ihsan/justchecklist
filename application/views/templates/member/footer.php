@@ -3,7 +3,7 @@
 		<div class="jcl-footer-inner">
 			<a href="<?= base_url('home'); ?>">JustCheckList</a>
 			<div id="copyright">
-				&copy; <span data-current-year></span>, Dirancang oleh
+				&copy; <span data-current-year><?= date('Y'); ?></span>, Dirancang oleh
 				<a href="<?= base_url('home'); ?>">KELOMPOK C DY</a>. Dikembangkan oleh
 				<a href="<?= base_url('home'); ?>">RPL2019</a>.
 			</div>
