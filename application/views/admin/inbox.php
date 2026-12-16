@@ -15,7 +15,7 @@
 						<div class="mt-3 card-header card-header-primary"></div>
 						<div class="card-body">
 							<h4 class="card-title">ID <?= (int) $konfir->id; ?></h4>
-							<a href="<?= base_url('admin/pesan?id=' . (int) $konfir->id); ?>" class="btn btn-primary">Check</a>
+							<a href="<?= base_url('admin/pesan?id=' . (int) $konfir->id); ?>" class="btn btn-primary">Periksa</a>
 							<span class="badge badge-danger badge-counter jcl-badge-float">1</span>
 						</div>
 					</div>

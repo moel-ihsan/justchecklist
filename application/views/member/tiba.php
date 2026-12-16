@@ -47,7 +47,7 @@
 											</a>
 										<?php else : ?>
 											<a href="#konfirmasiTiba-<?= (int) $k->id; ?>" class="konfirmasi mr-3" data-toggle="modal" aria-label="Konfirmasi keterlambatan tiba">
-												<i class="material-icons" data-toggle="tooltip" title="Konfirmasi tiba" aria-hidden="true">&#xe0cf;</i>
+												<i class="material-icons" data-toggle="tooltip" title="Konfirmasi Tiba" aria-hidden="true">&#xe0cf;</i>
 											</a>
 										<?php endif; ?>
 									</td>
@@ -107,7 +107,7 @@
 						<button type="button" class="close" data-dismiss="modal" aria-label="Tutup">&times;</button>
 					</div>
 					<div class="modal-body">
-						<p>Waktu tiba anda telah dikonfirmasi</p>
+						<p>Konfirmasi kedatangan kapal tepat waktu?</p>
 						<p class="text-success"><small>Terima kasih.</small></p>
 					</div>
 					<div class="modal-footer">
@@ -131,7 +131,7 @@
 									<div class="col-lg-6">
 										<div class="p-5">
 											<div class="text-center">
-												<h4 class="h4 text-gray-900 mb-4" id="konfirmasiTibaTitle-<?= (int) $k->id; ?>">Form Konfirmasi Keterlambatan</h4>
+												<h4 class="h4 text-gray-900 mb-4" id="konfirmasiTibaTitle-<?= (int) $k->id; ?>">Formulir Konfirmasi Keterlambatan</h4>
 												<hr>
 											</div>
 											<form class="user" action="<?= base_url('home/terlambat'); ?>" method="post">

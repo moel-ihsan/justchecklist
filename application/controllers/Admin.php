@@ -39,20 +39,20 @@ class Admin extends Admin_Controller
 
 		if ( ! $member)
 		{
-			$this->set_flash_alert('danger', 'Member dengan nama ' . $nama . ' tidak ada.');
+			$this->set_flash_alert('danger', 'Anggota dengan nama ' . $nama . ' tidak ditemukan.');
 			redirect('admin');
 			return;
 		}
 
 		if ($this->user_model->is_member_managed_by_admin($this->current_user_id, $member->id))
 		{
-			$this->set_flash_alert('danger', 'Member dengan nama ' . $nama . ' telah terdaftar.');
+			$this->set_flash_alert('danger', 'Anggota dengan nama ' . $nama . ' sudah terdaftar.');
 			redirect('admin');
 			return;
 		}
 
 		$this->user_model->add_managed_member($this->current_user_id, $member->id);
-		$this->set_flash_alert('success', 'Member ' . $nama . ' berhasil ditambahkan.', TRUE);
+		$this->set_flash_alert('success', 'Anggota ' . $nama . ' berhasil ditambahkan.', TRUE);
 		redirect('admin/member');
 	}
 
@@ -149,8 +149,8 @@ class Admin extends Admin_Controller
 		$password = $this->input->post('password');
 		if ($password !== '' && $password !== NULL)
 		{
-			$this->form_validation->set_rules('password', 'Password', 'trim|min_length[4]|matches[password1]');
-			$this->form_validation->set_rules('password1', 'Konfirmasi Password', 'trim|required|matches[password]');
+			$this->form_validation->set_rules('password', 'Kata Sandi', 'trim|min_length[4]|matches[password1]');
+			$this->form_validation->set_rules('password1', 'Konfirmasi Kata Sandi', 'trim|required|matches[password]');
 		}
 
 		if ($this->form_validation->run() === FALSE)
@@ -162,7 +162,7 @@ class Admin extends Admin_Controller
 		$upload = $this->handle_image_upload('foto', './assets/profil', $this->current_user['gambar']);
 		if ( ! $upload['ok'])
 		{
-			$this->set_flash_alert('danger', 'Upload foto gagal: ' . $upload['error']);
+			$this->set_flash_alert('danger', 'Unggah foto gagal: ' . $upload['error']);
 			$this->render_admin('admin/edit_profile', array('load_profil_css' => TRUE));
 			return;
 		}

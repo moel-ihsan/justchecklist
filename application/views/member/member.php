@@ -24,7 +24,7 @@
 						<th scope="col">Foto</th>
 						<th scope="col">Nama</th>
 						<th scope="col">Email</th>
-						<th scope="col">No.Hp/Telp</th>
+						<th scope="col">No. HP/Telp</th>
 						<th scope="col">Aksi</th>
 					</tr>
 				</thead>
@@ -47,8 +47,8 @@
 								<td><?= html_escape($mbr['email']); ?></td>
 								<td><?= html_escape($mbr['noHp']); ?></td>
 								<td>
-									<a href="#editAnggota-<?= (int) $mbr['id']; ?>" data-toggle="modal" class="edit" aria-label="Edit <?= html_escape($mbr['nama']); ?>">
-										<i class="material-icons" data-toggle="tooltip" title="Edit" aria-hidden="true">&#xE254;</i>
+									<a href="#editAnggota-<?= (int) $mbr['id']; ?>" data-toggle="modal" class="edit" aria-label="Ubah <?= html_escape($mbr['nama']); ?>">
+										<i class="material-icons" data-toggle="tooltip" title="Ubah" aria-hidden="true">&#xE254;</i>
 									</a>
 									<a href="#hapusAnggota-<?= (int) $mbr['id']; ?>" data-toggle="modal" class="delete" aria-label="Hapus <?= html_escape($mbr['nama']); ?>">
 										<i class="material-icons" data-toggle="tooltip" title="Hapus" aria-hidden="true">&#xE872;</i>
@@ -118,8 +118,8 @@
 										</div>
 										<div class="col-md-4 pr-1">
 											<div class="form-group">
-												<label for="add-nohp" class="jcl-field-label">No Hp /Telp</label>
-												<input type="tel" id="add-nohp" name="noHp" class="form-control" placeholder="NoHp/Telp" value="<?= set_value('noHp'); ?>" maxlength="12" required>
+												<label for="add-nohp" class="jcl-field-label">No. HP/Telp</label>
+												<input type="tel" id="add-nohp" name="noHp" class="form-control" placeholder="No. HP/Telp" value="<?= set_value('noHp'); ?>" maxlength="12" required>
 												<small class="text-danger"><?= form_error('noHp'); ?></small>
 											</div>
 										</div>
@@ -160,7 +160,7 @@
 									</div>
 
 									<div class="row col pr-1">
-										<label for="add-foto" class="jcl-field-label">Gambar Profil</label>
+										<label for="add-foto" class="jcl-field-label">Foto Profil</label>
 									</div>
 									<div class="row col pr-1 mb-3">
 										<div class="input-group form-control">
@@ -219,7 +219,7 @@
 							<div class="col-md-8">
 								<div class="card">
 									<div class="card-header pb-4 pt-4 text-info">
-										<h5 class="title" id="editAnggotaTitle-<?= (int) $mbr['id']; ?>">Edit Profil</h5>
+										<h5 class="title" id="editAnggotaTitle-<?= (int) $mbr['id']; ?>">Ubah Profil Anggota</h5>
 									</div>
 									<div class="card-body p-3">
 										<div class="row">
@@ -258,8 +258,8 @@
 											</div>
 											<div class="col-md-4 pr-1">
 												<div class="form-group">
-													<label for="edit-nohp-<?= (int) $mbr['id']; ?>" class="jcl-field-label">No Hp/Telp</label>
-													<input type="tel" id="edit-nohp-<?= (int) $mbr['id']; ?>" class="form-control" placeholder="NoHp/Telp" value="<?= html_escape($mbr['noHp']); ?>" name="noHp" maxlength="12">
+													<label for="edit-nohp-<?= (int) $mbr['id']; ?>" class="jcl-field-label">No. HP/Telp</label>
+													<input type="tel" id="edit-nohp-<?= (int) $mbr['id']; ?>" class="form-control" placeholder="No. HP/Telp" value="<?= html_escape($mbr['noHp']); ?>" name="noHp" maxlength="12">
 												</div>
 											</div>
 										</div>
@@ -314,7 +314,7 @@
 										<div class="author">
 											<input class="d-none" type="file" name="foto" id="image-<?= (int) $mbr['id']; ?>" accept="image/png,image/jpeg,image/gif">
 											<label for="image-<?= (int) $mbr['id']; ?>">
-												<img class="avatar border-gray rounded-circle" src="<?= base_url('assets/foto/' . html_escape($mbr['foto'])); ?>" data-toggle="tooltip" title="Klik di sini edit foto" width="100" height="100" alt="Foto <?= html_escape($mbr['nama']); ?>">
+												<img class="avatar border-gray rounded-circle" src="<?= base_url('assets/foto/' . html_escape($mbr['foto'])); ?>" data-toggle="tooltip" title="Klik di sini untuk mengubah foto" width="100" height="100" alt="Foto <?= html_escape($mbr['nama']); ?>">
 											</label>
 											<h5 class="title text-primary"><?= html_escape($mbr['nama']); ?></h5>
 											<button type="submit" class="btn btn-success">Simpan</button>
@@ -340,7 +340,7 @@
 						<div class="col-md-8">
 							<div class="card">
 								<div class="card-header text-info">
-									<h5 class="title" id="cekAnggotaModalTitle-<?= (int) $mbr['id']; ?>">Profil Saya</h5>
+									<h5 class="title" id="cekAnggotaModalTitle-<?= (int) $mbr['id']; ?>">Profil Anggota</h5>
 								</div>
 								<div class="card-body">
 									<div class="row">
@@ -378,7 +378,7 @@
 										</div>
 										<div class="col-md-4 pr-1">
 											<div class="form-group">
-												<h6>No Hp/Telp</h6>
+												<h6>No. HP/Telp</h6>
 												<p><?= html_escape($mbr['noHp']); ?></p>
 											</div>
 										</div>

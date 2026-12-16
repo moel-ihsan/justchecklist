@@ -17,7 +17,7 @@
 						<th scope="col">Nama</th>
 						<th scope="col">Email</th>
 						<th scope="col">Alamat</th>
-						<th scope="col">No.Hp/Telp</th>
+						<th scope="col">No. HP/Telp</th>
 						<th scope="col">Aksi</th>
 					</tr>
 				</thead>
@@ -65,7 +65,7 @@
 						<div class="col-md-8">
 							<div class="card">
 								<div class="card-header pb-4 pt-4 text-info">
-									<h5 class="title" id="cekAnggotaTitle-<?= (int) $anggota->id; ?>">Profil Saya</h5>
+									<h5 class="title" id="cekAnggotaTitle-<?= (int) $anggota->id; ?>">Profil Anggota</h5>
 								</div>
 								<div class="card-body">
 									<div class="p-2">
@@ -104,7 +104,7 @@
 											</div>
 											<div class="col-md-4 pr-1">
 												<div class="form-group">
-													<label>No HP/Telp</label>
+													<label>No. HP/Telp</label>
 													<p class="profile-list"><?= html_escape($anggota->no_hp); ?></p>
 												</div>
 											</div>

@@ -22,7 +22,7 @@ class Landing extends MY_Controller
 		}
 
 		$this->form_validation->set_rules('email', 'Email', 'required|trim|valid_email');
-		$this->form_validation->set_rules('password', 'Password', 'required|trim');
+		$this->form_validation->set_rules('password', 'Kata Sandi', 'required|trim');
 
 		if ($this->form_validation->run() === FALSE)
 		{
@@ -49,7 +49,7 @@ class Landing extends MY_Controller
 
 		if ( ! password_verify($password, $user['password']))
 		{
-			$this->set_flash_alert('danger', 'Password salah.');
+			$this->set_flash_alert('danger', 'Kata sandi salah.');
 			redirect('landing/login');
 			return;
 		}
@@ -73,8 +73,8 @@ class Landing extends MY_Controller
 		));
 		$this->form_validation->set_rules('alamat', 'Alamat', 'required|trim');
 		$this->form_validation->set_rules('nohp', 'No. HP/Telp', 'required|trim|max_length[12]');
-		$this->form_validation->set_rules('password1', 'Password', 'required|trim|min_length[4]');
-		$this->form_validation->set_rules('password2', 'Konfirmasi Password', 'required|trim|matches[password1]');
+		$this->form_validation->set_rules('password1', 'Kata Sandi', 'required|trim|min_length[4]');
+		$this->form_validation->set_rules('password2', 'Konfirmasi Kata Sandi', 'required|trim|matches[password1]');
 		$this->form_validation->set_rules('pelabuhan', 'Pelabuhan', 'required|trim');
 		$this->form_validation->set_rules('id_pelabuhan', 'ID Pelabuhan', 'required|trim|integer');
 
@@ -119,8 +119,8 @@ class Landing extends MY_Controller
 		));
 		$this->form_validation->set_rules('alamat', 'Alamat', 'required|trim');
 		$this->form_validation->set_rules('nohp', 'No. HP/Telp', 'required|trim|max_length[12]');
-		$this->form_validation->set_rules('password1', 'Password', 'required|trim|min_length[4]|matches[password2]');
-		$this->form_validation->set_rules('password2', 'Konfirmasi Password', 'required|trim|matches[password1]');
+		$this->form_validation->set_rules('password1', 'Kata Sandi', 'required|trim|min_length[4]|matches[password2]');
+		$this->form_validation->set_rules('password2', 'Konfirmasi Kata Sandi', 'required|trim|matches[password1]');
 		$this->form_validation->set_rules('id_kapal', 'ID Kapal', 'required|trim|integer');
 
 		if ($this->form_validation->run() === FALSE)

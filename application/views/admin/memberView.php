@@ -16,7 +16,7 @@
 						<th scope="col">Nama</th>
 						<th scope="col">Email</th>
 						<th scope="col">Alamat</th>
-						<th scope="col">No.Hp/Telp</th>
+						<th scope="col">No. HP/Telp</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -58,7 +58,7 @@
 						<div class="col-md-8">
 							<div class="card">
 								<div class="card-header pb-4 pt-4 text-info">
-									<h5 class="title" id="cekCrewTitle-<?= (int) $lihat->id; ?>">My Profile</h5>
+									<h5 class="title" id="cekCrewTitle-<?= (int) $lihat->id; ?>">Profil Anggota</h5>
 								</div>
 								<div class="card-body">
 									<div class="p-2">
@@ -97,7 +97,7 @@
 											</div>
 											<div class="col-md-4 pr-1">
 												<div class="form-group">
-													<h6>No Hp/Telp</h6>
+													<h6>No. HP/Telp</h6>
 													<p class="profile-list"><?= html_escape($lihat->noHp); ?></p>
 												</div>
 											</div>
@@ -151,7 +151,7 @@
 									<div class="author">
 										<img class="avatar border-gray rounded-circle" src="<?= base_url('assets/foto/' . html_escape($lihat->foto)); ?>" alt="Foto <?= html_escape($lihat->nama); ?>">
 										<h5 class="title text-primary"><?= html_escape($lihat->nama); ?></h5>
-										<button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+										<button type="button" class="btn btn-danger" data-dismiss="modal">Tutup</button>
 									</div>
 								</div>
 							</div>

@@ -5,15 +5,17 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Profil Anggota - <?= html_escape($member['nama']); ?></title>
+	<link rel="icon" href="<?= base_url('favicon.svg'); ?>" type="image/svg+xml">
 	<link rel="icon" href="<?= base_url('favicon.ico'); ?>" sizes="any">
-	<link rel="icon" type="image/png" sizes="32x32" href="<?= base_url('assets/img/favicon-32x32.png'); ?>">
+	<link rel="icon" type="image/png" sizes="32x32" href="<?= base_url('assets/brand/icons/favicon-32.png'); ?>">
 	<link rel="stylesheet" href="<?= base_url('assets/css/bootstrap.min.css'); ?>">
 	<link rel="stylesheet" href="<?= base_url('assets/css/style.css'); ?>">
 </head>
 
 <body data-auto-print="true">
-	<header id="title" class="jcl-print-title">
-		<h1>Profil Anggota</h1>
+	<header id="title" class="jcl-print-title jcl-print-brand">
+		<h1 class="mb-0">Profil Anggota</h1>
+		<img class="jcl-print-logo" src="<?= base_url('assets/brand/logo/logo-full-light.svg'); ?>" alt="Logo JustCheckList">
 	</header>
 	<main class="container">
 		<table class="table mt-2 data jcl-print-table">
@@ -39,7 +41,7 @@
 					<td><?= html_escape($member['email']); ?></td>
 				</tr>
 				<tr>
-					<th scope="row">NoHP/TELP</th>
+					<th scope="row">NO. HP/TELP</th>
 					<td><?= html_escape($member['noHp']); ?></td>
 				</tr>
 				<tr>

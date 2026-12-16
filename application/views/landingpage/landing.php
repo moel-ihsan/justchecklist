@@ -1,15 +1,15 @@
-<?php $this->load->view('templates/auth_head', array('page_title' => 'Just Check List')); ?>
+<?php $this->load->view('templates/auth_head', array('page_title' => 'JustCheckList — Sistem Checklist Kapal')); ?>
 
 <body class="login-page sidebar-collapse">
 	<header>
 		<nav class="navbar navbar-expand-lg bg-primary fixed-top navbar-transparent" color-on-scroll="400" aria-label="Navigasi utama">
 			<div class="container">
 				<div class="navbar-translate">
-					<a class="navbar-brand" href="<?= base_url('landing'); ?>" rel="tooltip" title="Welcome" data-placement="bottom">
+					<a class="navbar-brand" href="<?= base_url('landing'); ?>" rel="tooltip" title="Halaman Utama" data-placement="bottom">
 						JUST CHECK LIST
 					</a>
 					<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation"
-						aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						aria-controls="navigation" aria-expanded="false" aria-label="Buka menu navigasi">
 						<span class="navbar-toggler-bar top-bar"></span>
 						<span class="navbar-toggler-bar middle-bar"></span>
 						<span class="navbar-toggler-bar bottom-bar"></span>
@@ -46,7 +46,7 @@
 					<div class="card card-login card-plain">
 						<div class="card-header text-center">
 							<div class="logo-container mb-1 jcl-logo-container">
-								<img src="<?= base_url('assets/img/logohitamputih.png'); ?>" alt="Logo Just Check List">
+								<img src="<?= base_url('assets/brand/logo/logo-full-dark.svg'); ?>" alt="Logo JustCheckList">
 							</div>
 						</div>
 						<div class="card-body">
@@ -54,7 +54,7 @@
 							<div class="card-footer text-center">
 								<a href="<?= base_url('landing/login'); ?>" class="btn btn-primary btn-round btn-lg btn-block">Masuk</a>
 								<div class="pull-center">
-									<p class="jcl-tagline">Let's check your list today</p>
+									<p class="jcl-tagline">Periksa daftar keberangkatan kapal hari ini</p>
 								</div>
 							</div>
 						</div>

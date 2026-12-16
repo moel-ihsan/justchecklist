@@ -5,14 +5,19 @@
 	<title>Data Anggota</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="<?= base_url('favicon.svg'); ?>" type="image/svg+xml">
 	<link rel="icon" href="<?= base_url('favicon.ico'); ?>" sizes="any">
-	<link rel="icon" type="image/png" sizes="32x32" href="<?= base_url('assets/img/favicon-32x32.png'); ?>">
+	<link rel="icon" type="image/png" sizes="32x32" href="<?= base_url('assets/brand/icons/favicon-32.png'); ?>">
 	<link rel="stylesheet" href="<?= base_url('assets/css/bootstrap.min.css'); ?>">
+	<link rel="stylesheet" href="<?= base_url('assets/css/style.css'); ?>">
 </head>
 
 <body data-auto-print="true">
 	<main class="container">
-		<h1 class="h2 text-center mt-5 mb-4">DAFTAR ANGGOTA</h1>
+		<header class="jcl-print-brand mt-4 mb-4 pb-3 border-bottom">
+			<img class="jcl-print-logo" src="<?= base_url('assets/brand/logo/logo-full-light.svg'); ?>" alt="Logo JustCheckList">
+			<h1 class="h2 mb-0">DAFTAR ANGGOTA</h1>
+		</header>
 		<table class="table">
 			<thead>
 				<tr>

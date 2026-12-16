@@ -3,9 +3,9 @@
 
 <head>
 	<meta charset="utf-8" />
-<?php $this->load->view('templates/brand_meta', array('page_title' => isset($page_title) ? $page_title : 'Dashboard')); ?>
+<?php $this->load->view('templates/brand_meta', array('page_title' => isset($page_title) ? $page_title : 'Dasbor Anggota - JustCheckList')); ?>
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-	<title><?= isset($page_title) ? html_escape($page_title) : 'Dashboard'; ?></title>
+	<title><?= isset($page_title) ? html_escape($page_title) : 'Dasbor Anggota - JustCheckList'; ?></title>
 	<meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
 	<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200" rel="stylesheet" />
 	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.1/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
@@ -26,10 +26,10 @@
 		<nav class="navbar navbar-expand-lg bg-dark fixed-top navbar-dark" aria-label="Navigasi anggota">
 			<div class="container-fluid">
 				<div class="navbar-translate">
-					<a class="navbar-brand" href="<?= base_url('home/welcome'); ?>" rel="tooltip" title="Home" data-placement="bottom">
-						JUST CHECK LIST
+					<a class="navbar-brand jcl-navbar-brand" href="<?= base_url('home/welcome'); ?>" rel="tooltip" title="Halaman Selamat Datang" data-placement="bottom" aria-label="JustCheckList — Halaman Selamat Datang">
+						<img src="<?= base_url('assets/brand/logo/logo-compact-dark.svg'); ?>" alt="JustCheckList">
 					</a>
-					<button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+					<button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Buka menu navigasi">
 						<span class="navbar-toggler-bar top-bar"></span>
 						<span class="navbar-toggler-bar middle-bar"></span>
 						<span class="navbar-toggler-bar bottom-bar"></span>

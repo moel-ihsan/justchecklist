@@ -2,19 +2,48 @@
 	'use strict';
 
 	const MONTH_LABELS_ID = [
-		'januari',
-		'februari',
-		'maret',
-		'april',
-		'mei',
-		'juni',
-		'juli',
-		'agustus',
-		'september',
-		'oktober',
-		'november',
-		'desember',
+		'Januari',
+		'Februari',
+		'Maret',
+		'April',
+		'Mei',
+		'Juni',
+		'Juli',
+		'Agustus',
+		'September',
+		'Oktober',
+		'November',
+		'Desember',
 	];
+
+	const MONTH_NAME_MAP_ID = {
+		january: 'Januari',
+		february: 'Februari',
+		march: 'Maret',
+		maret: 'Maret',
+		april: 'April',
+		may: 'Mei',
+		mei: 'Mei',
+		june: 'Juni',
+		juni: 'Juni',
+		july: 'Juli',
+		juli: 'Juli',
+		august: 'Agustus',
+		agustus: 'Agustus',
+		september: 'September',
+		october: 'Oktober',
+		oktober: 'Oktober',
+		november: 'November',
+		december: 'Desember',
+		desember: 'Desember',
+	};
+
+	const normalizeMonthLabelId = (label) => {
+		const key = String(label || '')
+			.trim()
+			.toLowerCase();
+		return MONTH_NAME_MAP_ID[key] || String(label || '');
+	};
 
 	const BAR_COLORS = [
 		'#3e95cd',
@@ -33,8 +62,8 @@
 
 	const DELAY_DATASETS = [
 		{ label: 'Cuaca Buruk', borderColor: '#3e95cd' },
-		{ label: 'Hasil tangkapan belum mencapai target', borderColor: '#8e5ea2' },
-		{ label: 'Kapal rusak', borderColor: '#3cba9f' },
+		{ label: 'Hasil Tangkapan Belum Mencapai Target', borderColor: '#8e5ea2' },
+		{ label: 'Kapal Rusak', borderColor: '#3cba9f' },
 	];
 
 	const parseJsonAttribute = (element, attrName, fallback) => {
@@ -126,7 +155,8 @@
 
 		const barCanvas = document.getElementById('bar-chart');
 		if (barCanvas) {
-			const labels = parseJsonAttribute(barCanvas, 'data-labels', []);
+			const rawLabels = parseJsonAttribute(barCanvas, 'data-labels', []);
+			const labels = Array.isArray(rawLabels) ? rawLabels.map(normalizeMonthLabelId) : [];
 			const values = parseJsonAttribute(barCanvas, 'data-values', []);
 
 			new window.Chart(barCanvas, {
@@ -135,7 +165,7 @@
 					labels,
 					datasets: [
 						{
-							label: 'Jumlah kapal berlayar',
+							label: 'Jumlah Kapal Berlayar',
 							backgroundColor: BAR_COLORS,
 							data: values,
 						},
@@ -157,7 +187,7 @@
 					},
 					title: {
 						display: true,
-						text: 'statistik kapal yang berlayar di tahun 2019.',
+						text: 'Statistik Kapal yang Berlayar Tahun 2019',
 					},
 				},
 			});
@@ -191,7 +221,7 @@
 					},
 					title: {
 						display: true,
-						text: 'Kasus keterlambatan pada tahun 2019',
+						text: 'Kasus Keterlambatan Tahun 2019',
 					},
 				},
 			});

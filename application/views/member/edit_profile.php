@@ -7,7 +7,7 @@
 				<div class="col-md-8">
 					<div class="card">
 						<div class="card-header text-primary">
-							<h5 class="title">Edit Profile</h5>
+							<h5 class="title">Ubah Profil</h5>
 						</div>
 						<div class="card-body p-3">
 							<div class="row">
@@ -47,8 +47,8 @@
 								</div>
 								<div class="col-md-4 pr-1">
 									<div class="form-group">
-										<label for="member-nohp" class="jcl-field-label">No HP/Telp</label>
-										<input type="tel" id="member-nohp" name="no_hp" class="form-control" placeholder="No HP/Telp" value="<?= set_value('no_hp', $user['no_hp']); ?>" maxlength="12" required>
+										<label for="member-nohp" class="jcl-field-label">No. HP/Telp</label>
+										<input type="tel" id="member-nohp" name="no_hp" class="form-control" placeholder="No. HP/Telp" value="<?= set_value('no_hp', $user['no_hp']); ?>" maxlength="12" required>
 										<?= form_error('no_hp', '<small class="text-danger">', '</small>'); ?>
 									</div>
 								</div>
@@ -56,15 +56,15 @@
 							<div class="row">
 								<div class="col-md-6 pr-1">
 									<div class="form-group">
-										<label for="member-password" class="jcl-field-label">Password</label>
+										<label for="member-password" class="jcl-field-label">Kata Sandi</label>
 										<input type="password" id="member-password" name="password" class="form-control" placeholder="Kosongkan jika tidak diubah">
 										<?= form_error('password', '<small class="text-danger">', '</small>'); ?>
 									</div>
 								</div>
 								<div class="col-md-6 pr-1">
 									<div class="form-group">
-										<label for="member-password1" class="jcl-field-label">Confirm Password</label>
-										<input type="password" id="member-password1" name="password1" class="form-control" placeholder="Konfirmasi Password">
+										<label for="member-password1" class="jcl-field-label">Konfirmasi Kata Sandi</label>
+										<input type="password" id="member-password1" name="password1" class="form-control" placeholder="Konfirmasi Kata Sandi">
 										<?= form_error('password1', '<small class="text-danger">', '</small>'); ?>
 									</div>
 								</div>
@@ -93,7 +93,7 @@
 								</div>
 							</div>
 							<div class="row col pr-1">
-								<label for="memberFotoProfil" class="jcl-field-label">Gambar Profil</label>
+								<label for="memberFotoProfil" class="jcl-field-label">Foto Profil</label>
 							</div>
 							<div class="row col pr-1 mb-3">
 								<div class="input-group form-control">

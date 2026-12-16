@@ -5,7 +5,7 @@
 			<div class="col-md-8">
 				<div class="card">
 					<div class="card-header pb-4 pt-4 text-info">
-						<h5 class="title">My Profile</h5>
+						<h5 class="title">Profil Saya</h5>
 					</div>
 					<div class="card-body">
 						<div class="row">
@@ -65,7 +65,7 @@
 							</div>
 							<div class="col-md-4 pr-1">
 								<div class="form-group">
-									<h6>No Hp/Telp</h6>
+									<h6>No. HP/Telp</h6>
 									<p class="profile-list"><?= html_escape($user['no_hp']); ?></p>
 								</div>
 							</div>
@@ -96,7 +96,7 @@
 						<div class="author">
 							<img class="avatar border-gray rounded-circle" src="<?= base_url('assets/profil/' . html_escape($user['gambar'])); ?>" alt="Foto <?= html_escape($user['nama']); ?>">
 							<h5 class="title text-primary"><?= html_escape($user['nama']); ?></h5>
-							<a href="<?= base_url('admin/edit_profile'); ?>" class="btn btn-warning">Edit</a>
+							<a href="<?= base_url('admin/edit_profile'); ?>" class="btn btn-warning">Ubah Profil</a>
 						</div>
 					</div>
 				</div>
