@@ -5,10 +5,15 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      full_repair:
+        description: 'Verify and repair all core application PHP/CSS/JS files'
+        type: boolean
+        default: false
 
 jobs:
   deploy:
-    name: Fast batched lftp deploy and integrity check
+    name: Fast incremental lftp deploy
     runs-on: ubuntu-latest
 
     steps:
@@ -20,97 +25,43 @@ jobs:
       - name: Install lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      - name: Check all core files via single-session quote SIZE and repair mismatches
+      - name: Upload changed files and verify exact remote sizes
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           BEFORE_SHA: ${{ github.event.before }}
           CURRENT_SHA: ${{ github.sha }}
+          FULL_REPAIR: ${{ inputs.full_repair || false }}
         run: |
           set -euo pipefail
 
-          DIFF_RANGE="HEAD~5 HEAD"
+          DIFF_RANGE="HEAD~2 HEAD"
           if [ -n "${BEFORE_SHA:-}" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
             DIFF_RANGE="$BEFORE_SHA $CURRENT_SHA"
           fi
 
-          # Collect git-changed deployable files (always uploaded even if byte length unchanged)
-          CHANGED_FILES=$(
-            git diff --name-only --diff-filter=AM $DIFF_RANGE 2>/dev/null \
-              | grep -Ev '^(\.git|\.github|node_modules|docs|assets/foto|application/cache/sessions)/' \
-              | grep -Ev '^(\.env|\.editorconfig|\.prettierrc|\.prettierignore|eslint\.config\.mjs|package(-lock)?\.json|justchecklist\.sql|.*\.md)$' \
-              | sort -u || true
-          )
-
-          # Collect all core application + root + CSS/JS files to verify sizes in one FTP session
-          ALL_FILES=$(
+          TO_UPLOAD=$(
             {
-              printf '%s\n' "index.php" ".htaccess" "favicon.ico" "favicon.svg" "site.webmanifest"
-              find application -type f -name '*.php' ! -path 'application/cache/*' ! -path 'application/logs/*'
-              find assets/css assets/js -type f 2>/dev/null || true
-              printf '%s\n' "$CHANGED_FILES"
-            } | sed '/^$/d' | sort -u
+              printf '%s\n' "assets/css/style.css" "assets/js/app.js"
+              git diff --name-only --diff-filter=AM $DIFF_RANGE 2>/dev/null || true
+              git diff --name-only --diff-filter=AM HEAD~2 HEAD 2>/dev/null || true
+              if [ "$FULL_REPAIR" = "true" ]; then
+                printf '%s\n' "index.php" ".htaccess"
+                find application -type f -name '*.php' ! -path 'application/cache/*' ! -path 'application/logs/*'
+              fi
+            } | grep -Ev '^(\.git|\.github|node_modules|docs|assets/foto|assets/brand|application/cache/sessions)/' \
+              | grep -Ev '^(\.env|\.editorconfig|\.prettierrc|\.prettierignore|eslint\.config\.mjs|package(-lock)?\.json|justchecklist\.sql|.*\.md)$' \
+              | sed '/^$/d' \
+              | sort -u
           )
 
-          # Build single-session lftp SIZE probe script (no LIST/MLSD, zero hangs)
-          {
-            echo "set ssl:verify-certificate no"
-            echo "set net:timeout 15"
-            echo "set net:max-retries 2"
-            echo "set cmd:fail-exit no"
-            for f in $ALL_FILES; do
-              [ -f "$f" ] || continue
-              echo "echo __FILE__:$f"
-              echo "quote SIZE \"/htdocs/$f\""
-            done
-            echo "bye"
-          } > /tmp/size_probe.lftp
+          echo "Files to deploy/verify:"
+          echo "$TO_UPLOAD"
 
-          echo "Probing remote sizes in a single FTP session..."
-          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -f /tmp/size_probe.lftp > /tmp/size_probe.out 2>&1 || true
-
-          # Determine every file whose remote size != local size OR that changed in git diff
-          TO_UPLOAD=""
-          CURRENT_FILE=""
-          declare -A REMOTE_SIZES
-          while IFS= read -r line; do
-            line="${line%$'\r'}"
-            case "$line" in
-              __FILE__:*)
-                CURRENT_FILE="${line#__FILE__:}"
-                ;;
-              "213 "*)
-                if [ -n "$CURRENT_FILE" ]; then
-                  REMOTE_SIZES["$CURRENT_FILE"]="${line#213 }"
-                fi
-                ;;
-            esac
-          done < /tmp/size_probe.out
-
-          for f in $ALL_FILES; do
-            [ -f "$f" ] || continue
-            LOCAL_SIZE=$(stat -c%s "$f")
-            REMOTE_SIZE="${REMOTE_SIZES[$f]:-0}"
-            IS_CHANGED=0
-            if printf '%s\n' "$CHANGED_FILES" | grep -Fxq "$f"; then
-              IS_CHANGED=1
-            fi
-            if [ "$REMOTE_SIZE" != "$LOCAL_SIZE" ] || [ "$IS_CHANGED" = "1" ]; then
-              echo "Needs upload: $f (local=$LOCAL_SIZE, remote=$REMOTE_SIZE, git_changed=$IS_CHANGED)"
-              TO_UPLOAD="$TO_UPLOAD"$'\n'"$f"
-            fi
-          done
-
-          TO_UPLOAD=$(printf '%s\n' "$TO_UPLOAD" | sed '/^$/d' | sort -u)
-          if [ -z "$TO_UPLOAD" ]; then
-            echo "All $(printf '%s\n' "$ALL_FILES" | wc -l) files match remote sizes. Nothing to upload."
-            exit 0
-          fi
-
-          # Upload and verify each needed file (with up to 3 attempts)
           UPLOADED=0
           for f in $TO_UPLOAD; do
+            [ -f "$f" ] || continue
             LOCAL_SIZE=$(stat -c%s "$f")
             DIR=$(dirname "$f")
             REMOTE_DIR="/htdocs"
@@ -121,7 +72,7 @@ jobs:
             OK=0
             for ATTEMPT in 1 2 3; do
               echo "Uploading $f (attempt $ATTEMPT, $LOCAL_SIZE bytes)..."
-              lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 20; set net:max-retries 3; mkdir -p \"$REMOTE_DIR\"; put -O \"$REMOTE_DIR\" \"$f\"; bye" || true
+              lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 20; set net:max-retries 3; mkdir -p \"$REMOTE_DIR\"; put -O \"$REMOTE_DIR\" \"$f\"; bye" >/dev/null 2>&1 || true
               NEW_SIZE=$(lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 15; set net:max-retries 2; quote SIZE \"/htdocs/$f\"; bye" 2>&1 | awk '/^213 /{gsub(/\r/,"",$2); print $2}' | head -n 1 || true)
               if [ "${NEW_SIZE:-0}" = "$LOCAL_SIZE" ]; then
                 echo "OK: $f ($LOCAL_SIZE bytes)"
@@ -129,7 +80,7 @@ jobs:
                 OK=1
                 break
               fi
-              echo "Size mismatch after upload for $f (remote=${NEW_SIZE:-0}, local=$LOCAL_SIZE), retrying..."
+              echo "Size mismatch for $f (remote=${NEW_SIZE:-0}, local=$LOCAL_SIZE), retrying..."
               sleep 2
             done
 
