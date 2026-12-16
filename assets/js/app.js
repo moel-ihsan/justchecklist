@@ -128,29 +128,6 @@
 		});
 	};
 
-	const initSelectAllCheckboxes = () => {
-		const selectAll = document.getElementById('selectAll');
-		if (!selectAll) {
-			return;
-		}
-
-		const checkboxes = Array.from(document.querySelectorAll('table tbody input[type="checkbox"]'));
-
-		selectAll.addEventListener('change', () => {
-			checkboxes.forEach((cb) => {
-				cb.checked = selectAll.checked;
-			});
-		});
-
-		checkboxes.forEach((cb) => {
-			cb.addEventListener('change', () => {
-				if (!cb.checked) {
-					selectAll.checked = false;
-				}
-			});
-		});
-	};
-
 	const initSingleDelayReasonSelection = () => {
 		const checkboxes = document.querySelectorAll('.js-delay-reason');
 		checkboxes.forEach((checkbox) => {
@@ -437,7 +414,6 @@
 		initCopyrightYear();
 		initTooltips();
 		initDatepickers();
-		initSelectAllCheckboxes();
 		initSingleDelayReasonSelection();
 		initAutoOpenModal();
 		initImageUploadPreviews();

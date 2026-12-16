@@ -63,8 +63,7 @@ class Admin extends Admin_Controller
 
 	public function member()
 	{
-		$data['members']         = $this->user_model->get_managed_members($this->current_user_id);
-		$data['load_profil_css'] = TRUE;
+		$data['members'] = $this->user_model->get_managed_members($this->current_user_id);
 		$this->render_admin('admin/member', $data);
 	}
 
@@ -78,8 +77,7 @@ class Admin extends Admin_Controller
 			return;
 		}
 
-		$data['lihatanggota']    = $this->member_model->get_objects_by_owner($member_id);
-		$data['load_profil_css'] = TRUE;
+		$data['lihatanggota'] = $this->member_model->get_objects_by_owner($member_id);
 		$this->render_admin('admin/memberView', $data);
 	}
 
@@ -103,8 +101,7 @@ class Admin extends Admin_Controller
 			return;
 		}
 
-		$data['konfirmasi']      = $this->keberangkatan_model->get_pending_for_admin($this->current_user_id);
-		$data['load_profil_css'] = TRUE;
+		$data['konfirmasi'] = $this->keberangkatan_model->get_pending_for_admin($this->current_user_id);
 		$this->render_admin('admin/inbox', $data);
 	}
 
@@ -128,14 +125,14 @@ class Admin extends Admin_Controller
 
 	public function cek_profile()
 	{
-		$this->render_admin('admin/cek_profile', array('load_profil_css' => TRUE));
+		$this->render_admin('admin/cek_profile');
 	}
 
 	public function edit_profile()
 	{
 		if (strtoupper($this->input->method()) !== 'POST')
 		{
-			$this->render_admin('admin/edit_profile', array('load_profil_css' => TRUE));
+			$this->render_admin('admin/edit_profile');
 			return;
 		}
 
@@ -155,7 +152,7 @@ class Admin extends Admin_Controller
 
 		if ($this->form_validation->run() === FALSE)
 		{
-			$this->render_admin('admin/edit_profile', array('load_profil_css' => TRUE));
+			$this->render_admin('admin/edit_profile');
 			return;
 		}
 
@@ -163,7 +160,7 @@ class Admin extends Admin_Controller
 		if ( ! $upload['ok'])
 		{
 			$this->set_flash_alert('danger', 'Unggah foto gagal: ' . $upload['error']);
-			$this->render_admin('admin/edit_profile', array('load_profil_css' => TRUE));
+			$this->render_admin('admin/edit_profile');
 			return;
 		}
 

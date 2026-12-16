@@ -26,8 +26,7 @@ class Member extends Member_Controller
 
 		if ($this->form_validation->run() === FALSE)
 		{
-			$data['tb_member']       = $this->member_model->get_by_owner($this->current_user_id);
-			$data['load_profil_css'] = TRUE;
+			$data['tb_member'] = $this->member_model->get_by_owner($this->current_user_id);
 			$this->render_member('member/member', $data);
 			return;
 		}

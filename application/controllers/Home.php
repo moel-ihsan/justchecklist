@@ -25,8 +25,7 @@ class Home extends Member_Controller
 
 	public function member()
 	{
-		$data['tb_member']       = $this->member_model->get_by_owner($this->current_user_id);
-		$data['load_profil_css'] = TRUE;
+		$data['tb_member'] = $this->member_model->get_by_owner($this->current_user_id);
 		$this->render_member('member/member', $data);
 	}
 
@@ -181,14 +180,14 @@ class Home extends Member_Controller
 
 	public function cek_profile()
 	{
-		$this->render_member('member/cek_profile', array('load_profil_css' => TRUE));
+		$this->render_member('member/cek_profile');
 	}
 
 	public function edit_profile()
 	{
 		if (strtoupper($this->input->method()) !== 'POST')
 		{
-			$this->render_member('member/edit_profile', array('load_profil_css' => TRUE));
+			$this->render_member('member/edit_profile');
 			return;
 		}
 
@@ -206,7 +205,7 @@ class Home extends Member_Controller
 
 		if ($this->form_validation->run() === FALSE)
 		{
-			$this->render_member('member/edit_profile', array('load_profil_css' => TRUE));
+			$this->render_member('member/edit_profile');
 			return;
 		}
 
@@ -214,7 +213,7 @@ class Home extends Member_Controller
 		if ( ! $upload['ok'])
 		{
 			$this->set_flash_alert('danger', 'Unggah foto gagal: ' . $upload['error']);
-			$this->render_member('member/edit_profile', array('load_profil_css' => TRUE));
+			$this->render_member('member/edit_profile');
 			return;
 		}
 

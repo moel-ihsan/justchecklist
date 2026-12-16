@@ -52,7 +52,6 @@
 	--jcl-space-6: 24px;
 	--jcl-space-8: 32px;
 	--jcl-space-10: 40px;
-	--jcl-space-12: 48px;
 
 	/* Radius scale (nested math: inner = outer - padding) */
 	--jcl-radius-xs: 6px;
@@ -67,7 +66,6 @@
 	/* Motion */
 	--jcl-ease: cubic-bezier(0.22, 1, 0.36, 1);
 	--jcl-duration-fast: 150ms;
-	--jcl-duration-med: 200ms;
 }
 
 /* ==========================================================================
@@ -124,10 +122,6 @@ h6 {
 	font-variant-numeric: tabular-nums;
 }
 
-.jcl-tabular {
-	font-variant-numeric: tabular-nums;
-}
-
 .jcl-icon {
 	display: inline-block;
 	vertical-align: -0.18em;
@@ -151,19 +145,6 @@ select:focus-visible,
 .jcl-auth-page button:focus-visible,
 .jcl-auth-page input:focus-visible {
 	outline-color: var(--jcl-gold);
-}
-
-/* Visually hidden utility (accessible live region & sr-only) */
-.visually-hidden:where(:not(:focus-within, :active)) {
-	position: absolute !important;
-	clip-path: inset(50%) !important;
-	overflow: hidden !important;
-	width: 1px !important;
-	height: 1px !important;
-	margin: -1px !important;
-	padding: 0 !important;
-	border: 0 !important;
-	white-space: nowrap !important;
 }
 
 /* Prevent Bootstrap tooltips from blocking clicks */
@@ -443,17 +424,13 @@ select:focus-visible,
 	color: #ffffff;
 }
 
-.btn-secondary,
-.btn-default,
-.btn-outline-secondary {
+.btn-secondary {
 	background-color: var(--jcl-surface);
 	border-color: var(--jcl-border-strong);
 	color: var(--jcl-text);
 }
 
-.btn-secondary:hover,
-.btn-default:hover,
-.btn-outline-secondary:hover {
+.btn-secondary:hover {
 	background-color: var(--jcl-surface-raised);
 	border-color: var(--jcl-border-strong);
 	color: var(--jcl-text);
@@ -496,19 +473,6 @@ select:focus-visible,
 	background-color: #b91c1c;
 	border-color: #b91c1c;
 	color: #ffffff;
-}
-
-.btn-info {
-	background-color: var(--jcl-primary-soft);
-	border-color: rgba(67, 93, 125, 0.25);
-	color: var(--jcl-primary);
-}
-
-.btn-info:hover,
-.btn-info:focus {
-	background-color: #dce5f0;
-	border-color: var(--jcl-primary);
-	color: var(--jcl-primary-hover);
 }
 
 /* Reserved #f96332 CTA for Landing/Login/Signup primary buttons only */
