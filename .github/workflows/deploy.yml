@@ -74,13 +74,13 @@ jobs:
           for f in $FILES; do
             [ -f "$f" ] || continue
             LOCAL_SIZE=$(stat -c%s "$f")
-            REMOTE_SIZE=$(lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 15; set net:max-retries 3; cls -l \"/htdocs/$f\"; bye" 2>/dev/null | awk '{print $5}' | head -n 1)
+            REMOTE_SIZE=$(lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 15; set net:max-retries 3; quote SIZE \"/htdocs/$f\"; bye" 2>&1 | awk '/^213 /{gsub(/\r/,"",$2); print $2}' | head -n 1)
             REMOTE_SIZE=${REMOTE_SIZE:-0}
 
             if [ "$REMOTE_SIZE" != "$LOCAL_SIZE" ]; then
               echo "Size mismatch for $f (local=$LOCAL_SIZE, remote=$REMOTE_SIZE) - repairing via lftp..."
               lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 20; set net:max-retries 4; put -O \"/htdocs/$(dirname "$f")\" \"$f\"; bye"
-              NEW_SIZE=$(lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 15; set net:max-retries 3; cls -l \"/htdocs/$f\"; bye" 2>/dev/null | awk '{print $5}' | head -n 1)
+              NEW_SIZE=$(lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 15; set net:max-retries 3; quote SIZE \"/htdocs/$f\"; bye" 2>&1 | awk '/^213 /{gsub(/\r/,"",$2); print $2}' | head -n 1)
               echo "Verified $f after repair: remote=${NEW_SIZE:-0}, local=$LOCAL_SIZE"
               if [ "${NEW_SIZE:-0}" != "$LOCAL_SIZE" ]; then
                 echo "::error::Failed to verify remote size for $f"
