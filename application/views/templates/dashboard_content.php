@@ -12,7 +12,7 @@
 		<div class="col-md-4 mb-3 mb-md-0">
 			<div class="jcl-stat-card">
 				<div class="jcl-stat-label">
-					<span class="jcl-status-dot" style="color: var(--jcl-primary);" aria-hidden="true"></span>
+					<span class="jcl-stat-icon jcl-stat-icon--primary"><?= jcl_icon('ship', 15); ?></span>
 					<span>Total keberangkatan</span>
 				</div>
 				<div class="jcl-stat-value">
@@ -25,7 +25,7 @@
 		<div class="col-md-4 mb-3 mb-md-0">
 			<div class="jcl-stat-card">
 				<div class="jcl-stat-label">
-					<span class="jcl-status-dot" style="color: var(--jcl-warning);" aria-hidden="true"></span>
+					<span class="jcl-stat-icon jcl-stat-icon--warning"><?= jcl_icon('users', 15); ?></span>
 					<span>Jumlah nelayan</span>
 				</div>
 				<div class="jcl-stat-value">
@@ -38,7 +38,7 @@
 		<div class="col-md-4">
 			<div class="jcl-stat-card">
 				<div class="jcl-stat-label">
-					<span class="jcl-status-dot" style="color: var(--jcl-danger);" aria-hidden="true"></span>
+					<span class="jcl-stat-icon jcl-stat-icon--danger"><?= jcl_icon('alert-circle', 15); ?></span>
 					<span>Kasus keterlambatan</span>
 				</div>
 				<div class="jcl-stat-value">

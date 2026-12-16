@@ -57,6 +57,7 @@ if ( ! function_exists('jcl_icon'))
 			'pencil'       => '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
 			'trash'        => '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>',
 			'check-circle' => '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+			'x-circle'     => '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
 			'alert-circle' => '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
 			'arrow-left'   => '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
 			'arrow-right'  => '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
@@ -80,7 +81,7 @@ if ( ! function_exists('jcl_icon'))
 if ( ! function_exists('jcl_status_badge'))
 {
 	/**
-	 * Render signature operational status badge (status dot + readable label).
+	 * Render operational status badge (semantic line icon + readable label).
 	 *
 	 * @param string $status Raw database status or arrival label
 	 * @return string
@@ -90,27 +91,31 @@ if ( ! function_exists('jcl_status_badge'))
 		$key = strtolower(trim((string) $status));
 
 		$map = array(
-			'diterima'     => array('label' => 'Diterima', 'variant' => 'success'),
-			'on time'      => array('label' => 'Tepat Waktu', 'variant' => 'success'),
-			'tepat waktu'  => array('label' => 'Tepat Waktu', 'variant' => 'success'),
-			'dalam proses' => array('label' => 'Dalam Proses', 'variant' => 'warning'),
-			'ditolak'      => array('label' => 'Ditolak', 'variant' => 'danger'),
-			'terlambat'    => array('label' => 'Terlambat', 'variant' => 'danger'),
+			'diterima'     => array('label' => 'Diterima', 'variant' => 'success', 'icon' => 'check-circle'),
+			'on time'      => array('label' => 'Tepat Waktu', 'variant' => 'success', 'icon' => 'check-circle'),
+			'tepat waktu'  => array('label' => 'Tepat Waktu', 'variant' => 'success', 'icon' => 'check-circle'),
+			'dalam proses' => array('label' => 'Dalam Proses', 'variant' => 'warning', 'icon' => 'clock'),
+			'ditolak'      => array('label' => 'Ditolak', 'variant' => 'danger', 'icon' => 'x-circle'),
+			'terlambat'    => array('label' => 'Terlambat', 'variant' => 'danger', 'icon' => 'alert-circle'),
 		);
 
 		if (isset($map[$key]))
 		{
 			$label   = $map[$key]['label'];
 			$variant = $map[$key]['variant'];
+			$icon    = $map[$key]['icon'];
 		}
 		else
 		{
 			$label   = $status !== '' ? (string) $status : '-';
 			$variant = 'neutral';
+			$icon    = '';
 		}
 
+		$icon_html = $icon !== '' ? jcl_icon($icon, 13) : '';
+
 		return '<span class="jcl-status jcl-status--' . $variant . '">'
-			. '<span class="jcl-status-dot" aria-hidden="true"></span>'
+			. $icon_html
 			. '<span>' . html_escape($label) . '</span>'
 			. '</span>';
 	}

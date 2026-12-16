@@ -8,7 +8,7 @@
 		</div>
 		<?php if (! empty($konfirmasi)) : ?>
 			<span class="jcl-status jcl-status--warning">
-				<span class="jcl-status-dot" aria-hidden="true"></span>
+				<?= jcl_icon('clock', 13); ?>
 				<span><?= count($konfirmasi); ?> menunggu konfirmasi</span>
 			</span>
 		<?php endif; ?>
