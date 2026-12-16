@@ -5,8 +5,8 @@
   "description": "Code quality tooling (ESLint & Prettier) for JustCheckList custom frontend assets",
   "scripts": {
     "lint": "eslint assets/js/app.js",
-    "format": "prettier --write assets/js/app.js assets/css/style.css assets/css/grafik.css assets/css/profil.css",
-    "format:check": "prettier --check assets/js/app.js assets/css/style.css assets/css/grafik.css assets/css/profil.css"
+    "format": "prettier --write assets/js/app.js assets/css/style.css",
+    "format:check": "prettier --check assets/js/app.js assets/css/style.css"
   },
   "devDependencies": {
     "eslint": "^9.0.0",

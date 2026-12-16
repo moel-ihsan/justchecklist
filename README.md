@@ -113,10 +113,10 @@ justchecklist/
 │   ├── brand/
 │   │   ├── logo/                 # Logo vektor SVG adaptasi palet app (utama, ringkas, cetak)
 │   │   └── icons/                # Favicon PNG, Apple Touch Icon, ikon PWA, kartu OG
-│   ├── css/                      # style.css (variabel CSS), grafik.css, profil.css, vendor CSS
-│   ├── js/                       # app.js (ES6+), core/ (jQuery 3.7.1, Bootstrap 4), plugins/
+│   ├── css/                      # style.css (desain sistem tunggal), bootstrap.min.css
+│   ├── js/                       # app.js (ES6+), core/ (jQuery 3.7.1, Bootstrap 4), bootstrap-datepicker
 │   ├── img/, foto/, profil/      # Aset foto latar & avatar pengguna
-│   └── vendor/                   # Chart.js & FontAwesome
+│   └── vendor/                   # Chart.min.js
 └── system/                       # Inti framework CodeIgniter 3
 ```
 
