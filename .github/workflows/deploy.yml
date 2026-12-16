@@ -8,7 +8,7 @@ on:
 
 jobs:
   deploy:
-    name: Upload changed files via lftp
+    name: Upload changed files and repair 0-byte files via lftp
     runs-on: ubuntu-latest
 
     steps:
@@ -20,7 +20,7 @@ jobs:
       - name: Install lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      - name: Sync changed files and verify remote sizes
+      - name: Sync changed files and repair any mismatched/0-byte remote files
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
@@ -30,7 +30,30 @@ jobs:
         run: |
           set -euo pipefail
 
-          # Collect changed/added deployable files plus core runtime files
+          # 1. Sweep core directories by size only (--ignore-time) to repair any 0-byte/truncated files
+          echo "=== Step 1: Size-based integrity sweep (lftp mirror --ignore-time) ==="
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" <<'LFTP_EOF'
+          set ssl:verify-certificate no
+          set net:timeout 20
+          set net:max-retries 4
+          set ftp:list-options -a
+          mirror -R --ignore-time --no-perms --no-umask --parallel=1 --verbose \
+            --exclude-glob cache/sessions/** \
+            --exclude-glob logs/** \
+            application /htdocs/application
+          mirror -R --ignore-time --no-perms --no-umask --parallel=1 --verbose \
+            assets/css /htdocs/assets/css
+          mirror -R --ignore-time --no-perms --no-umask --parallel=1 --verbose \
+            assets/js /htdocs/assets/js
+          mirror -R --ignore-time --no-perms --no-umask --parallel=1 --verbose \
+            assets/brand /htdocs/assets/brand
+          mirror -R --ignore-time --no-perms --no-umask --parallel=1 --verbose \
+            system /htdocs/system
+          bye
+          LFTP_EOF
+
+          # 2. Verify root files and all git-changed files with exact quote SIZE check + retry
+          echo "=== Step 2: Exact quote SIZE verification for root & git-changed files ==="
           DIFF_RANGE="HEAD~3 HEAD"
           if [ -n "${BEFORE_SHA:-}" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
             DIFF_RANGE="$BEFORE_SHA $CURRENT_SHA"
@@ -39,19 +62,20 @@ jobs:
           FILES=$(
             {
               printf '%s\n' \
+                "index.php" \
+                ".htaccess" \
+                "favicon.ico" \
+                "favicon.svg" \
+                "site.webmanifest" \
                 "assets/css/style.css" \
                 "assets/js/app.js" \
                 "application/helpers/ui_helper.php" \
-                "application/views/templates/dashboard_content.php" \
-                "application/views/admin/inbox.php"
+                "application/views/landingpage/landing.php"
               git diff --name-only --diff-filter=AM $DIFF_RANGE 2>/dev/null || true
             } | grep -Ev '^(\.git|\.github|node_modules|docs|assets/foto|application/cache/sessions)/' \
               | grep -Ev '^(\.env|\.editorconfig|\.prettierrc|\.prettierignore|eslint\.config\.mjs|package(-lock)?\.json|justchecklist\.sql|.*\.md)$' \
               | sort -u
           )
-
-          echo "Files to verify/upload:"
-          echo "$FILES"
 
           UPLOADED=0
           for f in $FILES; do
@@ -82,7 +106,7 @@ jobs:
                 echo "Mismatch after upload for $f (remote=$NEW_SIZE, local=$LOCAL_SIZE), retrying..."
                 sleep 2
               else
-                echo "OK (unchanged): $f ($LOCAL_SIZE bytes)"
+                echo "OK (verified): $f ($LOCAL_SIZE bytes)"
                 OK=1
                 break
               fi
