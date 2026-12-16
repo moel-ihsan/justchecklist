@@ -1,6 +1,10 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
+/**
+ * UI helpers: cache-busted asset URLs, SVG icons, status badges, Indonesian dates, and safe field display.
+ */
+
 if ( ! function_exists('jcl_asset'))
 {
 	/**

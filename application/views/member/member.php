@@ -1,3 +1,4 @@
+<!-- Member crew CRUD view -->
 <div class="jcl-page"<?= validation_errors() !== '' ? ' data-auto-open-modal="tambahAnggota"' : ''; ?>>
 	<?= $this->session->flashdata('message'); ?>
 

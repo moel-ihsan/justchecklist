@@ -1,3 +1,4 @@
+<!-- Admin departure verification view -->
 <div class="jcl-page">
 	<div class="jcl-page-head">
 		<div>
