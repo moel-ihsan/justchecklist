@@ -79,13 +79,15 @@ class Landing extends MY_Controller
 		$this->form_validation->set_rules('password1', 'Kata Sandi', 'required|trim|min_length[4]');
 		$this->form_validation->set_rules('password2', 'Konfirmasi Kata Sandi', 'required|trim|matches[password1]');
 		$this->form_validation->set_rules('pelabuhan', 'Pelabuhan', 'required|trim');
-		$this->form_validation->set_rules('id_pelabuhan', 'ID Pelabuhan', 'required|trim|integer');
 
 		if ($this->form_validation->run() === FALSE)
 		{
-			$this->load->view('landingpage/signup_admin');
+			$data['next_id_pelabuhan'] = $this->user_model->get_next_id_pelabuhan();
+			$this->load->view('landingpage/signup_admin', $data);
 			return;
 		}
+
+		$id_pelabuhan = $this->user_model->get_next_id_pelabuhan();
 
 		$data = array(
 			'nama'         => $this->input->post('nama', TRUE),
@@ -94,7 +96,7 @@ class Landing extends MY_Controller
 			'no_hp'        => $this->input->post('nohp', TRUE),
 			'password'     => password_hash($this->input->post('password1'), PASSWORD_DEFAULT),
 			'pelabuhan'    => $this->input->post('pelabuhan', TRUE),
-			'id_pelabuhan' => (int) $this->input->post('id_pelabuhan', TRUE),
+			'id_pelabuhan' => $id_pelabuhan,
 			'role'         => '1',
 			'agama'        => 'kosong',
 			'status'       => 'kosong',
@@ -105,13 +107,14 @@ class Landing extends MY_Controller
 		);
 
 		$this->user_model->create($data);
-		$this->set_flash_alert('success', 'Selamat, Admin telah terdaftar. Silakan masuk.');
+		$this->set_flash_alert('success', 'Selamat, admin telah terdaftar dengan ID Pelabuhan #' . $id_pelabuhan . '. Silakan masuk.');
 		redirect('landing/login');
 	}
 
 	public function signup_member()
 	{
-		$this->load->view('landingpage/signup_member');
+		$data['next_id_kapal'] = $this->user_model->get_next_id_kapal();
+		$this->load->view('landingpage/signup_member', $data);
 	}
 
 	public function dosignup_user()
@@ -124,13 +127,15 @@ class Landing extends MY_Controller
 		$this->form_validation->set_rules('nohp', 'No. HP/Telp', 'required|trim|max_length[12]');
 		$this->form_validation->set_rules('password1', 'Kata Sandi', 'required|trim|min_length[4]|matches[password2]');
 		$this->form_validation->set_rules('password2', 'Konfirmasi Kata Sandi', 'required|trim|matches[password1]');
-		$this->form_validation->set_rules('id_kapal', 'ID Kapal', 'required|trim|integer');
 
 		if ($this->form_validation->run() === FALSE)
 		{
-			$this->load->view('landingpage/signup_member');
+			$data['next_id_kapal'] = $this->user_model->get_next_id_kapal();
+			$this->load->view('landingpage/signup_member', $data);
 			return;
 		}
+
+		$id_kapal = $this->user_model->get_next_id_kapal();
 
 		$data = array(
 			'nama'      => $this->input->post('nama', TRUE),
@@ -138,7 +143,7 @@ class Landing extends MY_Controller
 			'alamat'    => $this->input->post('alamat', TRUE),
 			'no_hp'     => $this->input->post('nohp', TRUE),
 			'password'  => password_hash($this->input->post('password1'), PASSWORD_DEFAULT),
-			'id_kapal'  => (int) $this->input->post('id_kapal', TRUE),
+			'id_kapal'  => $id_kapal,
 			'role'      => '2',
 			'agama'     => 'kosong',
 			'status'    => 'kosong',
@@ -149,7 +154,7 @@ class Landing extends MY_Controller
 		);
 
 		$this->user_model->create($data);
-		$this->set_flash_alert('success', 'Selamat, anggota telah terdaftar. Silakan masuk.');
+		$this->set_flash_alert('success', 'Selamat, anggota telah terdaftar dengan ID Kapal #' . $id_kapal . '. Silakan masuk.');
 		redirect('landing/login');
 	}
 

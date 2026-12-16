@@ -59,12 +59,11 @@
 					</div>
 					<div class="col-sm-6">
 						<div class="jcl-auth-field">
-							<label for="id_kapal" class="jcl-auth-label">ID Kapal</label>
+							<label for="id_kapal" class="jcl-auth-label">ID Kapal (otomatis)</label>
 							<div class="jcl-auth-input-wrap">
 								<span class="jcl-auth-input-icon"><?= jcl_icon('key', 16); ?></span>
-								<input type="number" id="id_kapal" class="jcl-auth-input jcl-mono" name="id_kapal" placeholder="Nomor ID kapal" value="<?= set_value('id_kapal'); ?>" required>
+								<input type="text" id="id_kapal" class="jcl-auth-input jcl-mono" name="id_kapal" value="<?= isset($next_id_kapal) ? (int) $next_id_kapal : ''; ?>" readonly>
 							</div>
-							<?= form_error('id_kapal', '<small class="jcl-auth-error">', '</small>'); ?>
 						</div>
 					</div>
 				</div>

@@ -26,6 +26,34 @@ class User_model extends CI_Model
 		return $this->db->insert('users', $data);
 	}
 
+	/**
+	 * Compute the next unique ID Kapal across users and keberangkatan tables.
+	 *
+	 * @return int
+	 */
+	public function get_next_id_kapal()
+	{
+		$u_row = $this->db->select_max('id_kapal', 'max_id')->get('users')->row();
+		$k_row = $this->db->select_max('id_kapal', 'max_id')->get('keberangkatan')->row();
+		$u_max = $u_row && $u_row->max_id !== NULL ? (int) $u_row->max_id : 0;
+		$k_max = $k_row && $k_row->max_id !== NULL ? (int) $k_row->max_id : 0;
+
+		return max($u_max, $k_max) + 1;
+	}
+
+	/**
+	 * Compute the next unique ID Pelabuhan from users table.
+	 *
+	 * @return int
+	 */
+	public function get_next_id_pelabuhan()
+	{
+		$row = $this->db->select_max('id_pelabuhan', 'max_id')->get('users')->row();
+		$max = $row && $row->max_id !== NULL ? (int) $row->max_id : 0;
+
+		return $max + 1;
+	}
+
 	public function update_by_id($id, $data)
 	{
 		$this->db->where('id', (int) $id);
