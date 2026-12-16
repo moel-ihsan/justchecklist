@@ -8,91 +8,90 @@ on:
 
 jobs:
   deploy:
-    name: Upload files via FTP
+    name: Upload changed files via lftp
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 10
 
-      - name: Sync files to InfinityFree htdocs
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: /htdocs/
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
-            node_modules/**
-            docs/**
-            .env
-            .env.*
-            *.md
-            package.json
-            package-lock.json
-            eslint.config.mjs
-            .prettierrc.json
-            .prettierignore
-            justchecklist.sql
-            .editorconfig
-            assets/foto/**
-            application/cache/sessions/**
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      - name: Verify uploaded file sizes and repair any 0-byte InfinityFree FTP truncations
+      - name: Sync changed files and verify remote sizes
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          BEFORE_SHA: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          set -euo pipefail
 
-          # Always verify core runtime files plus all files changed in this commit
+          # Collect changed/added deployable files plus core runtime files
+          DIFF_RANGE="HEAD~3 HEAD"
+          if [ -n "${BEFORE_SHA:-}" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+            DIFF_RANGE="$BEFORE_SHA $CURRENT_SHA"
+          fi
+
           FILES=$(
             {
               printf '%s\n' \
                 "assets/css/style.css" \
                 "assets/js/app.js" \
                 "application/helpers/ui_helper.php" \
-                "application/controllers/Landing.php" \
-                "application/controllers/Admin.php" \
-                "application/controllers/Home.php" \
-                "application/controllers/Member.php" \
-                "application/models/User_model.php" \
-                "application/views/landingpage/landing.php" \
-                "application/views/landingpage/login.php" \
-                "application/views/landingpage/signup_member.php" \
-                "application/views/landingpage/signup_admin.php" \
-                "application/views/member/member.php" \
                 "application/views/templates/dashboard_content.php" \
                 "application/views/admin/inbox.php"
-              git diff --name-only --diff-filter=AM HEAD~1 HEAD 2>/dev/null || true
-            } | grep -E '^(application|assets)/' | sort -u
+              git diff --name-only --diff-filter=AM $DIFF_RANGE 2>/dev/null || true
+            } | grep -Ev '^(\.git|\.github|node_modules|docs|assets/foto|application/cache/sessions)/' \
+              | grep -Ev '^(\.env|\.editorconfig|\.prettierrc|\.prettierignore|eslint\.config\.mjs|package(-lock)?\.json|justchecklist\.sql|.*\.md)$' \
+              | sort -u
           )
 
-          REPAIRED=0
+          echo "Files to verify/upload:"
+          echo "$FILES"
+
+          UPLOADED=0
           for f in $FILES; do
             [ -f "$f" ] || continue
             LOCAL_SIZE=$(stat -c%s "$f")
-            REMOTE_SIZE=$(lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 15; set net:max-retries 3; quote SIZE \"/htdocs/$f\"; bye" 2>&1 | awk '/^213 /{gsub(/\r/,"",$2); print $2}' | head -n 1)
-            REMOTE_SIZE=${REMOTE_SIZE:-0}
+            DIR=$(dirname "$f")
+            REMOTE_DIR="/htdocs"
+            if [ "$DIR" != "." ]; then
+              REMOTE_DIR="/htdocs/$DIR"
+            fi
 
-            if [ "$REMOTE_SIZE" != "$LOCAL_SIZE" ]; then
-              echo "Size mismatch for $f (local=$LOCAL_SIZE, remote=$REMOTE_SIZE) - repairing via lftp..."
-              lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 20; set net:max-retries 4; put -O \"/htdocs/$(dirname "$f")\" \"$f\"; bye"
-              NEW_SIZE=$(lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 15; set net:max-retries 3; quote SIZE \"/htdocs/$f\"; bye" 2>&1 | awk '/^213 /{gsub(/\r/,"",$2); print $2}' | head -n 1)
-              echo "Verified $f after repair: remote=${NEW_SIZE:-0}, local=$LOCAL_SIZE"
-              if [ "${NEW_SIZE:-0}" != "$LOCAL_SIZE" ]; then
-                echo "::error::Failed to verify remote size for $f"
-                exit 1
+            OK=0
+            for ATTEMPT in 1 2 3; do
+              REMOTE_SIZE=$(lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 15; set net:max-retries 3; quote SIZE \"/htdocs/$f\"; bye" 2>&1 | awk '/^213 /{gsub(/\r/,"",$2); print $2}' | head -n 1 || true)
+              REMOTE_SIZE=${REMOTE_SIZE:-0}
+
+              if [ "$ATTEMPT" -gt 1 ] || [ "$REMOTE_SIZE" != "$LOCAL_SIZE" ] || git diff --name-only --diff-filter=AM $DIFF_RANGE 2>/dev/null | grep -Fxq "$f"; then
+                echo "Uploading $f (attempt $ATTEMPT, local=$LOCAL_SIZE, remote=$REMOTE_SIZE)..."
+                lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 20; set net:max-retries 4; mkdir -p \"$REMOTE_DIR\"; put -O \"$REMOTE_DIR\" \"$f\"; bye" || true
+                NEW_SIZE=$(lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 15; set net:max-retries 3; quote SIZE \"/htdocs/$f\"; bye" 2>&1 | awk '/^213 /{gsub(/\r/,"",$2); print $2}' | head -n 1 || true)
+                NEW_SIZE=${NEW_SIZE:-0}
+                if [ "$NEW_SIZE" = "$LOCAL_SIZE" ]; then
+                  echo "OK: $f ($LOCAL_SIZE bytes)"
+                  UPLOADED=$((UPLOADED + 1))
+                  OK=1
+                  break
+                fi
+                echo "Mismatch after upload for $f (remote=$NEW_SIZE, local=$LOCAL_SIZE), retrying..."
+                sleep 2
+              else
+                echo "OK (unchanged): $f ($LOCAL_SIZE bytes)"
+                OK=1
+                break
               fi
-              REPAIRED=$((REPAIRED + 1))
-            else
-              echo "OK: $f ($LOCAL_SIZE bytes)"
+            done
+
+            if [ "$OK" != "1" ]; then
+              echo "::error::Failed to upload/verify $f after 3 attempts"
+              exit 1
             fi
           done
-          echo "FTP integrity check complete. Repaired files: $REPAIRED"
+
+          echo "Deploy complete. Uploaded/verified files: $UPLOADED"
