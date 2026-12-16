@@ -14,6 +14,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Sync files to InfinityFree htdocs
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -38,3 +40,55 @@ jobs:
             .prettierignore
             justchecklist.sql
             .editorconfig
+
+      - name: Verify uploaded file sizes and repair any 0-byte InfinityFree FTP truncations
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+          # Always verify core runtime files plus all files changed in this commit
+          FILES=$(
+            {
+              printf '%s\n' \
+                "assets/css/style.css" \
+                "assets/js/app.js" \
+                "application/helpers/ui_helper.php" \
+                "application/controllers/Landing.php" \
+                "application/controllers/Admin.php" \
+                "application/controllers/Home.php" \
+                "application/controllers/Member.php" \
+                "application/models/User_model.php" \
+                "application/views/landingpage/landing.php" \
+                "application/views/landingpage/login.php" \
+                "application/views/landingpage/signup_member.php" \
+                "application/views/landingpage/signup_admin.php" \
+                "application/views/member/member.php"
+              git diff --name-only --diff-filter=AM HEAD~1 HEAD 2>/dev/null || true
+            } | grep -E '^(application|assets)/' | sort -u
+          )
+
+          REPAIRED=0
+          for f in $FILES; do
+            [ -f "$f" ] || continue
+            LOCAL_SIZE=$(stat -c%s "$f")
+            REMOTE_SIZE=$(lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 15; set net:max-retries 3; cls -l \"/htdocs/$f\"; bye" 2>/dev/null | awk '{print $5}' | head -n 1)
+            REMOTE_SIZE=${REMOTE_SIZE:-0}
+
+            if [ "$REMOTE_SIZE" != "$LOCAL_SIZE" ]; then
+              echo "Size mismatch for $f (local=$LOCAL_SIZE, remote=$REMOTE_SIZE) - repairing via lftp..."
+              lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 20; set net:max-retries 4; put -O \"/htdocs/$(dirname "$f")\" \"$f\"; bye"
+              NEW_SIZE=$(lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ssl:verify-certificate no; set net:timeout 15; set net:max-retries 3; cls -l \"/htdocs/$f\"; bye" 2>/dev/null | awk '{print $5}' | head -n 1)
+              echo "Verified $f after repair: remote=${NEW_SIZE:-0}, local=$LOCAL_SIZE"
+              if [ "${NEW_SIZE:-0}" != "$LOCAL_SIZE" ]; then
+                echo "::error::Failed to verify remote size for $f"
+                exit 1
+              fi
+              REPAIRED=$((REPAIRED + 1))
+            else
+              echo "OK: $f ($LOCAL_SIZE bytes)"
+            fi
+          done
+          echo "FTP integrity check complete. Repaired files: $REPAIRED"
