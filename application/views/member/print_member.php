@@ -8,7 +8,7 @@
 	<link rel="icon" href="<?= base_url('favicon.svg'); ?>" type="image/svg+xml">
 	<link rel="icon" href="<?= base_url('favicon.ico'); ?>" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="<?= base_url('assets/brand/icons/favicon-32.png'); ?>">
-	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="<?= base_url('assets/css/bootstrap.min.css'); ?>">
 	<link rel="stylesheet" href="<?= jcl_asset('assets/css/style.css'); ?>">
 </head>

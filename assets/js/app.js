@@ -272,7 +272,6 @@
 
 		const gridColor = 'rgba(17, 24, 39, 0.06)';
 		const tickColor = '#647084';
-		const monoFont = "'JetBrains Mono', monospace";
 		const sansFont = "'Source Sans 3', sans-serif";
 
 		const barCanvas = document.getElementById('bar-chart');
@@ -303,7 +302,7 @@
 					tooltips: {
 						backgroundColor: '#1e293b',
 						titleFontFamily: sansFont,
-						bodyFontFamily: monoFont,
+						bodyFontFamily: sansFont,
 						cornerRadius: 6,
 						xPadding: 10,
 						yPadding: 8,
@@ -312,7 +311,7 @@
 						xAxes: [
 							{
 								gridLines: { display: false },
-								ticks: { fontColor: tickColor, fontFamily: monoFont, fontSize: 11 },
+								ticks: { fontColor: tickColor, fontFamily: sansFont, fontSize: 11 },
 							},
 						],
 						yAxes: [
@@ -323,7 +322,7 @@
 									suggestedMax: maxVal + 1,
 									precision: 0,
 									fontColor: tickColor,
-									fontFamily: monoFont,
+									fontFamily: sansFont,
 									fontSize: 11,
 								},
 							},
@@ -376,7 +375,7 @@
 						intersect: false,
 						backgroundColor: '#1e293b',
 						titleFontFamily: sansFont,
-						bodyFontFamily: monoFont,
+						bodyFontFamily: sansFont,
 						cornerRadius: 6,
 						xPadding: 10,
 						yPadding: 8,
@@ -385,7 +384,7 @@
 						xAxes: [
 							{
 								gridLines: { display: false },
-								ticks: { fontColor: tickColor, fontFamily: monoFont, fontSize: 11 },
+								ticks: { fontColor: tickColor, fontFamily: sansFont, fontSize: 11 },
 							},
 						],
 						yAxes: [
@@ -396,7 +395,7 @@
 									suggestedMax: maxDelay + 1,
 									precision: 0,
 									fontColor: tickColor,
-									fontFamily: monoFont,
+									fontFamily: sansFont,
 									fontSize: 11,
 								},
 							},

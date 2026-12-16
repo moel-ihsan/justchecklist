@@ -1,7 +1,7 @@
 /* ==========================================================================
    JustCheckList Design System
    Direction: Harbor Operations Log (Ink Light neutrals + Slate-blue #435d7d)
-   Typography: Sora (headings) + Source Sans 3 (UI) + JetBrains Mono (tabular IDs, dates, counts)
+   Typography: Sora (headings) + Source Sans 3 (UI, tabular IDs, dates, counts)
    ========================================================================== */
 
 :root {
@@ -42,7 +42,6 @@
 	/* Typography */
 	--jcl-font-display: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 	--jcl-font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-	--jcl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
 	/* Spacing scale (4px grid) */
 	--jcl-space-1: 4px;
@@ -119,7 +118,7 @@ h6 {
 }
 
 .jcl-mono {
-	font-family: var(--jcl-font-mono);
+	font-family: var(--jcl-font-sans);
 	font-variant-numeric: tabular-nums;
 }
 
@@ -245,7 +244,8 @@ select:focus-visible,
 	border-radius: var(--jcl-radius-xs);
 	background-color: var(--jcl-gold);
 	color: #111827;
-	font-family: var(--jcl-font-mono);
+	font-family: var(--jcl-font-sans);
+	font-variant-numeric: tabular-nums;
 	font-size: 12px;
 	font-weight: 600;
 	line-height: 1;
@@ -586,7 +586,7 @@ select:focus-visible,
 }
 
 .jcl-stat-value {
-	font-family: var(--jcl-font-mono);
+	font-family: var(--jcl-font-sans);
 	font-variant-numeric: tabular-nums;
 	font-size: 30px;
 	line-height: 1.1;
@@ -734,7 +734,7 @@ select:focus-visible,
 
 .jcl-id-chip {
 	display: inline-block;
-	font-family: var(--jcl-font-mono);
+	font-family: var(--jcl-font-sans);
 	font-variant-numeric: tabular-nums;
 	font-size: 13px;
 	font-weight: 500;
@@ -791,7 +791,8 @@ select:focus-visible,
 }
 
 .jcl-inbox-date-val {
-	font-family: var(--jcl-font-mono);
+	font-family: var(--jcl-font-sans);
+	font-variant-numeric: tabular-nums;
 	font-size: 13px;
 	font-weight: 500;
 	color: var(--jcl-text);
