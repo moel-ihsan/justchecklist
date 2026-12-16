@@ -71,14 +71,6 @@
 					<?= form_error('pelabuhan', '<small class="jcl-auth-error">', '</small>'); ?>
 				</div>
 
-				<div class="jcl-auth-field">
-					<label for="id_pelabuhan" class="jcl-auth-label">ID Pelabuhan (otomatis)</label>
-					<div class="jcl-auth-input-wrap">
-						<span class="jcl-auth-input-icon"><?= jcl_icon('key', 16); ?></span>
-						<input type="text" id="id_pelabuhan" class="jcl-auth-input jcl-mono" name="id_pelabuhan" value="<?= isset($next_id_pelabuhan) ? (int) $next_id_pelabuhan : ''; ?>" readonly>
-					</div>
-				</div>
-
 				<div class="row">
 					<div class="col-sm-6">
 						<div class="jcl-auth-field">

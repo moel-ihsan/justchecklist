@@ -5,7 +5,7 @@
 	<div class="jcl-page-head">
 		<div>
 			<h1 class="jcl-page-title">Daftar Anggota Kapal</h1>
-			<p class="jcl-page-subtitle">Kelola data awak buah kapal (ABK) yang terdaftar untuk kapal Anda.</p>
+			<p class="jcl-page-subtitle">Kelola data awak buah kapal (ABK) yang terdaftar untuk kapal Anda</p>
 		</div>
 		<div class="jcl-page-actions">
 			<a class="btn btn-secondary" href="<?= base_url('member/print'); ?>">
@@ -180,7 +180,7 @@
 										<?= jcl_icon('upload', 15); ?>
 										<span>Pilih Foto</span>
 									</label>
-									<span id="addCrewFileName" class="jcl-file-picker-name">Opsional. Format JPG, PNG, atau GIF.</span>
+									<span id="addCrewFileName" class="jcl-file-picker-name">Opsional, format JPG, PNG, atau GIF</span>
 								</div>
 							</div>
 

@@ -82,8 +82,7 @@ class Landing extends MY_Controller
 
 		if ($this->form_validation->run() === FALSE)
 		{
-			$data['next_id_pelabuhan'] = $this->user_model->get_next_id_pelabuhan();
-			$this->load->view('landingpage/signup_admin', $data);
+			$this->load->view('landingpage/signup_admin');
 			return;
 		}
 

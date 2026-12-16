@@ -2,7 +2,7 @@
 	<div class="jcl-page-head">
 		<div>
 			<h1 class="jcl-page-title">Daftar ABK Kapal</h1>
-			<p class="jcl-page-subtitle">Rincian awak kapal yang terdaftar di bawah anggota kapal terpilih.</p>
+			<p class="jcl-page-subtitle">Rincian awak kapal yang terdaftar di bawah anggota kapal terpilih</p>
 		</div>
 		<div class="jcl-page-actions">
 			<a href="<?= base_url('admin/member'); ?>" class="btn btn-secondary">
@@ -33,7 +33,7 @@
 				<tbody>
 					<?php if (empty($lihatanggota)) : ?>
 						<tr>
-							<td colspan="7" class="text-center text-muted py-5">Belum ada data ABK untuk kapal ini.</td>
+							<td colspan="7" class="text-center text-muted py-5">Belum ada data ABK untuk kapal ini</td>
 						</tr>
 					<?php else : ?>
 						<?php $no = 1; ?>

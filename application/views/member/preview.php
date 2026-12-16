@@ -2,7 +2,7 @@
 	<div class="jcl-page-head">
 		<div>
 			<h1 class="jcl-page-title">Ringkasan Pengajuan Keberangkatan</h1>
-			<p class="jcl-page-subtitle">Pengajuan Anda telah tercatat dan menunggu konfirmasi admin pelabuhan.</p>
+			<p class="jcl-page-subtitle">Pengajuan Anda telah tercatat dan menunggu konfirmasi admin pelabuhan</p>
 		</div>
 	</div>
 
@@ -17,7 +17,7 @@
 			<div class="col-lg-7">
 				<div class="jcl-card-body">
 					<?php if (empty($departure)) : ?>
-						<p class="text-center text-muted py-4">Belum ada data keberangkatan untuk ditampilkan.</p>
+						<p class="text-center text-muted py-4">Belum ada data keberangkatan untuk ditampilkan</p>
 						<a href="<?= base_url('home/berangkat'); ?>" class="btn btn-primary btn-block">Buat Pengajuan Keberangkatan</a>
 					<?php else : ?>
 						<div class="alert alert-success mb-4" role="status">
@@ -53,7 +53,7 @@
 										<tbody>
 											<?php if (empty($departure->crew_list)) : ?>
 												<tr>
-													<td colspan="2" class="text-center text-muted py-4">Tidak ada anggota terdaftar.</td>
+													<td colspan="2" class="text-center text-muted py-4">Tidak ada anggota terdaftar</td>
 												</tr>
 											<?php else : ?>
 												<?php foreach ($departure->crew_list as $item) : ?>

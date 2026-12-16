@@ -4,7 +4,7 @@
 	<div class="jcl-page-head">
 		<div>
 			<h1 class="jcl-page-title">Ubah Profil Admin</h1>
-			<p class="jcl-page-subtitle">Perbarui biodata, kata sandi, atau foto profil Anda.</p>
+			<p class="jcl-page-subtitle">Perbarui biodata, kata sandi, atau foto profil Anda</p>
 		</div>
 		<div class="jcl-page-actions">
 			<a href="<?= base_url('admin/cek_profile'); ?>" class="btn btn-secondary">

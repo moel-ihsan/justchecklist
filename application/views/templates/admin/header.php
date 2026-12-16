@@ -8,7 +8,7 @@
 	<title><?= isset($page_title) ? html_escape($page_title) : 'Dasbor Admin - JustCheckList'; ?></title>
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 	<link href="<?= base_url('assets/css/bootstrap.min.css'); ?>" rel="stylesheet" />
 	<link href="<?= jcl_asset('assets/css/style.css'); ?>" rel="stylesheet" />
 </head>

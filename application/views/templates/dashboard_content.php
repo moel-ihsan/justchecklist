@@ -4,7 +4,7 @@
 	<div class="jcl-page-head">
 		<div>
 			<h1 class="jcl-page-title">Ringkasan Operasional</h1>
-			<p class="jcl-page-subtitle">Pantauan aktivitas keberangkatan, jumlah nelayan, dan ketepatan waktu armada.</p>
+			<p class="jcl-page-subtitle">Pantauan aktivitas keberangkatan, jumlah nelayan, dan ketepatan waktu armada</p>
 		</div>
 	</div>
 
@@ -114,7 +114,7 @@
 				<tbody>
 					<?php if (empty($keberangkatan)) : ?>
 						<tr>
-							<td colspan="3" class="text-center text-muted py-5">Belum ada data jadwal keberangkatan.</td>
+							<td colspan="3" class="text-center text-muted py-5">Belum ada data jadwal keberangkatan</td>
 						</tr>
 					<?php else : ?>
 						<?php foreach ($keberangkatan as $k) : ?>

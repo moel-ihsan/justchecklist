@@ -4,7 +4,7 @@
 	<div class="jcl-page-head">
 		<div>
 			<h1 class="jcl-page-title">Daftar Anggota Kapal</h1>
-			<p class="jcl-page-subtitle">Akun pemilik atau nakhoda kapal yang terhubung dengan pelabuhan Anda.</p>
+			<p class="jcl-page-subtitle">Akun pemilik atau nakhoda kapal yang terhubung dengan pelabuhan Anda</p>
 		</div>
 		<div class="jcl-page-actions">
 			<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#undangAnggota">

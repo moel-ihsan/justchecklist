@@ -272,7 +272,8 @@
 
 		const gridColor = 'rgba(17, 24, 39, 0.06)';
 		const tickColor = '#647084';
-		const monoFont = "'IBM Plex Mono', monospace";
+		const monoFont = "'JetBrains Mono', monospace";
+		const sansFont = "'Plus Jakarta Sans', sans-serif";
 
 		const barCanvas = document.getElementById('bar-chart');
 		if (barCanvas) {
@@ -301,7 +302,7 @@
 					legend: { display: false },
 					tooltips: {
 						backgroundColor: '#1e293b',
-						titleFontFamily: "'IBM Plex Sans', sans-serif",
+						titleFontFamily: sansFont,
 						bodyFontFamily: monoFont,
 						cornerRadius: 6,
 						xPadding: 10,
@@ -366,7 +367,7 @@
 							boxWidth: 10,
 							padding: 14,
 							fontColor: '#4b5565',
-							fontFamily: "'IBM Plex Sans', sans-serif",
+							fontFamily: sansFont,
 							fontSize: 12,
 						},
 					},
@@ -374,7 +375,7 @@
 						mode: 'index',
 						intersect: false,
 						backgroundColor: '#1e293b',
-						titleFontFamily: "'IBM Plex Sans', sans-serif",
+						titleFontFamily: sansFont,
 						bodyFontFamily: monoFont,
 						cornerRadius: 6,
 						xPadding: 10,

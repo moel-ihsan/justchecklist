@@ -4,7 +4,7 @@
 	<div class="jcl-page-head">
 		<div>
 			<h1 class="jcl-page-title">Formulir Keberangkatan</h1>
-			<p class="jcl-page-subtitle">Tentukan tanggal berlayar, perkiraan tiba, dan centang anggota kru yang ikut melaut.</p>
+			<p class="jcl-page-subtitle">Tentukan tanggal berlayar, perkiraan tiba, dan centang anggota kru yang ikut melaut</p>
 		</div>
 	</div>
 

@@ -4,7 +4,7 @@
 	<div class="jcl-page-head">
 		<div>
 			<h1 class="jcl-page-title">Konfirmasi Jadwal Tiba</h1>
-			<p class="jcl-page-subtitle">Laporkan kedatangan kapal tepat waktu atau catat penyebab keterlambatan.</p>
+			<p class="jcl-page-subtitle">Laporkan kedatangan kapal tepat waktu atau catat penyebab keterlambatan</p>
 		</div>
 		<div class="jcl-page-actions">
 			<a href="<?= base_url('home/berangkat'); ?>" class="btn btn-primary">
@@ -35,7 +35,7 @@
 				<tbody>
 					<?php if (empty($keberangkatan)) : ?>
 						<tr>
-							<td colspan="7" class="text-center text-muted py-5">Tidak ada jadwal tiba yang menunggu konfirmasi.</td>
+							<td colspan="7" class="text-center text-muted py-5">Tidak ada jadwal tiba yang menunggu konfirmasi</td>
 						</tr>
 					<?php else : ?>
 						<?php $no = 1; ?>

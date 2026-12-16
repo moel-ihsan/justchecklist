@@ -4,7 +4,7 @@
 	<div class="jcl-page-head">
 		<div>
 			<h1 class="jcl-page-title">Profil Saya</h1>
-			<p class="jcl-page-subtitle">Informasi akun dan identitas pelabuhan admin.</p>
+			<p class="jcl-page-subtitle">Informasi akun dan identitas pelabuhan admin</p>
 		</div>
 		<div class="jcl-page-actions">
 			<a href="<?= base_url('admin/edit_profile'); ?>" class="btn btn-primary">

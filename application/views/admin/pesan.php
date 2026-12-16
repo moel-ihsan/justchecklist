@@ -3,7 +3,7 @@
 	<div class="jcl-page-head">
 		<div>
 			<h1 class="jcl-page-title">Verifikasi Pengajuan Keberangkatan</h1>
-			<p class="jcl-page-subtitle">Periksa jadwal dan daftar kru sebelum menyetujui atau menolak izin berlayar.</p>
+			<p class="jcl-page-subtitle">Periksa jadwal dan daftar kru sebelum menyetujui atau menolak izin berlayar</p>
 		</div>
 		<div class="jcl-page-actions">
 			<a href="<?= base_url('admin/inbox'); ?>" class="btn btn-secondary">
@@ -58,7 +58,7 @@
 									<tbody>
 										<?php if (empty($keterangan->crew_list)) : ?>
 											<tr>
-												<td colspan="3" class="text-center text-muted py-4">Tidak ada data anggota.</td>
+												<td colspan="3" class="text-center text-muted py-4">Tidak ada data anggota</td>
 											</tr>
 										<?php else : ?>
 											<?php foreach ($keterangan->crew_list as $anggota) : ?>

@@ -1,7 +1,7 @@
 /* ==========================================================================
    JustCheckList Design System
    Direction: Harbor Operations Log (Ink Light neutrals + Slate-blue #435d7d)
-   Typography: IBM Plex Sans (UI) + IBM Plex Mono (tabular IDs, dates, counts)
+   Typography: Plus Jakarta Sans (UI) + JetBrains Mono (tabular IDs, dates, counts)
    ========================================================================== */
 
 :root {
@@ -40,8 +40,8 @@
 	--jcl-danger-border: rgba(220, 38, 38, 0.22);
 
 	/* Typography */
-	--jcl-font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-	--jcl-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	--jcl-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--jcl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
 	/* Spacing scale (4px grid) */
 	--jcl-space-1: 4px;
@@ -1240,9 +1240,9 @@ textarea.form-control {
 	inset: 0;
 	background: linear-gradient(
 		180deg,
-		rgba(15, 23, 42, 0.72) 0%,
-		rgba(15, 23, 42, 0.8) 55%,
-		rgba(15, 23, 42, 0.9) 100%
+		rgba(15, 23, 42, 0.76) 0%,
+		rgba(15, 23, 42, 0.84) 55%,
+		rgba(15, 23, 42, 0.92) 100%
 	);
 }
 
@@ -1332,11 +1332,7 @@ textarea.form-control {
 .jcl-auth-card {
 	width: 100%;
 	max-width: 420px;
-	padding: var(--jcl-space-8);
-	border-radius: var(--jcl-radius-lg);
-	background-color: rgba(15, 23, 42, 0.72);
-	border: 1px solid rgba(255, 255, 255, 0.14);
-	box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+	padding: var(--jcl-space-4) 0;
 }
 
 .jcl-auth-card--wide {
@@ -1396,8 +1392,8 @@ textarea.form-control {
 	min-height: 44px;
 	padding: 10px 14px 10px 40px;
 	border-radius: var(--jcl-radius-sm);
-	border: 1px solid rgba(255, 255, 255, 0.24);
-	background-color: rgba(255, 255, 255, 0.1);
+	border: 1px solid rgba(255, 255, 255, 0.28);
+	background-color: rgba(15, 23, 42, 0.52);
 	color: #ffffff;
 	font-family: var(--jcl-font-sans);
 	font-size: 14px;
@@ -1413,7 +1409,7 @@ textarea.form-control {
 .jcl-auth-input:focus {
 	outline: none;
 	border-color: var(--jcl-gold);
-	background-color: rgba(255, 255, 255, 0.15);
+	background-color: rgba(15, 23, 42, 0.72);
 }
 
 .jcl-auth-input[readonly] {
@@ -1610,7 +1606,7 @@ textarea.form-control {
 	}
 
 	.jcl-auth-card {
-		padding: var(--jcl-space-6);
+		padding: var(--jcl-space-2) 0;
 	}
 
 	.jcl-welcome-title {

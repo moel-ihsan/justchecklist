@@ -2,7 +2,7 @@
 	<div class="jcl-page-head">
 		<div>
 			<h1 class="jcl-page-title">Riwayat Jadwal</h1>
-			<p class="jcl-page-subtitle">Catatan seluruh pelayaran kapal yang telah selesai dikonfirmasi.</p>
+			<p class="jcl-page-subtitle">Catatan seluruh pelayaran kapal yang telah selesai dikonfirmasi</p>
 		</div>
 	</div>
 
@@ -27,7 +27,7 @@
 				<tbody>
 					<?php if (empty($keberangkatan)) : ?>
 						<tr>
-							<td colspan="7" class="text-center text-muted py-5">Belum ada riwayat pelayaran yang selesai.</td>
+							<td colspan="7" class="text-center text-muted py-5">Belum ada riwayat pelayaran yang selesai</td>
 						</tr>
 					<?php else : ?>
 						<?php $no = 1; ?>

@@ -4,7 +4,7 @@
 	<div class="jcl-page-head">
 		<div>
 			<h1 class="jcl-page-title">Pesan Masuk</h1>
-			<p class="jcl-page-subtitle">Pengajuan keberangkatan kapal yang menunggu verifikasi admin pelabuhan.</p>
+			<p class="jcl-page-subtitle">Pengajuan keberangkatan kapal yang menunggu verifikasi admin pelabuhan</p>
 		</div>
 		<?php if (! empty($konfirmasi)) : ?>
 			<span class="jcl-status jcl-status--warning">
@@ -18,7 +18,7 @@
 		<div class="jcl-card">
 			<div class="jcl-card-body text-center py-5">
 				<p class="mb-1 font-weight-medium">Tidak ada pesan masuk</p>
-				<p class="text-muted mb-0">Belum ada pengajuan keberangkatan yang menunggu konfirmasi saat ini.</p>
+				<p class="text-muted mb-0">Belum ada pengajuan keberangkatan yang menunggu konfirmasi saat ini</p>
 			</div>
 		</div>
 	<?php else : ?>

@@ -4,7 +4,7 @@
 	<div class="jcl-page-head">
 		<div>
 			<h1 class="jcl-page-title">Ubah Profil</h1>
-			<p class="jcl-page-subtitle">Perbarui biodata, kata sandi, atau foto profil akun kapal Anda.</p>
+			<p class="jcl-page-subtitle">Perbarui biodata, kata sandi, atau foto profil akun kapal Anda</p>
 		</div>
 		<div class="jcl-page-actions">
 			<a href="<?= base_url('home/cek_profile'); ?>" class="btn btn-secondary">

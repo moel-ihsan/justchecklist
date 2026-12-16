@@ -35,7 +35,7 @@ $this->load->view('templates/auth_head', array('page_title' => 'JustCheckList - 
 		<section class="jcl-auth-card text-center" aria-labelledby="landing-heading">
 			<img class="jcl-auth-logo" src="<?= base_url('assets/brand/logo/logo-full-dark.svg'); ?>" alt="Logo JustCheckList">
 			<h1 id="landing-heading" class="jcl-auth-heading">Catatan keberangkatan kapal perikanan</h1>
-			<p class="jcl-auth-sub">Catat daftar kru, verifikasi izin berlayar, dan pantau ketepatan waktu tiba armada di pelabuhan.</p>
+			<p class="jcl-auth-sub">Catat daftar kru, verifikasi izin berlayar, dan pantau ketepatan waktu tiba armada di pelabuhan</p>
 			<?= $this->session->flashdata('message'); ?>
 			<a href="<?= base_url('landing/login'); ?>" class="btn btn-lg btn-block jcl-btn-auth-cta">
 				<?= jcl_icon('log-in', 18); ?>
