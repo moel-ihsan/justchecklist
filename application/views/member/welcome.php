@@ -1,12 +1,11 @@
-<div class="wrapper">
-	<div class="page-header clear-filter" filter-color="black">
-		<div class="page-header-image jcl-hero-bg--welcome" data-parallax="true"></div>
-		<div class="container">
-			<div class="content-center brand">
-				<img class="jcl-welcome-logo" src="<?= base_url('assets/brand/logo/logo-full-dark.svg'); ?>" alt="Logo JustCheckList">
-				<h1 class="h1-seo">SELAMAT DATANG DI JUSTCHECKLIST</h1>
-				<h3>Periksa daftar keberangkatan dan kelengkapan kapal hari ini.</h3>
-			</div>
-		</div>
+<section class="jcl-welcome-hero" aria-labelledby="member-welcome-title">
+	<div class="jcl-welcome-content">
+		<img class="jcl-welcome-logo" src="<?= base_url('assets/brand/logo/logo-full-dark.svg'); ?>" alt="Logo JustCheckList">
+		<h1 id="member-welcome-title" class="jcl-welcome-title">Log Keberangkatan Armada</h1>
+		<p class="jcl-welcome-sub">Atur daftar kru kapal, ajukan jadwal keberangkatan, dan konfirmasi kedatangan armada dengan cepat.</p>
+		<a href="<?= base_url('home'); ?>" class="btn btn-lg btn-primary">
+			<span>Buka Beranda</span>
+			<?= jcl_icon('arrow-right', 18); ?>
+		</a>
 	</div>
-</div>
+</section>

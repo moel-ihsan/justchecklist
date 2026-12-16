@@ -1,106 +1,89 @@
-<div class="container-fluid p-5 mt-5">
+<div class="jcl-page">
 	<?= $this->session->flashdata('message'); ?>
-	<div class="user-profle">
-		<div class="row">
-			<div class="col-md-8">
-				<div class="card">
-					<div class="card-header pb-4 pt-4 text-info">
-						<h5 class="title">Profil Saya</h5>
-					</div>
-					<div class="card-body">
-						<div class="row">
-							<div class="col-md-4 pr-1">
-								<div class="form-group">
-									<h6>ID Pelabuhan</h6>
-									<p class="profile-list"><?= html_escape($user['id_pelabuhan']); ?></p>
-								</div>
-							</div>
-							<div class="col-md-4 pr-1">
-								<div class="form-group">
-									<h6>Pelabuhan</h6>
-									<p class="profile-list"><?= html_escape($user['pelabuhan']); ?></p>
-								</div>
-							</div>
-							<div class="col-md-4 pr-1">
-								<div class="form-group">
-									<h6>Nama</h6>
-									<p class="profile-list"><?= html_escape($user['nama']); ?></p>
-								</div>
-							</div>
+
+	<div class="jcl-page-head">
+		<div>
+			<h1 class="jcl-page-title">Profil Saya</h1>
+			<p class="jcl-page-subtitle">Informasi akun dan identitas pelabuhan admin.</p>
+		</div>
+		<div class="jcl-page-actions">
+			<a href="<?= base_url('admin/edit_profile'); ?>" class="btn btn-primary">
+				<?= jcl_icon('pencil', 16); ?>
+				<span>Ubah Profil</span>
+			</a>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-lg-8 mb-4 mb-lg-0">
+			<section class="jcl-card" aria-labelledby="admin-profile-info-title">
+				<div class="jcl-card-header">
+					<h2 id="admin-profile-info-title" class="jcl-card-title">Detail Identitas</h2>
+				</div>
+				<div class="jcl-card-body">
+					<div class="row">
+						<div class="col-sm-4">
+							<span class="jcl-dl-label">ID Pelabuhan</span>
+							<p class="jcl-dl-value jcl-mono"><?= html_escape($user['id_pelabuhan']); ?></p>
 						</div>
-						<div class="row">
-							<div class="col-md-4 pr-1">
-								<div class="form-group">
-									<h6>Email</h6>
-									<p class="profile-list"><?= html_escape($user['email']); ?></p>
-								</div>
-							</div>
-							<div class="col-md-4 pr-1">
-								<div class="form-group">
-									<h6>Status</h6>
-									<p class="profile-list"><?= html_escape($user['status']); ?></p>
-								</div>
-							</div>
-							<div class="col-md-4 pr-1">
-								<div class="form-group">
-									<h6>Agama</h6>
-									<p class="profile-list"><?= html_escape($user['agama']); ?></p>
-								</div>
-							</div>
+						<div class="col-sm-4">
+							<span class="jcl-dl-label">Pelabuhan</span>
+							<p class="jcl-dl-value"><?= html_escape($user['pelabuhan']); ?></p>
 						</div>
-						<div class="row">
-							<div class="col-md-12">
-								<div class="form-group">
-									<h6>Alamat</h6>
-									<p class="profile-list"><?= html_escape($user['alamat']); ?></p>
-								</div>
-							</div>
+						<div class="col-sm-4">
+							<span class="jcl-dl-label">Nama</span>
+							<p class="jcl-dl-value"><?= html_escape($user['nama']); ?></p>
 						</div>
-						<div class="row">
-							<div class="col-md-4 pr-1">
-								<div class="form-group">
-									<h6>Negara</h6>
-									<p class="profile-list"><?= html_escape($user['negara']); ?></p>
-								</div>
-							</div>
-							<div class="col-md-4 pr-1">
-								<div class="form-group">
-									<h6>No. HP/Telp</h6>
-									<p class="profile-list"><?= html_escape($user['no_hp']); ?></p>
-								</div>
-							</div>
-							<div class="col-md-4 pr-1">
-								<div class="form-group">
-									<h6>Kode Pos</h6>
-									<p class="profile-list"><?= html_escape($user['kode_pos']); ?></p>
-								</div>
-							</div>
+						<div class="col-sm-4">
+							<span class="jcl-dl-label">Email</span>
+							<p class="jcl-dl-value"><?= html_escape($user['email']); ?></p>
 						</div>
-						<div class="row">
-							<div class="col-md-12">
-								<div class="form-group">
-									<h6>Deskripsi</h6>
-									<p class="profile-list"><?= html_escape($user['deskripsi']); ?></p>
-								</div>
-							</div>
+						<div class="col-sm-4">
+							<span class="jcl-dl-label">Status</span>
+							<p class="jcl-dl-value"><?= html_escape($user['status']); ?></p>
+						</div>
+						<div class="col-sm-4">
+							<span class="jcl-dl-label">Agama</span>
+							<p class="jcl-dl-value"><?= html_escape($user['agama']); ?></p>
+						</div>
+						<div class="col-12">
+							<span class="jcl-dl-label">Alamat</span>
+							<p class="jcl-dl-value"><?= html_escape($user['alamat']); ?></p>
+						</div>
+						<div class="col-sm-4">
+							<span class="jcl-dl-label">Negara</span>
+							<p class="jcl-dl-value"><?= html_escape($user['negara']); ?></p>
+						</div>
+						<div class="col-sm-4">
+							<span class="jcl-dl-label">No. HP/Telp</span>
+							<p class="jcl-dl-value jcl-mono"><?= html_escape($user['no_hp']); ?></p>
+						</div>
+						<div class="col-sm-4">
+							<span class="jcl-dl-label">Kode Pos</span>
+							<p class="jcl-dl-value jcl-mono"><?= html_escape($user['kode_pos']); ?></p>
+						</div>
+						<div class="col-12">
+							<span class="jcl-dl-label">Deskripsi</span>
+							<p class="jcl-dl-value mb-0"><?= html_escape($user['deskripsi']); ?></p>
 						</div>
 					</div>
 				</div>
-			</div>
-			<div class="col-md-4">
-				<div class="card card-user">
-					<div class="belakang">
-						<img src="<?= base_url('assets/img/header.jpg'); ?>" alt="Banner profil">
-					</div>
-					<div class="card-body">
-						<div class="author">
-							<img class="avatar border-gray rounded-circle" src="<?= base_url('assets/profil/' . html_escape($user['gambar'])); ?>" alt="Foto <?= html_escape($user['nama']); ?>">
-							<h5 class="title text-primary"><?= html_escape($user['nama']); ?></h5>
-							<a href="<?= base_url('admin/edit_profile'); ?>" class="btn btn-warning">Ubah Profil</a>
-						</div>
-					</div>
+			</section>
+		</div>
+
+		<div class="col-lg-4">
+			<aside class="jcl-profile-card">
+				<div class="jcl-profile-band" aria-hidden="true"></div>
+				<div class="jcl-profile-summary">
+					<img class="jcl-profile-avatar" src="<?= base_url('assets/profil/' . html_escape($user['gambar'])); ?>" alt="Foto <?= html_escape($user['nama']); ?>">
+					<h2 class="jcl-profile-name"><?= html_escape($user['nama']); ?></h2>
+					<p class="jcl-profile-role">Admin Pelabuhan <?= html_escape($user['pelabuhan']); ?></p>
+					<a href="<?= base_url('admin/edit_profile'); ?>" class="btn btn-secondary btn-block">
+						<?= jcl_icon('pencil', 16); ?>
+						<span>Ubah Profil</span>
+					</a>
 				</div>
-			</div>
+			</aside>
 		</div>
 	</div>
 </div>
