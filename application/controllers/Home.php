@@ -122,7 +122,7 @@ class Home extends Member_Controller
 			$keberangkatan_id = (int) $this->input->post('id');
 			if ($this->keberangkatan_model->confirm_on_time($keberangkatan_id, $this->current_user_id))
 			{
-				$this->set_flash_alert('success', 'Waktu tiba berhasil dikonfirmasi (On Time).', TRUE);
+				$this->set_flash_alert('success', 'Waktu tiba berhasil dikonfirmasi (Tepat Waktu).', TRUE);
 			}
 			else
 			{
@@ -200,8 +200,8 @@ class Home extends Member_Controller
 		$password = $this->input->post('password');
 		if ($password !== '' && $password !== NULL)
 		{
-			$this->form_validation->set_rules('password', 'Password', 'trim|min_length[4]|matches[password1]');
-			$this->form_validation->set_rules('password1', 'Konfirmasi Password', 'trim|required|matches[password]');
+			$this->form_validation->set_rules('password', 'Kata Sandi', 'trim|min_length[4]|matches[password1]');
+			$this->form_validation->set_rules('password1', 'Konfirmasi Kata Sandi', 'trim|required|matches[password]');
 		}
 
 		if ($this->form_validation->run() === FALSE)
@@ -213,7 +213,7 @@ class Home extends Member_Controller
 		$upload = $this->handle_image_upload('foto', './assets/profil', $this->current_user['gambar']);
 		if ( ! $upload['ok'])
 		{
-			$this->set_flash_alert('danger', 'Upload foto gagal: ' . $upload['error']);
+			$this->set_flash_alert('danger', 'Unggah foto gagal: ' . $upload['error']);
 			$this->render_member('member/edit_profile', array('load_profil_css' => TRUE));
 			return;
 		}

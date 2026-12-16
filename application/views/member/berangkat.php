@@ -9,7 +9,7 @@
 						<div class="col-lg-6">
 							<div class="p-5">
 								<div class="text-center">
-									<h1 class="h4 text-gray-900 text-uppercase mb-4">Form Keberangkatan</h1>
+									<h1 class="h4 text-gray-900 text-uppercase mb-4">Formulir Keberangkatan</h1>
 									<hr>
 								</div>
 								<form class="user" action="<?= base_url('home/insertBerangkat'); ?>" method="post">
@@ -34,7 +34,7 @@
 													<thead>
 														<tr>
 															<th scope="col">Nama</th>
-															<th scope="col">No Hp</th>
+															<th scope="col">No. HP</th>
 															<th scope="col">Aksi</th>
 														</tr>
 													</thead>
@@ -63,7 +63,7 @@
 										</div>
 									</div>
 									<button type="submit" class="btn btn-primary btn-user btn-block btn-round">
-										Submit
+										Kirim
 									</button>
 								</form>
 								<hr>

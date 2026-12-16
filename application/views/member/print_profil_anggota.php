@@ -41,7 +41,7 @@
 					<td><?= html_escape($member['email']); ?></td>
 				</tr>
 				<tr>
-					<th scope="row">NoHP/TELP</th>
+					<th scope="row">NO. HP/TELP</th>
 					<td><?= html_escape($member['noHp']); ?></td>
 				</tr>
 				<tr>

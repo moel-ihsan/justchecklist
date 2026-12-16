@@ -3,7 +3,7 @@
 		<div class="table-title">
 			<div class="row">
 				<div class="col-sm-6">
-					<h2>HISTORY <b>JADWAL</b></h2>
+					<h2>RIWAYAT <b>JADWAL</b></h2>
 				</div>
 			</div>
 		</div>
@@ -45,7 +45,7 @@
 									<td><span class="badge badge-warning text-light"><?= html_escape($k->status); ?></span></td>
 								<?php endif; ?>
 								<td><?= html_escape(date('H:i:s, d M Y', strtotime($k->waktu_konfirmasi))); ?></td>
-								<td><?= html_escape($k->keterangan); ?></td>
+								<td><?= html_escape($k->keterangan === 'On Time' ? 'Tepat Waktu' : $k->keterangan); ?></td>
 							</tr>
 						<?php endforeach; ?>
 					<?php endif; ?>

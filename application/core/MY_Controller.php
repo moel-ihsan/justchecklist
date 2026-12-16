@@ -17,6 +17,18 @@ class MY_Controller extends CI_Controller
 	{
 		parent::__construct();
 		$this->load->model('User_model', 'user_model');
+
+		if (isset($this->form_validation))
+		{
+			$this->form_validation->set_message('required', '{field} wajib diisi.');
+			$this->form_validation->set_message('valid_email', '{field} harus berupa alamat email yang valid.');
+			$this->form_validation->set_message('min_length', '{field} minimal harus terdiri dari {param} karakter.');
+			$this->form_validation->set_message('max_length', '{field} maksimal terdiri dari {param} karakter.');
+			$this->form_validation->set_message('matches', '{field} tidak cocok dengan {param}.');
+			$this->form_validation->set_message('integer', '{field} harus berupa angka bulat.');
+			$this->form_validation->set_message('numeric', '{field} harus berupa angka.');
+			$this->form_validation->set_message('is_unique', '{field} sudah terdaftar.');
+		}
 	}
 
 	/**

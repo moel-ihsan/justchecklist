@@ -35,7 +35,7 @@ class Member extends Member_Controller
 		$upload = $this->handle_image_upload('foto', './assets/foto', 'default-avatar.png');
 		if ( ! $upload['ok'])
 		{
-			$this->set_flash_alert('danger', 'Upload foto gagal: ' . $upload['error'], TRUE);
+			$this->set_flash_alert('danger', 'Unggah foto gagal: ' . $upload['error'], TRUE);
 			redirect('home/member');
 			return;
 		}
@@ -91,7 +91,7 @@ class Member extends Member_Controller
 		$upload = $this->handle_image_upload('foto', './assets/foto', $existing['foto']);
 		if ( ! $upload['ok'])
 		{
-			$this->set_flash_alert('danger', 'Upload foto gagal: ' . $upload['error'], TRUE);
+			$this->set_flash_alert('danger', 'Unggah foto gagal: ' . $upload['error'], TRUE);
 			redirect('home/member');
 			return;
 		}
@@ -111,7 +111,7 @@ class Member extends Member_Controller
 		);
 
 		$this->member_model->update_for_owner($crew_id, $this->current_user_id, $data);
-		$this->set_flash_alert('info', 'Data berhasil diupdate!', TRUE);
+		$this->set_flash_alert('info', 'Data berhasil diperbarui!', TRUE);
 		redirect('home/member');
 	}
 
